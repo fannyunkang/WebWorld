@@ -1,0 +1,26 @@
+{
+  "family": "bookstore",
+  "strategy": "direct",
+  "id": 9006,
+  "goal": "Find the cheapest listed price on the first Science Fiction page.",
+  "steps": [
+    {
+      "label": "打开分类 Science Fiction",
+      "ok": true,
+      "ms": 122,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/science-fiction_16/index.html"
+    },
+    {
+      "label": "读取页面并提交 min_price",
+      "ok": true,
+      "ms": 27,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/science-fiction_16/index.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "10.65",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

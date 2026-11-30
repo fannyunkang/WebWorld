@@ -1,0 +1,107 @@
+{
+  "scorer": "webarena-verified 1.2.3",
+  "summary": [
+    {
+      "family": "bookstore",
+      "strategy": "direct",
+      "total": 1,
+      "passed": 0,
+      "success_pct": 0.0,
+      "avg_steps": 2,
+      "success_steps": null,
+      "failures": {
+        "提交值或访问路径不符合验收条件": 1
+      }
+    },
+    {
+      "family": "bookstore",
+      "strategy": "retrieval",
+      "total": 1,
+      "passed": 1,
+      "success_pct": 100.0,
+      "avg_steps": 2,
+      "success_steps": 2,
+      "failures": {}
+    }
+  ],
+  "episodes": [
+    {
+      "family": "bookstore",
+      "strategy": "direct",
+      "id": 9002,
+      "goal": "Read the price of the first book on the detective stories shelf.",
+      "steps": [
+        {
+          "label": "打开分类 Short Stories",
+          "ok": true,
+          "ms": 106,
+          "url": "http://127.0.0.1:49360/book-snapshot/catalogue/category/books/short-stories_45/index.html"
+        },
+        {
+          "label": "读取页面并提交 price",
+          "ok": true,
+          "ms": 27,
+          "url": "http://127.0.0.1:49360/book-snapshot/catalogue/category/books/short-stories_45/index.html"
+        }
+      ],
+      "hits": [],
+      "tool_calls": [],
+      "answer": "35.88",
+      "error": "",
+      "browser": "158.0.8127.37",
+      "start_url": "http://127.0.0.1:49360/book-snapshot/index.html",
+      "score": 0.0,
+      "reason": "提交值或访问路径不符合验收条件",
+      "path": "bookstore/direct/9002",
+      "initial": true,
+      "expected": "47.82"
+    },
+    {
+      "family": "bookstore",
+      "strategy": "retrieval",
+      "id": 9002,
+      "goal": "Read the price of the first book on the detective stories shelf.",
+      "steps": [
+        {
+          "label": "打开分类 Mystery",
+          "ok": true,
+          "ms": 143,
+          "url": "http://127.0.0.1:49360/book-snapshot/catalogue/category/books/mystery_3/index.html"
+        },
+        {
+          "label": "读取页面并提交 price",
+          "ok": true,
+          "ms": 26,
+          "url": "http://127.0.0.1:49360/book-snapshot/catalogue/category/books/mystery_3/index.html"
+        }
+      ],
+      "hits": [
+        [
+          {
+            "document": "Mystery",
+            "score": 1.29788
+          },
+          {
+            "document": "Romance",
+            "score": 0.76285
+          },
+          {
+            "document": "Science Fiction",
+            "score": 0.22994
+          }
+        ]
+      ],
+      "tool_calls": [],
+      "answer": "47.82",
+      "error": "",
+      "browser": "158.0.8127.37",
+      "start_url": "http://127.0.0.1:49360/book-snapshot/index.html",
+      "score": 1.0,
+      "reason": "",
+      "path": "bookstore/retrieval/9002",
+      "initial": true,
+      "expected": "47.82"
+    }
+  ],
+  "previous": []
+}

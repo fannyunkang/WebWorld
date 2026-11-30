@@ -1,0 +1,32 @@
+{
+  "family": "bookstore",
+  "strategy": "direct",
+  "id": 9008,
+  "goal": "Read the price of the first book on the Mystery shelf, on the second page.",
+  "steps": [
+    {
+      "label": "打开分类 Mystery",
+      "ok": true,
+      "ms": 165,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/mystery_3/index.html"
+    },
+    {
+      "label": "打开下一页",
+      "ok": true,
+      "ms": 143,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/mystery_3/page-2.html"
+    },
+    {
+      "label": "读取页面并提交 price",
+      "ok": true,
+      "ms": 30,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/mystery_3/page-2.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "24.80",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

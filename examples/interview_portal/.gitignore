@@ -1,0 +1,15 @@
+__pycache__/
+*.log
+*.har
+*.zip
+live/hr.html
+live/hr.js
+live/bank.html
+live/bank.js
+hr-upgrade/
+hr-run/
+bank-demo/
+web-demo/live-runs/*
+!web-demo/live-runs/9252960375954f959dd86ae9de6d1335/
+web-demo/benchmarks/*
+!web-demo/benchmarks/interview/

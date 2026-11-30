@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三个 Agent 项目 · 面试演示手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#213631;font:16px/1.75 "Microsoft YaHei",system-ui,sans-serif}header{background:#153b35;color:#fff}main,header>div{max-width:1030px;padding:28px;margin:auto}header>div{padding-top:40px;padding-bottom:34px}h1{font-size:clamp(29px,5vw,44px);margin:.2em 0}h2{margin-top:0;font-size:24px}h3{font-size:18px;margin:20px 0 4px}section{background:white;border:1px solid #d6dfd8;border-radius:10px;padding:24px;margin:0 0 18px}a{color:#14634e;text-underline-offset:3px}header a{display:inline-block;color:white;margin:4px 16px 4px 0}p{margin:5px 0 12px}pre{padding:13px;background:#edf3ef;white-space:pre-wrap;overflow-wrap:anywhere}details{border-top:1px solid #d8e1d8;padding:9px 0}summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere}li{margin:6px 0}.links a{display:inline-block;margin-right:16px}small{color:#53675c}
+</style>
+<header><div><h1>三个 Agent 项目面试演示</h1><p>用 10 分钟展示人力模块评测、授信调查证据，以及真实浏览器中的配对实验。</p><nav><a href="面试演示.html">← 项目首页</a><a href="hr-upgrade/frontend/public/evaluation.html">人力评测工作台 ↗</a><a href="bank-demo/runs/20261130-132634-547766/index.html">银行授信案例 ↗</a><a href="web-demo/benchmarks/interview/index.html">网页 Agent 实验台 ↗</a><a href="http://127.0.0.1:8765/">HR 现场评测 ↗</a></nav></div></header>
+<main><section><h2>实施进度</h2><ol>
+<li>已读取秋招第 8 版简历，核对 GitHub 三个项目与本地源码。WebWorld 的增强代码在 MultiMode Agent 目录。</li>
+<li>已复跑 HR 人工集和 700 条规模集，独立编译和比较前后两个检索版本，保留逐条断言和原始报告。</li>
+<li>已在 HR 项目添加可复跑的 Skill 与 Vue 展示入口。已验证生产构建、14 项 Python 单元测试、报告筛选、翻页与窄屏布局。</li>
+<li>已在银行项目运行演示客户的授信流程，生成证据、工具调用、业务结论及复核工作台。</li>
+<li>已在多模态项目运行真实 Edge，保存动作、截图与 Trace，独立校验两个页面终态。另已用 Chrome 完成 15 个任务的 30 条配对运行，逐帧截图、失败记录和官方评分见网页 Agent 实验台。</li></ol></section>
+
+<section id="hr"><h2>第一站 · HR Agent　4 分钟</h2>
+<h3>按业务模块现场评测</h3><p>打开本页顶部的 HR 现场评测，选择“业务验收集”和“薪酬”，点击“开始评测”。看四种角色查询同一份薪酬调整制度时，工具状态、引用和断言如何变化。换成“假期”可查看余额、代查、多轮与审批组合。10 条独立用例全部通过，其中 1 条同时覆盖假期和审批。离线工作台也能按业务模块和测试场景组合筛选。</p><p>关闭服务后，双击同目录的“启动HR现场评测.cmd”，待窗口打印 8765 地址再进入。也可从 HR 项目目录用 Skill 的 serve.py 连接已有后端。</p><p>从登录页打开“查看演示评测报告”，或使用本页顶部的离线入口。先选基线，搜索 <code>gen_rag_002</code>。用户问“请假流程是什么？”，路由选中了制度检索工具，实际回答却说没有匹配内容。解释语料标题使用“休假”，旧版中文关键词匹配漏掉了这条制度。切换到改进批次，重新搜索同一 ID，展示通过的答案和引用断言。</p>
+<p>改进只作用于权限过滤后可见的知识块。按相同 ID 配对，586 条持续通过，35 条修复，79 条仍失败，没有新增失败。规模集还有 36 条权限场景、35 条 RAG 和 8 条 HR 授权场景未通过。尤其值得说明的是，剩余 35 个 RAG 用例均未通过权限决定断言。判断是否影响权限执行，要结合业务结果、角色和 Trace。</p>
+<p class="links"><a href="hr-run/generated_before/latest.json">原始基线</a><a href="hr-run/generated_after/latest.json">改进后原始报告</a><a href="hr-run/core_after/latest.json">人工集结果</a></p>
+<details><summary>启动与复跑命令</summary><p>完整栈需要 Docker Compose；项目自带 Windows 启动脚本。只展示结果可直接打开评测工作台。复跑使用已安装依赖的 agent-service 虚拟环境。</p>
+<pre>cd lnxx-hr-agent
+.\scripts\start-all.ps1
+# 打开 http://localhost:5173 并从登录页进入评测工作台
+$python = '.\agent-service\.venv\Scripts\python.exe'
+$toolsDir = '.agents/skills/hr-agent-eval/scripts'
+&amp; $python "$toolsDir/run_suite.py" --suite core
+&amp; $python "$toolsDir/run_suite.py" --suite generated_700</pre>
+<p>输出路径在命令首行。用 Skill 内的 build_view.py 选择批次并刷新前端报告，构建发布版后页面随前端一起分发。本轮采用本地 H2、Spring、Python、HTTP 工具和规则模型，未开启外部裁判。</p></details>
+<details><summary>面试官：700 条是否等于 700 个独立问题？</summary><p>700 是执行用例数，按完整问题或多轮对话原文去重后有 50 种输入。RAG 的 105 条只有 3 种问法，本轮修复集中在其中一种。若要衡量泛化，应留出按意图和问法模板划分的独立集合，并在不同角色下重复验证。</p></details>
+<details><summary>面试官：83.71% → 88.71% 和简历的 71% → 85% 各指什么？</summary><p>前者是两轮整条用例的通过率，分母均为 700；后者是简历里的忠实度主张。本轮没有 Judge 有效评分。仓库还对忠实度、上下文精确和召回定义了规则代理；已有 recall_at_5 和 mrr 也只是布尔命中检查。正式测量检索排名需要相关文档标注、排序结果和按查询计算的指标。讲 71% → 85% 需要原两轮裁判输出、评测集、提示词和阈值。</p></details>
+<details><summary>面试官：怎样排查一次流式请求失败？</summary><p>先根据 case ID 找到请求和 Trace，按顺序查路由、工具返回、引用、最终回答与 done。断线场景查 checkpoint 和事件序号回放。监控里的服务 P95 与 runner 中一次请求耗时属于不同统计口径。</p></details></section>
+
+<section id="bank"><h2>第二站 · 银行客户经理 Agent　3 分钟</h2><p><a href="http://127.0.0.1:8766/live/bank.html">打开材料核对台</a>，选杭州星河，补交采购订单，先取消签章查看退回原因，再补齐签章重新核对；最后补交回款流水，观察两款产品共同使用这份证据。</p>
+<p>用仓库演示客户生成授信调查报告。先展示客户集中度、账期变化和引用来源，再展开工具测算。本例建议额度为 3300 万元，工作流写入附条件建议，人工复核仍为 pending。点击一条“工具调用”，从其 evidence ID 追到业务证据。页面可展开 13 次调用和 6 条证据。</p>
+<details><summary>重新生成案例</summary><pre>cd 'LLaMA-Factory/LLaMA-Factory'
+python examples/show_bank_case.py --out examples/interview/runs</pre><p>打开命令打印的 index.html。每次生成单独的目录，同目录包含原始 JSON 和逐事件 Trace。本次用仓库演示数据和本地链路。</p></details>
+<details><summary>面试官：额度是谁算的，人工复核有没有真正结束？</summary><p>展示 assess_credit_limit 等工具的返回和计算依据，再展示最终报告。自动流程提供建议，本轮 human_review 为 pending。复核人的签核、意见和时间需要单独记录，才能展示已审批状态。</p></details>
+<details><summary>面试官：怎样证明 SFT、DPO 和 RAG 分别有效？</summary><p>公共演示包含 Qwen2.5-1.5B 的银行 LoRA 配置和 8 条样例 SFT 数据。本次没有运行 Baichuan2-7B、10 万条 SFT、1 万条偏好训练或 TruLens。要复现简历训练数字，需要数据划分、基线和适配器版本、训练日志以及固定测试集。可做“基础模型、仅 SFT、SFT+DPO”与“开／关检索”的对照；分别评答案相关性、上下文相关性和证据支持度。本地 evaluator 的 tool_success 仅检查有调用记录，不能代表每次工具调用都正确。</p></details></section>
+
+<section id="web"><h2>第三站 · 多模态网页操作 Agent　3 分钟</h2><p><a href="http://127.0.0.1:8766/live/web.html">打开网页操作台</a>，选择书店 9002，点击运行两种策略。比较 Short Stories 和 Mystery 两个实际入口、提交价格和独立评分。每次点击都会创建新批次。</p><p>先看官方 Magento 四题：直接和检索均通过 4/4，平均步数从 6.25 降至 4.75。展开 344 号任务，比较找到评论总数的菜单路径。再看书店八题与 WebMCP 三题，并说明各自的测试范围。</p><p><a href="web-demo/benchmarks/interview/index.html">进入配对实验和逐帧回放</a>　　<a href="web-demo/runs/20261130-132239-800848/index.html">单任务购物演示</a></p>
+<p>指令为“找一个户外背包，免运费，数量 2，按最低价排序，并加入购物车”。展示回放中的动作前截图，解释每轮重新观察 DOM 和元素 ID，策略生成结构化动作，执行器调用 select_option、fill 或 click。本例运行 7 个页面动作和 1 个终止决策，最后独立读购物车文本及筛选状态。演示店只有预设商品，验证的是筛选参数和结果回显；真实多个商品之间的价格排序还需要独立测试。</p>
+<details><summary>重新运行或打开原始 Trace</summary><pre>cd 'WebWorld'
+python examples/verify_cart.py --headed --output examples/interview_portal/web-demo/runs
+python -m playwright show-trace &lt;新运行目录&gt;/trace.zip</pre><p>需要 Python Playwright 和本机 Edge。省略 --headed 可在无头模式验收。打开最新运行目录中的 index.html 查看离线回放。</p></details>
+<details><summary>面试官：Playwright、Selenium 和固定脚本有什么区别？</summary><p>固定脚本提前写好操作顺序，Playwright 与 Selenium 都能运行这种脚本。这个项目在每一步读取截图、DOM 和历史，再由策略选择下一动作；本轮本地策略使用页面文本作决策，截图用于回放。Playwright 负责动作可执行性等待和 Trace；Selenium WebDriver 也能完成输入、点击和终态验证，通常会针对动态结果编写显式等待。两者都需要业务断言来确定用户目标是否完成。</p></details>
+<details><summary>面试官：78% 的成功率来自真实操作吗？</summary><p>本地 agent_benchmark.py 预设了 200 个任务中 114 与 156 次成功，并据此生成轨迹。因此该文件可解释指标汇总逻辑，不能验证模型优化效果。本轮配对实验另有 15 个任务、30 条真实浏览器记录，覆盖官方 Magento、书店快照和 WebMCP 商品页。实验使用规则策略，各组成功率和步数按实测分开报告。</p></details>
+<details><summary>面试官：工具与检索的效果如何分别验证？</summary><p>在公开书店相同页面上对比直接操作与操作记忆检索，另在自有商品页把同一查询分别交给 DOM 表单和 Chrome 原生 WebMCP。各批次按任务环境单独报告成功率和步数；点击案例可切换每一步截图、核对实际提交、查看检索候选与工具返回。配对试验与离线复算说明见<a href="web-demo/benchmarks/interview/index.html">网页 Agent 实验台</a>。</p></details></section>
+<small>本次增强写入本机项目。简历末尾的 GitHub 地址多了 .com；正确入口为 <a href="https://github.com/fannyunkang">github.com/fannyunkang</a>。公开展示前应核对增强版与公开分支的文件差异。</small></main></html>

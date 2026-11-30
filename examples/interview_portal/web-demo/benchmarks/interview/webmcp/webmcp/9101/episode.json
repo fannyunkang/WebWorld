@@ -1,0 +1,32 @@
+{
+  "family": "webmcp",
+  "strategy": "webmcp",
+  "id": 9101,
+  "goal": "预算 60 美元，找最便宜的在售背包",
+  "steps": [
+    {
+      "label": "发现并调用 search_stock，提交最低价在售 SKU",
+      "ok": true,
+      "ms": 12,
+      "url": "http://127.0.0.1:62350/shop.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [
+    {
+      "api": "document.modelContext.executeTool",
+      "arguments": {
+        "kind": "pack",
+        "cap": 60
+      },
+      "tools": [
+        "search_stock"
+      ],
+      "result": "{\"content\":[{\"type\":\"text\",\"text\":\"[{\\\"sku\\\":\\\"P10\\\",\\\"kind\\\":\\\"pack\\\",\\\"price\\\":58,\\\"units\\\":4}]\"}]}"
+    }
+  ],
+  "answer": "P10",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/shop.html"
+}

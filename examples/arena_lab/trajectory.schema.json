@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebWorld Trajectory v1",
+  "type": "object",
+  "required": ["schema_version", "trajectory_id", "task", "status", "source", "steps"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "trajectory_id": {"type": "string", "minLength": 1},
+    "task": {"type": "object", "required": ["id", "family", "strategy", "goal"], "properties": {
+      "id": {"type": "integer"}, "family": {"type": "string"}, "strategy": {"type": "string"}, "goal": {"type": "string"}
+    }},
+    "status": {"enum": ["passed", "failed", "ungraded"]},
+    "source": {"type": "array", "items": {"type": "string"}},
+    "steps": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/step"}}
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "step": {
+      "type": "object",
+      "required": ["index", "label", "task_state", "page_elements", "action", "execution_feedback", "frames"],
+      "properties": {
+        "index": {"type":"integer","minimum":0}, "label":{"type":"string"},
+        "task_state":{"type":"object","required":["phase","status","url_before","url_after"],"properties":{
+          "phase":{"enum":["observe","action","evaluation"]},"status":{"enum":["succeeded","failed","passed","ungraded"]},
+          "url_before":{"$ref":"#/$defs/nullableString"},"url_after":{"$ref":"#/$defs/nullableString"}
+        }},
+        "page_elements":{"type":"array","items":{"type":"object","required":["call_id","selector"],"properties":{
+          "call_id":{"type":"string"},"selector":{"type":"string"},"tag":{"$ref":"#/$defs/nullableString"},
+          "attributes":{"type":"object"},"text":{"$ref":"#/$defs/nullableString"}
+        }}},
+        "action":{"type":"object","required":["type","parameters","calls"],"properties":{
+          "type":{"type":"string"},"parameters":{"type":"object"},
+          "calls":{"type":"array","items":{"type":"object","required":["id","method","parameters","result","error"]}}
+        }},
+        "execution_feedback":{"type":"object","required":["status","duration_ms","result","error"],"properties":{
+          "status":{"enum":["succeeded","failed","passed","ungraded"]},"duration_ms":{"type":["number","null"],"minimum":0}
+        }},
+        "frames":{"type":"object","required":["before","after"],"properties":{
+          "before":{"$ref":"#/$defs/nullableString"},"after":{"$ref":"#/$defs/nullableString"}
+        }}
+      }
+    }
+  }
+}

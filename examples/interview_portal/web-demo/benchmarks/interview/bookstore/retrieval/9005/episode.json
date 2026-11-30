@@ -1,0 +1,41 @@
+{
+  "family": "bookstore",
+  "strategy": "retrieval",
+  "id": 9005,
+  "goal": "Read the first listed title on the verse shelf.",
+  "steps": [
+    {
+      "label": "打开分类 Poetry",
+      "ok": true,
+      "ms": 116,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/poetry_23/index.html"
+    },
+    {
+      "label": "读取页面并提交 title",
+      "ok": true,
+      "ms": 25,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/poetry_23/index.html"
+    }
+  ],
+  "hits": [
+    [
+      {
+        "document": "Poetry",
+        "score": 0.84829
+      },
+      {
+        "document": "Science Fiction",
+        "score": 0.23732
+      },
+      {
+        "document": "Mystery",
+        "score": 0.23512
+      }
+    ]
+  ],
+  "tool_calls": [],
+  "answer": "A Light in the Attic",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

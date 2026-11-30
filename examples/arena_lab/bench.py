@@ -1,0 +1,173 @@
+"""Run paired browser tasks. One fresh browser context and one HAR per episode."""
+import argparse
+from datetime import datetime, timezone
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import sys
+from threading import Thread
+from time import perf_counter
+
+from playwright.sync_api import sync_playwright
+from policies import HERE, NoMatch, bookstore, memory_index, stock_task
+from trajectory import convert
+
+BOOKS="https://books.toscrape.com/"
+STOCK=[
+    {"id":9101,"kind":"pack","cap":60,"goal":"预算 60 美元，找最便宜的在售背包","gold":"P10"},
+    {"id":9102,"kind":"bottle","cap":30,"goal":"预算 30 美元，找最便宜的在售水瓶","gold":"B18"},
+    {"id":9103,"kind":"tent","cap":90,"goal":"预算 90 美元，查询是否有在售帐篷","gold":"NO_MATCH"},
+]
+
+
+def save(path, data):
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
+
+
+class Episode:
+    def __init__(self,page,folder):
+        self.page,self.folder=page,folder
+        self.steps,self.hits,self.tool_calls=[],[],[]
+
+    def event(self,key,label,state,detail="",frame=None):
+        row=dict(key=key,label=label,state=state,detail=detail,frame=frame,
+                 time=datetime.now(timezone.utc).isoformat())
+        with (self.folder/"events.jsonl").open("a",encoding="utf8") as log:
+            log.write(json.dumps(row,ensure_ascii=False)+"\n")
+
+    def photo(self, index):
+        image=self.folder/f"{index:02}.jpg"
+        pending=image.with_suffix(".part")
+        self.page.screenshot(path=pending,type="jpeg",quality=62,timeout=8000)
+        pending.replace(image)
+
+    def step(self,label,action):
+        if len(self.steps)>=8:
+            raise NoMatch("8 步预算已耗尽")
+        start=perf_counter()
+        row={"label":label,"ok":False}
+        self.steps.append(row)
+        index=len(self.steps)
+        self.event(f"action-{index}",label,"running")
+        try:
+            value=action()
+            row["ok"]=True
+            if isinstance(value,(str,int,float,bool)):row["result"]=value
+            return value
+        finally:
+            row["ms"]=round((perf_counter()-start)*1000)
+            row["url"]=self.page.url
+            self.photo(len(self.steps))
+            self.event(f"action-{index}",label,"done" if row["ok"] else "failed",
+                       f"{row['ms']} ms · {self.page.url}",index)
+
+
+def run_episode(browser,root,task,strategy,family,url,act,storage=None):
+    folder=root/family/strategy/str(task["id"])
+    folder.mkdir(parents=True)
+    ctx=browser.new_context(viewport={"width":1280,"height":850}, storage_state=storage,
+                            record_har_path=folder/"network.har",record_har_content="omit")
+    ctx.set_default_timeout(6500)
+    ctx.tracing.start(snapshots=True,screenshots=True)
+    page=ctx.new_page()
+    ep=Episode(page,folder)
+    answer=None
+    error=""
+    ep.event("context","建立独立浏览器会话","done",browser.version)
+    ep.event("observe","打开页面并观察控件","running")
+    try:
+        page.goto(url,wait_until="domcontentloaded",timeout=30000)
+        if family=="bookstore": page.locator(".side_categories").wait_for()
+        if family=="webmcp" and strategy=="webmcp":
+            page.wait_for_selector('body[data-webmcp="ready"]',state="attached")
+        if family=="magento": page.locator("#nav").wait_for(timeout=25000)
+        ep.photo(0)
+        ep.event("observe","打开页面并观察控件","done",page.url,0)
+        ep.event("operate","选择入口并执行页面动作","running")
+        try:
+            answer=act(ep)
+            ep.event("operate","选择入口并执行页面动作","done")
+            ep.event("submit","提交任务结果","done",str(answer))
+        except NoMatch as exc:
+            if len(ep.steps)<8:
+                ep.step("结束任务 · "+str(exc),lambda:None)
+            raise
+    except Exception as exc:
+        error=type(exc).__name__+" · "+str(exc).split("Call log:")[0].strip()[:450]
+        observed=(folder/"00.jpg").exists()
+        ep.event("operate" if observed else "observe",
+                 "选择入口并执行页面动作" if observed else "打开页面并观察控件","failed",error)
+    finally:
+        ctx.tracing.stop(path=folder/"trace.zip")
+        ctx.close()
+    record={"family":family,"strategy":strategy,"id":task["id"],"goal":task["goal"],"steps":ep.steps,
+            "hits":ep.hits,"tool_calls":ep.tool_calls,"answer":answer,"error":error,
+            "browser":browser.version,"start_url":url}
+    save(folder/"episode.json",record)
+    convert(folder,record)
+    task_type=task.get("type","RETRIEVE")
+    save(folder/"agent_response.json",{"task_type":task_type,"status":"UNKNOWN_ERROR" if error else "SUCCESS",
+         "retrieved_data":None if error or task_type=="NAVIGATE" else [answer],"error_details":error or None})
+    print(f"{family} {task['id']} {strategy}: {len(ep.steps)} steps, {error or 'submitted'}",flush=True)
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--project",type=Path,default=HERE.parents[1])
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--task",type=int,help="Run one task ID with both policies")
+    p.add_argument("--suites",nargs="+",choices=["bookstore","webmcp","magento"],default=["bookstore","webmcp","magento"])
+    p.add_argument("--magento",default="http://localhost:7780/admin")
+    p.add_argument("--headed",action="store_true")
+    p.add_argument("--book-snapshot",action="store_true",help="Use the frozen upstream bookstore HTML at localhost")
+    args=p.parse_args()
+    book_tasks=json.loads((HERE/"tasks.json").read_text(encoding="utf8"))
+    magento_tasks=json.loads((HERE/"magento_tasks.json").read_text(encoding="utf8"))
+    catalogs={"bookstore":book_tasks,"magento":magento_tasks,"webmcp":STOCK}
+    if args.task is not None:
+        args.suites=[s for s in args.suites if any(t["id"]==args.task for t in catalogs[s])]
+        if not args.suites: p.error("No such task in selected suites")
+    sys.path.insert(0,str(args.project))
+    out=args.out.resolve()
+    out.mkdir(parents=True,exist_ok=True)
+    for suite in args.suites:
+        if (out/suite).exists(): p.error("批次目录已含该任务集，请使用新的 --out")
+    class ShopHandler(SimpleHTTPRequestHandler):
+        def log_message(self,*args): pass
+        def do_GET(self):
+            if self.path!="/shop.html" and not self.path.startswith("/book-snapshot/"):
+                self.send_error(404);return
+            super().do_GET()
+    server=ThreadingHTTPServer(("127.0.0.1",0),partial(ShopHandler,directory=str(HERE)))
+    # Only the controlled catalog page is served over loopback.
+    Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(channel="chrome",headless=not args.headed,args=["--enable-features=WebMCP"])
+            save(out/("environment-"+"-".join(args.suites)+".json"),{"browser":"Chrome "+browser.version,
+                 "start_utc":datetime.now(timezone.utc).isoformat(),"step_budget":8,"suites":args.suites})
+            if "bookstore" in args.suites:
+                book_url=f"http://127.0.0.1:{server.server_port}/book-snapshot/index.html" if args.book_snapshot else BOOKS
+                memory=memory_index(json.loads((HERE/"shelf_memory.json").read_text(encoding="utf8")))
+                for i,task in enumerate(book_tasks):
+                    if args.task is not None and task["id"]!=args.task: continue
+                    for strategy in (["direct","retrieval"] if i%2==0 else ["retrieval","direct"]):
+                        run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None))
+            if "webmcp" in args.suites:
+                url=f"http://127.0.0.1:{server.server_port}/shop.html"
+                for i,task in enumerate(STOCK):
+                    if args.task is not None and task["id"]!=args.task: continue
+                    for strategy in (["dom","webmcp"] if i%2==0 else ["webmcp","dom"]):
+                        run_episode(browser,out,task,strategy,"webmcp",url,lambda ep:stock_task(ep,task,strategy=="webmcp"))
+            if "magento" in args.suites:
+                from magento import run_magento
+                run_magento(browser,out,args.magento,run_episode,task_id=args.task)
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+if __name__=="__main__":
+    main()

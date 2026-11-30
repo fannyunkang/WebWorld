@@ -1,0 +1,26 @@
+{
+  "family": "bookstore",
+  "strategy": "retrieval",
+  "id": 9001,
+  "goal": "Read the first listed title on the Travel shelf.",
+  "steps": [
+    {
+      "label": "打开分类 Travel",
+      "ok": true,
+      "ms": 162,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/travel_2/index.html"
+    },
+    {
+      "label": "读取页面并提交 title",
+      "ok": true,
+      "ms": 26,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/travel_2/index.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "It's Only the Himalayas",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

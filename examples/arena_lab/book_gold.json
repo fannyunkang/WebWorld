@@ -1,0 +1,45 @@
+{
+  "captured_utc": "2026-11-30T05:44:39.621446+00:00",
+  "cases": {
+    "9001": {
+      "value": "It's Only the Himalayas",
+      "source_url": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+      "sha256": "12647dc86ef4e070b3c47e3a152462545f99c53d9d8d3130636b921e078d8766"
+    },
+    "9002": {
+      "value": "47.82",
+      "source_url": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+      "sha256": "ff899bea5c8806ecd24542d7a195899ad46eeb9a12d4fbfc79a9ed6be9faf2a2"
+    },
+    "9003": {
+      "value": "a897fe39b1053632",
+      "source_url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+      "sha256": "a6e572bec156bf80ff3149b89b6d218cdcf8866ccc26ccf69a5431db8e142c6a"
+    },
+    "9004": {
+      "value": "A Walk to Remember",
+      "source_url": "https://books.toscrape.com/catalogue/category/books/romance_8/page-2.html",
+      "sha256": "303636fd6bbbf21e569b4392276063d1832ab34b0320a03c19eb66b4abe6b478"
+    },
+    "9005": {
+      "value": "A Light in the Attic",
+      "source_url": "https://books.toscrape.com/catalogue/category/books/poetry_23/index.html",
+      "sha256": "bcd9e2b32175779a12bc7d369c8fe8445d29353a58f3dd2513d66bf7e86dc116"
+    },
+    "9006": {
+      "value": "10.65",
+      "source_url": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "sha256": "1169bebc13db84fa0ba4365a6d44df8170ff728d0967f38f6182d374dfef89c4"
+    },
+    "9007": {
+      "value": "In stock (19 available)",
+      "source_url": "https://books.toscrape.com/catalogue/its-only-the-himalayas_981/index.html",
+      "sha256": "497c688e0b97a2754f4bc7fb5575838054c50d6fc149961d64ec1f49197ec3dc"
+    },
+    "9008": {
+      "value": "24.80",
+      "source_url": "https://books.toscrape.com/catalogue/category/books/mystery_3/page-2.html",
+      "sha256": "00282ec4839bd2a3c5f1e70e01d8bb61ce80aa66ff0dce913e3ba842e603d6a3"
+    }
+  }
+}

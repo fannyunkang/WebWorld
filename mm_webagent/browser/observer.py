@@ -60,9 +60,14 @@ class PlaywrightObserver:
                 info = handle.evaluate(
                     """el => ({
                         role: el.getAttribute('role') || el.tagName.toLowerCase(),
-                        name: el.getAttribute('aria-label') || el.innerText || el.value || el.getAttribute('placeholder') || '',
+                        name: el.getAttribute('aria-label') || el.innerText || (el.type !== 'password' && el.value) || el.getAttribute('placeholder') || '',
                         type: el.getAttribute('type') || '',
-                        href: el.getAttribute('href') || ''
+                        href: el.getAttribute('href') || '',
+                        value: el.type !== 'password' && 'value' in el ? el.value : '',
+                        checked: 'checked' in el ? el.checked : null,
+                        selectedText: el.tagName.toLowerCase() === 'select'
+                            ? el.options[el.selectedIndex]?.text || ''
+                            : ''
                     })"""
                 )
                 registry[current_bid] = ElementInfo(
@@ -76,7 +81,13 @@ class PlaywrightObserver:
                         width=float(bbox["width"]),
                         height=float(bbox["height"]),
                     ),
-                    attributes={"type": info.get("type", ""), "href": info.get("href", "")},
+                    attributes={
+                        "type": info.get("type", ""),
+                        "href": info.get("href", ""),
+                        "value": info.get("value", ""),
+                        "checked": info.get("checked", None),
+                        "selected_text": info.get("selectedText", ""),
+                    },
                 )
                 bid += 1
             except Exception:
@@ -90,6 +101,12 @@ class PlaywrightObserver:
             attrs = []
             if info.attributes.get("type"):
                 attrs.append(f"type={info.attributes['type']!r}")
+            if info.attributes.get("value"):
+                attrs.append(f"value={info.attributes['value']!r}")
+            if info.attributes.get("checked") is not None:
+                attrs.append(f"checked={info.attributes['checked']!r}")
+            if info.attributes.get("selected_text"):
+                attrs.append(f"selected={info.attributes['selected_text']!r}")
             if info.bbox:
                 attrs.append(f"bbox=({info.bbox.x:.0f},{info.bbox.y:.0f},{info.bbox.width:.0f},{info.bbox.height:.0f})")
             suffix = ", " + ", ".join(attrs) if attrs else ""

@@ -1,0 +1,32 @@
+{
+  "family": "bookstore",
+  "strategy": "direct",
+  "id": 9004,
+  "goal": "On the second Romance listing page, read the first title.",
+  "steps": [
+    {
+      "label": "打开分类 Romance",
+      "ok": true,
+      "ms": 119,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/romance_8/index.html"
+    },
+    {
+      "label": "打开下一页",
+      "ok": true,
+      "ms": 168,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/romance_8/page-2.html"
+    },
+    {
+      "label": "读取页面并提交 title",
+      "ok": true,
+      "ms": 27,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/romance_8/page-2.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "A Walk to Remember",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

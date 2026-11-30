@@ -1,0 +1,10 @@
+[
+  {"id":9001,"goal":"Read the first listed title on the Travel shelf.","shelf":"Travel","field":"title","page":1},
+  {"id":9002,"goal":"Read the price of the first book on the detective stories shelf.","shelf":"detective stories","field":"price","page":1},
+  {"id":9003,"goal":"Find the UPC of the first book in Poetry.","shelf":"Poetry","field":"UPC","page":1},
+  {"id":9004,"goal":"On the second Romance listing page, read the first title.","shelf":"Romance","field":"title","page":2},
+  {"id":9005,"goal":"Read the first listed title on the verse shelf.","shelf":"verse","field":"title","page":1},
+  {"id":9006,"goal":"Find the cheapest listed price on the first Science Fiction page.","shelf":"Science Fiction","field":"min_price","page":1},
+  {"id":9007,"goal":"Find the stock availability of the first book on the journeys shelf.","shelf":"journeys","field":"Availability","page":1},
+  {"id":9008,"goal":"Read the price of the first book on the Mystery shelf, on the second page.","shelf":"Mystery","field":"price","page":2}
+]

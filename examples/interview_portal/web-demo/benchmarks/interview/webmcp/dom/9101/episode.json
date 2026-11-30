@@ -1,0 +1,38 @@
+{
+  "family": "webmcp",
+  "strategy": "dom",
+  "id": 9101,
+  "goal": "预算 60 美元，找最便宜的在售背包",
+  "steps": [
+    {
+      "label": "选择商品类别 pack",
+      "ok": true,
+      "ms": 36,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "填写价格上限 60",
+      "ok": true,
+      "ms": 19,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "查询库存",
+      "ok": true,
+      "ms": 40,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "从结果提交最低价在售 SKU",
+      "ok": true,
+      "ms": 14,
+      "url": "http://127.0.0.1:62350/shop.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "P10",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/shop.html"
+}

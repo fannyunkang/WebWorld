@@ -1,0 +1,32 @@
+{
+  "family": "webmcp",
+  "strategy": "webmcp",
+  "id": 9103,
+  "goal": "预算 90 美元，查询是否有在售帐篷",
+  "steps": [
+    {
+      "label": "发现并调用 search_stock，提交最低价在售 SKU",
+      "ok": true,
+      "ms": 17,
+      "url": "http://127.0.0.1:62350/shop.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [
+    {
+      "api": "document.modelContext.executeTool",
+      "arguments": {
+        "kind": "tent",
+        "cap": 90
+      },
+      "tools": [
+        "search_stock"
+      ],
+      "result": "{\"content\":[{\"type\":\"text\",\"text\":\"[]\"}]}"
+    }
+  ],
+  "answer": "NO_MATCH",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/shop.html"
+}

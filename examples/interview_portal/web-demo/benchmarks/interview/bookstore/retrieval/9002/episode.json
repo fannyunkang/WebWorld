@@ -1,0 +1,41 @@
+{
+  "family": "bookstore",
+  "strategy": "retrieval",
+  "id": 9002,
+  "goal": "Read the price of the first book on the detective stories shelf.",
+  "steps": [
+    {
+      "label": "打开分类 Mystery",
+      "ok": true,
+      "ms": 141,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/mystery_3/index.html"
+    },
+    {
+      "label": "读取页面并提交 price",
+      "ok": true,
+      "ms": 28,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/mystery_3/index.html"
+    }
+  ],
+  "hits": [
+    [
+      {
+        "document": "Mystery",
+        "score": 1.29788
+      },
+      {
+        "document": "Romance",
+        "score": 0.76285
+      },
+      {
+        "document": "Science Fiction",
+        "score": 0.22994
+      }
+    ]
+  ],
+  "tool_calls": [],
+  "answer": "47.82",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

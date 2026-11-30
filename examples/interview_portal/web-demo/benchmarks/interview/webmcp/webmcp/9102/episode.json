@@ -1,0 +1,32 @@
+{
+  "family": "webmcp",
+  "strategy": "webmcp",
+  "id": 9102,
+  "goal": "预算 30 美元，找最便宜的在售水瓶",
+  "steps": [
+    {
+      "label": "发现并调用 search_stock，提交最低价在售 SKU",
+      "ok": true,
+      "ms": 10,
+      "url": "http://127.0.0.1:62350/shop.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [
+    {
+      "api": "document.modelContext.executeTool",
+      "arguments": {
+        "kind": "bottle",
+        "cap": 30
+      },
+      "tools": [
+        "search_stock"
+      ],
+      "result": "{\"content\":[{\"type\":\"text\",\"text\":\"[{\\\"sku\\\":\\\"B18\\\",\\\"kind\\\":\\\"bottle\\\",\\\"price\\\":19,\\\"units\\\":8},{\\\"sku\\\":\\\"B12\\\",\\\"kind\\\":\\\"bottle\\\",\\\"price\\\":24,\\\"units\\\":3}]\"}]}"
+    }
+  ],
+  "answer": "B18",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/shop.html"
+}

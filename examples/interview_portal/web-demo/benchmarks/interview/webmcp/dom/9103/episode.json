@@ -1,0 +1,38 @@
+{
+  "family": "webmcp",
+  "strategy": "dom",
+  "id": 9103,
+  "goal": "预算 90 美元，查询是否有在售帐篷",
+  "steps": [
+    {
+      "label": "选择商品类别 tent",
+      "ok": true,
+      "ms": 94,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "填写价格上限 90",
+      "ok": true,
+      "ms": 36,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "查询库存",
+      "ok": true,
+      "ms": 51,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "从结果提交最低价在售 SKU",
+      "ok": true,
+      "ms": 14,
+      "url": "http://127.0.0.1:62350/shop.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "NO_MATCH",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/shop.html"
+}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trail Supply · Product search</title>
+<style>*{box-sizing:border-box}body{max-width:860px;background:#f4f4ed;color:#203d32;margin:50px auto;padding:0 20px;font:18px/1.7 system-ui,sans-serif}form,article{background:white;border:1px solid #c7d3c9;border-radius:12px;padding:20px;margin:12px 0}input,select,button{font:inherit;padding:7px}button{background:#205343;border:0;color:white;border-radius:4px}output{display:block}</style>
+<h1>Trail Supply</h1><form><label>Product type <select id="kind"><option>pack</option><option>bottle</option><option>tent</option></select></label>
+<label>Maximum price <input id="cap" type="number" min="0" value="150"></label>
+<button>Find available products</button></form><output aria-live="polite">Choose a type and budget.</output>
+<script>
+const stock=[['P10','pack',58,4],['P21','pack',45,0],['P31','pack',62,1],['B12','bottle',24,3],['B18','bottle',19,8],['T04','tent',120,4],['T12','tent',75,0]];
+function available({kind,cap}){return stock.filter(x=>x[1]===kind&&x[2]<=cap&&x[3]>0).sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0])).map(([sku,kind,price,units])=>({sku,kind,price,units}))}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const list=available({kind:document.querySelector('#kind').value,cap:Number(document.querySelector('#cap').value)});const out=document.querySelector('output');out.textContent=list.length?'Available by ascending price':'No matches';for(const x of list){const el=document.createElement('article');el.dataset.sku=x.sku;el.textContent=x.sku+' · '+x.kind+' · $'+x.price+' · '+x.units+' in stock';out.append(el)}};
+if(document.modelContext){document.modelContext.registerTool({name:'search_stock',description:'Search in-stock items by product type and maximum price, lowest price first.',inputSchema:{type:'object',properties:{kind:{type:'string',enum:['pack','bottle','tent']},cap:{type:'number',minimum:0}},required:['kind','cap']},annotations:{readOnlyHint:true},execute:async args=>({content:[{type:'text',text:JSON.stringify(available(args))}]})}).then(()=>document.body.dataset.webmcp='ready')}
+</script></html>

@@ -1,0 +1,47 @@
+{
+  "family": "bookstore",
+  "strategy": "retrieval",
+  "id": 9007,
+  "goal": "Find the stock availability of the first book on the journeys shelf.",
+  "steps": [
+    {
+      "label": "打开分类 Travel",
+      "ok": true,
+      "ms": 120,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/travel_2/index.html"
+    },
+    {
+      "label": "打开首本书的商品详情",
+      "ok": true,
+      "ms": 139,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/its-only-the-himalayas_981/index.html"
+    },
+    {
+      "label": "读取页面并提交 Availability",
+      "ok": true,
+      "ms": 25,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/its-only-the-himalayas_981/index.html"
+    }
+  ],
+  "hits": [
+    [
+      {
+        "document": "Travel",
+        "score": 0.87921
+      },
+      {
+        "document": "Music",
+        "score": 0.23853
+      },
+      {
+        "document": "Mystery",
+        "score": 0.22865
+      }
+    ]
+  ],
+  "tool_calls": [],
+  "answer": "In stock (19 available)",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

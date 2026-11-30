@@ -1,0 +1,38 @@
+{
+  "family": "webmcp",
+  "strategy": "dom",
+  "id": 9102,
+  "goal": "预算 30 美元，找最便宜的在售水瓶",
+  "steps": [
+    {
+      "label": "选择商品类别 bottle",
+      "ok": true,
+      "ms": 53,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "填写价格上限 30",
+      "ok": true,
+      "ms": 33,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "查询库存",
+      "ok": true,
+      "ms": 43,
+      "url": "http://127.0.0.1:62350/shop.html"
+    },
+    {
+      "label": "从结果提交最低价在售 SKU",
+      "ok": true,
+      "ms": 19,
+      "url": "http://127.0.0.1:62350/shop.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "B18",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/shop.html"
+}

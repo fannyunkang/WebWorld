@@ -1,0 +1,68 @@
+{
+  "instruction": "找一个户外背包，免运费，数量 2，按最低价排序，并加入购物车",
+  "policy": "InstructionPolicy",
+  "passed": true,
+  "steps": [
+    {
+      "action": "select_option('2', 'outdoor')",
+      "reason": "Select the requested outdoor category.",
+      "ok": true,
+      "image": "step_0000.png"
+    },
+    {
+      "action": "click('3')",
+      "reason": "Enable the free shipping filter.",
+      "ok": true,
+      "image": "step_0001.png"
+    },
+    {
+      "action": "fill('4', '2')",
+      "reason": "Set quantity to 2.",
+      "ok": true,
+      "image": "step_0002.png"
+    },
+    {
+      "action": "fill('6', 'backpack')",
+      "reason": "Type the product query backpack.",
+      "ok": true,
+      "image": "step_0003.png"
+    },
+    {
+      "action": "select_option('7', 'price')",
+      "reason": "Sort results by price.",
+      "ok": true,
+      "image": "step_0004.png"
+    },
+    {
+      "action": "click('8')",
+      "reason": "Submit the catalog search.",
+      "ok": true,
+      "image": "step_0005.png"
+    },
+    {
+      "action": "click('10')",
+      "reason": "Add the selected product to the cart.",
+      "ok": true,
+      "image": "step_0006.png"
+    },
+    {
+      "action": "send_msg_to_user('Done')",
+      "reason": "The cart confirms the task is complete.",
+      "ok": true,
+      "image": "step_0007.png"
+    }
+  ],
+  "checks": {
+    "购物车": {
+      "actual": "Cart: 2 TrailPro Backpack ready for checkout",
+      "expected": "Cart: 2 TrailPro Backpack ready for checkout",
+      "passed": true
+    },
+    "筛选结果": {
+      "actual": "Showing outdoor results for backpack, sorted by price with free shipping",
+      "expected": "Showing outdoor results for backpack, sorted by price with free shipping",
+      "passed": true
+    }
+  },
+  "error": ""
+}

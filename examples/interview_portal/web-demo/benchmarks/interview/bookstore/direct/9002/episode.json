@@ -1,0 +1,26 @@
+{
+  "family": "bookstore",
+  "strategy": "direct",
+  "id": 9002,
+  "goal": "Read the price of the first book on the detective stories shelf.",
+  "steps": [
+    {
+      "label": "打开分类 Short Stories",
+      "ok": true,
+      "ms": 132,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/short-stories_45/index.html"
+    },
+    {
+      "label": "读取页面并提交 price",
+      "ok": true,
+      "ms": 24,
+      "url": "http://127.0.0.1:62350/book-snapshot/catalogue/category/books/short-stories_45/index.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": "35.88",
+  "error": "",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

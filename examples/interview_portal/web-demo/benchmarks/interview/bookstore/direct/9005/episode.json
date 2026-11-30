@@ -1,0 +1,20 @@
+{
+  "family": "bookstore",
+  "strategy": "direct",
+  "id": 9005,
+  "goal": "Read the first listed title on the verse shelf.",
+  "steps": [
+    {
+      "label": "结束任务 · 无法将请求中的「verse」映射到可见入口",
+      "ok": true,
+      "ms": 0,
+      "url": "http://127.0.0.1:62350/book-snapshot/index.html"
+    }
+  ],
+  "hits": [],
+  "tool_calls": [],
+  "answer": null,
+  "error": "NoMatch · 无法将请求中的「verse」映射到可见入口",
+  "browser": "158.0.8127.37",
+  "start_url": "http://127.0.0.1:62350/book-snapshot/index.html"
+}

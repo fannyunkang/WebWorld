@@ -1,0 +1,25 @@
+# 面试展示入口
+
+在同一父目录中取得三个项目的演示分支，然后启动本机展示服务。运行环境为 Python 3.11 或 3.12。
+
+```powershell
+git clone -b interview/agent-workbenches-20261130 https://github.com/fannyunkang/WebWorld.git
+git clone -b interview/agent-workbenches-20261130 https://github.com/fannyunkang/lnxx-hr-agent.git
+git clone -b interview/agent-workbenches-20261130 https://github.com/fannyunkang/LLaMA-Factory.git
+python WebWorld/examples/interview_portal/interview_portal.py
+```
+
+浏览器打开 [面试首页](http://127.0.0.1:8766/)。首页可以进入 HR 同题对照、网页轨迹检查器和银行材料核对台。历史回放使用仓库内的样例。项目放在不同位置时，可通过 `HR_AGENT_REPO` 和 `BANK_AGENT_REPO` 指向对应仓库的根目录。
+
+在 Windows 上准备好 HR 仓库的 Java、Python 和前端依赖后，双击本目录的 `打开面试展示.cmd` 可以一起启动首页、员工工作台和评测控制台。
+
+## 网页现场运行
+
+在安装了 Chrome 的机器上，进入 WebWorld 根目录，安装浏览器与评分依赖并生成书店快照。若评分器使用独立的 Python 环境，将 `WEBARENA_PYTHON` 指向该环境的解释器。
+
+```powershell
+python -m pip install playwright requests beautifulsoup4 webarena-verified==1.2.3
+python examples/arena_lab/freeze_pages.py
+```
+
+在网页工作台选择书店任务并启动两种策略。点击步骤圆圈查看该步的页面元素、调用参数、执行反馈与截图。公开归档保留标准化轨迹与截图，原始浏览器 Trace 和 HAR 可在自己的现场运行目录中查看。商城环境、WebMCP 和评分口径见[实验说明](../arena_lab/README.md)。

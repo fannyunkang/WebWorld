@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f0">
+  <title>项目面试演示 · 樊昀康</title>
+  <style>
+    :root { color-scheme: light; --paper:#f3f5f0; --ink:#192e28; --muted:#50605a; --green:#1c4938; --line:#d1dad2 }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 "Inter","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif; -webkit-font-smoothing:antialiased }
+    main { width:min(100%,1712px); padding:clamp(32px,4.2vw,68px) clamp(20px,3.55vw,60px) 42px; margin:auto }
+    header { border-bottom:2px solid #284539; padding-bottom:clamp(16px,1.5vw,25px); margin-bottom:clamp(20px,1.85vw,32px) }
+    h1 { margin:0; font-size:clamp(36px,3.5vw,60px); font-weight:750; letter-spacing:-.045em; line-height:1.15 }
+    header p { margin:10px 0 0; color:var(--muted); font-size:clamp(16px,1.25vw,21px) }
+    .projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.3vw,23px) }
+    article { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:15px; background:white }
+    .preview { display:block; position:relative; background:#e9ede7; border-bottom:1px solid #e1e6e0; overflow:hidden }
+    .preview img { display:block; width:100%; height:auto; aspect-ratio:1140/610; object-fit:cover; transition:transform .25s }
+    .preview:hover img { transform:scale(1.018) }
+    .body { flex:1; display:flex; flex-direction:column; padding:clamp(18px,1.5vw,26px) }
+    h2 { margin:0; font-size:clamp(20px,1.72vw,31px); line-height:1.32; letter-spacing:-.035em; font-weight:710 }
+    .body p { margin:12px 0 24px; font-size:clamp(15px,1.16vw,20px); line-height:1.72; color:#3c5047 }
+    .actions { margin-top:auto }
+    .primary { display:inline-flex; align-items:center; gap:16px; padding:10px 16px; border-radius:6px; background:var(--green); color:white; font-weight:600; text-decoration:none; font-size:clamp(15px,1.05vw,18px) }
+    .primary:hover { background:#123728 }
+    .arrow { font-size:1.15em; line-height:1 }
+    nav { display:flex; flex-wrap:wrap; gap:5px 17px; margin-top:14px }
+    nav a { color:#275642; font-size:clamp(14px,1vw,17px); text-underline-offset:4px; text-decoration-color:#759887 }
+    a:focus-visible { outline:3px solid #b36b12; outline-offset:3px }
+    .preview:focus-visible { outline-offset:-4px; z-index:1 }
+    @media(max-width:920px) { main { max-width:700px } .projects { grid-template-columns:1fr; gap:22px } .body { padding:20px } h2 { font-size:24px } }
+    @media(prefers-reduced-motion:reduce) { .preview img { transition:none } }
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>项目面试演示</h1><p>樊昀康 · AI 应用与后端开发</p></header>
+  <div class="projects">
+    <article aria-labelledby="hr">
+      <a class="preview" href="http://127.0.0.1:8767/" aria-label="进入宏图人力知识 Agent"><img src="portal-assets/hr.jpg" width="1140" height="610" alt="员工年假余额问答，附工具调用记录"></a>
+      <div class="body"><h2 id="hr">宏图人力知识 Agent</h2>
+        <p>用演示员工账号查询年假余额，查看回答调用了哪个工具；再切换到评测台，对照不同角色能看到的薪酬制度。</p>
+        <div class="actions"><a class="primary" href="http://127.0.0.1:8767/">打开员工工作台 <span class="arrow" aria-hidden="true">→</span></a>
+          <nav aria-label="人力项目辅助入口"><a href="http://127.0.0.1:8766/live/hr.html">同题对照</a><a href="http://127.0.0.1:8765/">现场评测</a><a href="hr-upgrade/frontend/public/evaluation.html">评测报告</a><a href="面试讲稿.html#hr">启动与讲稿</a></nav>
+        </div>
+      </div>
+    </article>
+    <article aria-labelledby="web">
+      <a class="preview" href="http://127.0.0.1:8766/live/web.html" aria-label="进入 WebWorld 网页操作 Agent"><img src="portal-assets/web.jpg" width="1140" height="610" alt="两种策略现场运行及浏览器截图"></a>
+      <div class="body"><h2 id="web">WebWorld 网页操作 Agent</h2>
+        <p>逐步检查网页元素、动作参数和执行反馈，对照操作前后截图；也可现场运行直接与检索辅助两种策略。</p>
+        <div class="actions"><a class="primary" href="http://127.0.0.1:8766/live/web.html">打开轨迹检查器 <span class="arrow" aria-hidden="true">→</span></a>
+          <nav aria-label="网页项目辅助入口"><a href="http://127.0.0.1:8766/live/web.html#flow">现场对跑</a><a href="http://127.0.0.1:8766/live/web.html#visualization">测试可视化</a><a href="http://127.0.0.1:8766/live/web.html#comparison">操作模式比较</a><a href="web-demo/benchmarks/interview/index.html">历史配对实验</a><a href="面试讲稿.html#web">启动与讲稿</a></nav>
+        </div>
+      </div>
+    </article>
+    <article aria-labelledby="bank">
+      <a class="preview" href="http://127.0.0.1:8766/live/bank.html" aria-label="进入银行客户经理 Agent"><img src="portal-assets/bank.jpg" width="1140" height="610" alt="银行补件后的双产品材料核对结果"></a>
+      <div class="body"><h2 id="bank">银行客户经理 Agent</h2>
+        <p>选择演示企业，编辑并补交一份业务材料。对照两款产品的材料清单，观察新增覆盖项和仍需补交的资料。</p>
+        <div class="actions"><a class="primary" href="http://127.0.0.1:8766/live/bank.html">打开材料核对台 <span class="arrow" aria-hidden="true">→</span></a>
+          <nav aria-label="银行项目辅助入口"><a href="bank-demo/runs/20261130-132634-547766/index.html">授信调查案例</a><a href="面试讲稿.html#bank">启动与讲稿</a></nav>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

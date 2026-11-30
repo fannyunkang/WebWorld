@@ -1,0 +1,58 @@
+[
+  {
+    "engine": "selenium",
+    "version": "4.54.0",
+    "utc": "2026-11-30T07:31:40.621461+00:00",
+    "rows": [
+      {
+        "id": 9001,
+        "answer": "It's Only the Himalayas",
+        "expected": "It's Only the Himalayas",
+        "passed": true,
+        "browser": "158.0.8127.37"
+      },
+      {
+        "id": 9002,
+        "answer": "47.82",
+        "expected": "47.82",
+        "passed": true,
+        "browser": "158.0.8127.37"
+      },
+      {
+        "id": 9005,
+        "answer": "A Light in the Attic",
+        "expected": "A Light in the Attic",
+        "passed": true,
+        "browser": "158.0.8127.37"
+      }
+    ]
+  },
+  {
+    "engine": "playwright",
+    "version": "1.63.0",
+    "utc": "2026-11-30T07:31:33.217981+00:00",
+    "rows": [
+      {
+        "id": 9001,
+        "answer": "It's Only the Himalayas",
+        "expected": "It's Only the Himalayas",
+        "passed": true,
+        "browser": "158.0.8127.37"
+      },
+      {
+        "id": 9002,
+        "answer": "47.82",
+        "expected": "47.82",
+        "passed": true,
+        "browser": "158.0.8127.37"
+      },
+      {
+        "id": 9005,
+        "answer": "A Light in the Attic",
+        "expected": "A Light in the Attic",
+        "passed": true,
+        "browser": "158.0.8127.37"
+      }
+    ]
+  }
+]
