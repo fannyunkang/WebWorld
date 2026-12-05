@@ -1,0 +1,259 @@
+{
+  "started": "2026-12-05T13:45:53.334171+00:00",
+  "rounds": 3,
+  "pollSeconds": 0.2,
+  "samples": [
+    {
+      "task": 9001,
+      "trial": 1,
+      "start": "2026-12-05T13:45:53.334171+00:00",
+      "id": "6729317555104c57a8827e454992dc5b",
+      "submitMs": 9.42,
+      "scoreCompleteMs": 9868.47,
+      "observedMs": 10092.69,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 22.04
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 5333.9
+        },
+        {
+          "phase": "done",
+          "seenMs": 10092.68
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9002,
+      "trial": 1,
+      "start": "2026-12-05T13:46:03.427161+00:00",
+      "id": "2f79abb15cd64189b0572c238d74a645",
+      "submitMs": 26.2,
+      "scoreCompleteMs": 7743.21,
+      "observedMs": 7939.64,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 59.95
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 5267.3
+        },
+        {
+          "phase": "done",
+          "seenMs": 7939.63
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 0.0,
+          "answer": "35.88",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "提交值或访问路径不符合验收条件",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9002,
+      "trial": 2,
+      "start": "2026-12-05T13:46:11.366428+00:00",
+      "id": "7ed48e54cf4e49c88f2fe1d9cded5abc",
+      "submitMs": 22.99,
+      "scoreCompleteMs": 7083.72,
+      "observedMs": 7102.97,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 36.16
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 5051.98
+        },
+        {
+          "phase": "done",
+          "seenMs": 7102.97
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 0.0,
+          "answer": "35.88",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "提交值或访问路径不符合验收条件",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9001,
+      "trial": 2,
+      "start": "2026-12-05T13:46:18.469607+00:00",
+      "id": "b9be07cf65ac4c84b9ae7d7b8831efe4",
+      "submitMs": 5.94,
+      "scoreCompleteMs": 7007.5,
+      "observedMs": 7188.32,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 44.2
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 4700.04
+        },
+        {
+          "phase": "done",
+          "seenMs": 7188.31
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9001,
+      "trial": 3,
+      "start": "2026-12-05T13:46:25.658513+00:00",
+      "id": "ccb010192adb45cab2a054178cc4bf6f",
+      "submitMs": 21.96,
+      "scoreCompleteMs": 6897.18,
+      "observedMs": 7023.6,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 45.85
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 4966.1
+        },
+        {
+          "phase": "done",
+          "seenMs": 7023.59
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9002,
+      "trial": 3,
+      "start": "2026-12-05T13:46:32.682298+00:00",
+      "id": "71456a53aa804f93bffd0486777c2f9e",
+      "submitMs": 24.65,
+      "scoreCompleteMs": 6954.46,
+      "observedMs": 7069.35,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 45.85
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 4989.76
+        },
+        {
+          "phase": "done",
+          "seenMs": 7069.34
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 0.0,
+          "answer": "35.88",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "提交值或访问路径不符合验收条件",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    }
+  ]
+}

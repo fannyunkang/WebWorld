@@ -35,3 +35,7 @@ python examples/arena_lab/freeze_pages.py
 ## 银行材料验收
 
 在银行卡片选择企业后进入现场补件，或点击“材料验收实测与错误率”查看独立标注的逐次结果。虚构企业档案、验收 Skill 与报告随同级 LLaMA-Factory 面试分支提供。
+
+## 第四期性能与回归
+
+从首页点击“性能与回归总览”，查看三个项目的业务通过率、Locust 分档时延、HR SSE 逐次事件，以及网页作业提交至评分的时间。[复跑与基线比较](performance/README.md)
