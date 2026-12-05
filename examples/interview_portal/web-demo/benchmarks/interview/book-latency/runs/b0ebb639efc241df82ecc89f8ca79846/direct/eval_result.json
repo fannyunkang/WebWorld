@@ -1,0 +1,39 @@
+{
+  "task_id": 9002,
+  "intent_template_id": 9002,
+  "sites": [
+    "shopping"
+  ],
+  "task_revision": 1,
+  "status": "success",
+  "score": 1.0,
+  "evaluators_results": [
+    {
+      "evaluator_name": "AgentResponseEvaluator",
+      "status": "success",
+      "score": 1.0,
+      "actual": "{\n  \"task_type\": \"RETRIEVE\",\n  \"status\": \"SUCCESS\",\n  \"retrieved_data\": [\n    \"47.82\"\n  ],\n  \"error_details\": null\n}",
+      "actual_normalized": {
+        "task_type": "retrieve",
+        "retrieved_data": [
+          "47.82"
+        ],
+        "status": "success"
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "success",
+        "retrieved_data": [
+          "47.82"
+        ]
+      },
+      "assertions": null,
+      "error_msg": null,
+      "should_not_exist": null
+    }
+  ],
+  "error_msg": null,
+  "webarena_verified_version": "1.2.3",
+  "webarena_verified_evaluator_checksum": "35c3385b1db4b3378657589f95f50defd4234bd36e5b93d44733fd561b01db4e",
+  "webarena_verified_data_checksum": "7b1b5dae265c1e632de48846ac8b28165299206209d9c2dabbbf294d4e245d13"
+}

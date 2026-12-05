@@ -1,5 +1,8 @@
 """Grade completed episodes with WebArena-Verified and build a portable local dashboard."""
+import phase_trace
+IMPORT_START = phase_trace.start()
 import argparse
+import sys
 from collections import defaultdict, Counter
 from importlib.metadata import version
 import json
@@ -38,7 +41,13 @@ def failure(ep,payload):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("run",type=Path)
+    parser.add_argument("--wait-for-browser", action="store_true",
+                        help="Preload evaluator dependencies, then accept one ready signal on stdin")
     args=parser.parse_args();root=args.run.resolve()
+    phase_trace.finish(root, "scorer", "scorer_import", IMPORT_START)
+    if args.wait_for_browser and sys.stdin.buffer.readline() != b"grade\n":
+        raise SystemExit("Browser run did not authorize scoring")
+    grade_start = phase_trace.start()
     files=sorted(root.glob("*/*/*/episode.json"))
     if not files: raise ValueError("No episodes")
     episodes=[(p,load(p)) for p in files]
@@ -94,6 +103,7 @@ def main():
     save(root/"results.json",out)
     data=json.dumps(out,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     (root/"index.html").write_text((HERE/"dashboard.html").read_text(encoding="utf8").replace("/*RUN_DATA*/",data),encoding="utf8")
+    phase_trace.finish(root, "scorer", "grade_and_archive", grade_start)
     print(json.dumps(summary,ensure_ascii=False))
 
 if __name__=="__main__": main()

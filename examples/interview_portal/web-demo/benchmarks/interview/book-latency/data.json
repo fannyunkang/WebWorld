@@ -1,0 +1,753 @@
+{
+  "environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "arch": "AMD64",
+    "python": "3.10.10",
+    "logicalCpu": 16,
+    "physicalCpu": 8,
+    "ramGiB": 15.42,
+    "processor": "AMD Ryzen 9 4900H with Radeon Graphics",
+    "httpx": "0.28.1",
+    "runtimeFiles": {
+      "web_worker": "1f1e2cb80b16a23d7c359543ed03cc622694f8a6dd7e7d774ea86543e5de0ae1",
+      "browser_runner": "7a2682c191f545fb1244bb7e087c84085280a10f5f0fd58e54ab8c7788b87470",
+      "scorer": "cac40696dffdd864dcbb16f1995537bc2241e95c154cbcbc7c4d01bfdce323e9",
+      "bank_intake": "477c21bcdddfd4484ba98928ee6a6346c171ba0fc214499f41e6400e98fc46d2",
+      "hr_stack": "fa0b3bc470b792139ea7652f88267db83c4ffa78823ebecef39cf610b1216cd3"
+    },
+    "browser": "Chrome 158.0.8127.89",
+    "stepBudget": 8,
+    "scorer": "webarena-verified 1.2.3",
+    "snapshotManifestHash": "b4fbad5caf2148b29b06ea2ca5a0684d0efe2f102d067a993060ae73e9859248"
+  },
+  "batches": {
+    "archive": {
+      "jobs": [
+        {
+          "task": 9002,
+          "trial": 1,
+          "start": "2026-12-05T14:19:14.394456+00:00",
+          "id": "b0ebb639efc241df82ecc89f8ca79846",
+          "submitMs": 21.79,
+          "scoreCompleteMs": 6977.32,
+          "observedMs": 7218.93,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 44.2
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 5038.26
+            },
+            {
+              "phase": "done",
+              "seenMs": 7218.93
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "a8c695c34f4ee4fdfb50dc39c1b46a2d195bb21cf731b251230182eeb4145ccf",
+                "network.har": "af9ca72e9b8a4bf1b6c1aca749524ac2be55127d4faa886f9742e7362a5b3f0f"
+              },
+              "folder": "runs/b0ebb639efc241df82ecc89f8ca79846/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "0e733f58898c137b19fc64925a6b8be1048ef99c940530aba5d10d4aac3ec5e7",
+                "network.har": "1558cf63568e459d1a7cc70d03ae03ff87c833ae8d5f23dd1297dc9b63ca1668"
+              },
+              "folder": "runs/b0ebb639efc241df82ecc89f8ca79846/retrieval"
+            }
+          },
+          "error": "",
+          "phases": []
+        },
+        {
+          "task": 9002,
+          "trial": 2,
+          "start": "2026-12-05T14:19:21.613903+00:00",
+          "id": "af615f4e1ffc4273b4470ba33ebe61c8",
+          "submitMs": 16.47,
+          "scoreCompleteMs": 7602.84,
+          "observedMs": 8740.21,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 27.25
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 6275.57
+            },
+            {
+              "phase": "done",
+              "seenMs": 8740.21
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "4772aa3e14b3ed769042d6da2caf0f7558539116b575dfc9cec90ed1a830c080",
+                "network.har": "9f0900dd957d0babeca03a2d57b9a3ee18eab164a1812c895927a114eb799d56"
+              },
+              "folder": "runs/af615f4e1ffc4273b4470ba33ebe61c8/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "9aef689231c4331c98b339b2cceb7862dffa8b49b00567b5a24e1b67c19bf9d0",
+                "network.har": "035bce352e7dc118c9e12d28c0c56474abebd09f5197bd6086f906de1cb02806"
+              },
+              "folder": "runs/af615f4e1ffc4273b4470ba33ebe61c8/retrieval"
+            }
+          },
+          "error": "",
+          "phases": []
+        },
+        {
+          "task": 9002,
+          "trial": 3,
+          "start": "2026-12-05T14:19:45.757916+00:00",
+          "id": "6a13dc846cf343f3910a06fb1b0253e7",
+          "submitMs": 24.61,
+          "scoreCompleteMs": 7276.36,
+          "observedMs": 7350.54,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 45.99
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 5309.04
+            },
+            {
+              "phase": "done",
+              "seenMs": 7350.53
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "51123322900a90be77988fc9a182c949e3e6c8456e6fd14e405e7916df0bdd91",
+                "network.har": "ed400543277990c833635b8ea35c691910b2b96e8f9cd47a8076c34a10e79f95"
+              },
+              "folder": "runs/6a13dc846cf343f3910a06fb1b0253e7/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "a14692d9452228a68aa59549925b5352ab767ece4ff38c66fe0b491dba883291",
+                "network.har": "e92cb48fe7e15e7c8ba341f796cdcd5fdcc3f43369d1c97d94dd9af67dc3880f"
+              },
+              "folder": "runs/6a13dc846cf343f3910a06fb1b0253e7/retrieval"
+            }
+          },
+          "error": "",
+          "phases": []
+        }
+      ],
+      "p50": 7276.36,
+      "passed": 6,
+      "total": 6,
+      "suitePassed": 12,
+      "phaseP50": {}
+    },
+    "control": {
+      "jobs": [
+        {
+          "task": 9002,
+          "trial": 1,
+          "start": "2026-12-05T14:38:56.291238+00:00",
+          "id": "e807e72ccca548bd9c10ff40b97da3d0",
+          "submitMs": 22.51,
+          "scoreCompleteMs": 6624.6,
+          "observedMs": 6811.54,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 36.44
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 4741.74
+            },
+            {
+              "phase": "done",
+              "seenMs": 6811.53
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "ebb3c4d5d28a298395e75761eba19e805540e32a3aa0f4173afe3ca75470e889",
+                "network.har": "e06fca39d6b1191e262577257a5d5edc585bb6180b5cece4a33e327f467dc0df"
+              },
+              "folder": "runs/e807e72ccca548bd9c10ff40b97da3d0/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "2a3246fd28ab4be8c7ba5d394ebe5c7a6f382d519ec6631ff6816e8909ca7a5d",
+                "network.har": "25b7caca281dd6ec2378584b2fb545e8eaa3fedc962f34e5a46208c77cd4911a"
+              },
+              "folder": "runs/e807e72ccca548bd9c10ff40b97da3d0/retrieval"
+            }
+          },
+          "error": "",
+          "phases": [
+            {
+              "stage": "browser_launch",
+              "start": "2026-12-05T14:38:56.619045+00:00",
+              "ms": 776.06,
+              "worker": "browser",
+              "offsetMs": 327.81
+            },
+            {
+              "stage": "retrieval",
+              "start": "2026-12-05T14:38:57.517320+00:00",
+              "ms": 1719.26,
+              "worker": "browser",
+              "offsetMs": 1226.08
+            },
+            {
+              "stage": "direct",
+              "start": "2026-12-05T14:38:59.238188+00:00",
+              "ms": 955.5,
+              "worker": "browser",
+              "offsetMs": 2946.95
+            },
+            {
+              "stage": "scorer_import",
+              "start": "2026-12-05T14:39:01.039182+00:00",
+              "ms": 1704.15,
+              "worker": "scorer",
+              "offsetMs": 4747.94
+            },
+            {
+              "stage": "grade_and_archive",
+              "start": "2026-12-05T14:39:02.743842+00:00",
+              "ms": 52.71,
+              "worker": "scorer",
+              "offsetMs": 6452.6
+            }
+          ]
+        },
+        {
+          "task": 9002,
+          "trial": 2,
+          "start": "2026-12-05T14:39:03.102729+00:00",
+          "id": "7efa95f0589249e69c5e9dd14ba1cc2e",
+          "submitMs": 22.2,
+          "scoreCompleteMs": 7261.58,
+          "observedMs": 7274.22,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 47.31
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 5018.86
+            },
+            {
+              "phase": "done",
+              "seenMs": 7274.21
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "2060e6d21b3bc33f6cd7618899b3370bed3ed78271d9b98c975df7536c8c7527",
+                "network.har": "eb663883d71060585e28f64728598325384b285d45f30b65849dbf60b4e9c5f9"
+              },
+              "folder": "runs/7efa95f0589249e69c5e9dd14ba1cc2e/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "e9293b0d208bba656d1e06264cd2c87932e77905649aed20e9d927f4162fc2a3",
+                "network.har": "fa15ed686e3ba2dcdc075518960dffd39a0b22590ea4253be9f071b188987b37"
+              },
+              "folder": "runs/7efa95f0589249e69c5e9dd14ba1cc2e/retrieval"
+            }
+          },
+          "error": "",
+          "phases": [
+            {
+              "stage": "browser_launch",
+              "start": "2026-12-05T14:39:03.464892+00:00",
+              "ms": 754.96,
+              "worker": "browser",
+              "offsetMs": 362.16
+            },
+            {
+              "stage": "retrieval",
+              "start": "2026-12-05T14:39:04.327412+00:00",
+              "ms": 1816.06,
+              "worker": "browser",
+              "offsetMs": 1224.68
+            },
+            {
+              "stage": "direct",
+              "start": "2026-12-05T14:39:06.144144+00:00",
+              "ms": 997.8,
+              "worker": "browser",
+              "offsetMs": 3041.42
+            },
+            {
+              "stage": "scorer_import",
+              "start": "2026-12-05T14:39:07.979169+00:00",
+              "ms": 2164.31,
+              "worker": "scorer",
+              "offsetMs": 4876.44
+            },
+            {
+              "stage": "grade_and_archive",
+              "start": "2026-12-05T14:39:10.144130+00:00",
+              "ms": 66.77,
+              "worker": "scorer",
+              "offsetMs": 7041.4
+            }
+          ]
+        },
+        {
+          "task": 9002,
+          "trial": 3,
+          "start": "2026-12-05T14:39:24.439555+00:00",
+          "id": "f6e16e01f9e94ed79783c2d294e3a49d",
+          "submitMs": 22.17,
+          "scoreCompleteMs": 6751.24,
+          "observedMs": 6901.36,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 45.12
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 4821.5
+            },
+            {
+              "phase": "done",
+              "seenMs": 6901.34
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "87add60a7745dd950d2ad962103d3f2b2800e094809db40cb811100ad8a61efd",
+                "network.har": "4a17467d014d5c8f19e8065b7eda1c70d8fefebcdf2a5a0abe51e886f8f52601"
+              },
+              "folder": "runs/f6e16e01f9e94ed79783c2d294e3a49d/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "4729e1a8b7d4e23f565be72e707198b522dc6bf58018aeafe73cc0d934c73545",
+                "network.har": "3b645452ecb3d0faef7dd347e193b93c560cbc81cef611e780ae14243dd3e99f"
+              },
+              "folder": "runs/f6e16e01f9e94ed79783c2d294e3a49d/retrieval"
+            }
+          },
+          "error": "",
+          "phases": [
+            {
+              "stage": "browser_launch",
+              "start": "2026-12-05T14:39:24.784671+00:00",
+              "ms": 781.99,
+              "worker": "browser",
+              "offsetMs": 345.12
+            },
+            {
+              "stage": "retrieval",
+              "start": "2026-12-05T14:39:25.686832+00:00",
+              "ms": 1792.54,
+              "worker": "browser",
+              "offsetMs": 1247.28
+            },
+            {
+              "stage": "direct",
+              "start": "2026-12-05T14:39:27.479590+00:00",
+              "ms": 944.3,
+              "worker": "browser",
+              "offsetMs": 3040.03
+            },
+            {
+              "stage": "scorer_import",
+              "start": "2026-12-05T14:39:29.286939+00:00",
+              "ms": 1732.62,
+              "worker": "scorer",
+              "offsetMs": 4847.38
+            },
+            {
+              "stage": "grade_and_archive",
+              "start": "2026-12-05T14:39:31.020461+00:00",
+              "ms": 55.82,
+              "worker": "scorer",
+              "offsetMs": 6580.91
+            }
+          ]
+        }
+      ],
+      "p50": 6751.24,
+      "passed": 6,
+      "total": 6,
+      "suitePassed": 12,
+      "phaseP50": {
+        "browser_launch": 776.06,
+        "direct": 955.5,
+        "grade_and_archive": 55.82,
+        "retrieval": 1792.54,
+        "scorer_import": 1732.62
+      }
+    },
+    "optimized": {
+      "jobs": [
+        {
+          "task": 9002,
+          "trial": 1,
+          "start": "2026-12-05T14:40:31.485593+00:00",
+          "id": "b950b95f79584350b3479b257bd125ee",
+          "submitMs": 18.66,
+          "scoreCompleteMs": 4802.49,
+          "observedMs": 4830.03,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 44.27
+            },
+            {
+              "phase": "done",
+              "seenMs": 4830.02
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "a0a15ae4fa2fa7c187eaf6bdc77e16d4892fdd645125a6ff9f9ce84f975de24c",
+                "network.har": "0a34c7fc9324a3b722fcb6a9ebf9da618dde1cf6db5252bfcc3fa763810b114c"
+              },
+              "folder": "runs/b950b95f79584350b3479b257bd125ee/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "ebdbb37e2c316e063494b4749da34bdd38c3906517a7aa6e0f02ede86e4670ca",
+                "network.har": "162dce2901fe62a0ce2a7386cfbb92c3fba0715f3979d39d8c042139cd6291ab"
+              },
+              "folder": "runs/b950b95f79584350b3479b257bd125ee/retrieval"
+            }
+          },
+          "error": "",
+          "phases": [
+            {
+              "stage": "scorer_import",
+              "start": "2026-12-05T14:40:31.606921+00:00",
+              "ms": 2303.06,
+              "worker": "scorer",
+              "offsetMs": 121.33
+            },
+            {
+              "stage": "browser_launch",
+              "start": "2026-12-05T14:40:31.878331+00:00",
+              "ms": 850.83,
+              "worker": "browser",
+              "offsetMs": 392.74
+            },
+            {
+              "stage": "retrieval",
+              "start": "2026-12-05T14:40:32.864058+00:00",
+              "ms": 1984.1,
+              "worker": "browser",
+              "offsetMs": 1378.47
+            },
+            {
+              "stage": "direct",
+              "start": "2026-12-05T14:40:34.848656+00:00",
+              "ms": 956.23,
+              "worker": "browser",
+              "offsetMs": 3363.06
+            },
+            {
+              "stage": "grade_and_archive",
+              "start": "2026-12-05T14:40:36.109149+00:00",
+              "ms": 56.07,
+              "worker": "scorer",
+              "offsetMs": 4623.56
+            }
+          ]
+        },
+        {
+          "task": 9002,
+          "trial": 2,
+          "start": "2026-12-05T14:40:36.315035+00:00",
+          "id": "9bfb69134e0244d58bb6a7c27791db04",
+          "submitMs": 5.9,
+          "scoreCompleteMs": 5038.65,
+          "observedMs": 5212.54,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 31.54
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 4978.56
+            },
+            {
+              "phase": "done",
+              "seenMs": 5212.53
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "7961bfe1b47701ef99a72299ba9862e0c26db7fd371322c98d3b50c072b625b0",
+                "network.har": "94dfcf6f8959ba406f462a6cc5225a78c14231142ed7570bc8dd855bc61d6e46"
+              },
+              "folder": "runs/9bfb69134e0244d58bb6a7c27791db04/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "60cccf5b6adf904ec923a28c79741cee7a77d7159ce4c54b5ac61be7421792fa",
+                "network.har": "0be8d9ad6182dce0ba7e10b81b8ea9bd7af06a9eb3db27847375ecffc226c11f"
+              },
+              "folder": "runs/9bfb69134e0244d58bb6a7c27791db04/retrieval"
+            }
+          },
+          "error": "",
+          "phases": [
+            {
+              "stage": "scorer_import",
+              "start": "2026-12-05T14:40:36.423800+00:00",
+              "ms": 2233.58,
+              "worker": "scorer",
+              "offsetMs": 108.77
+            },
+            {
+              "stage": "browser_launch",
+              "start": "2026-12-05T14:40:36.681180+00:00",
+              "ms": 817.18,
+              "worker": "browser",
+              "offsetMs": 366.14
+            },
+            {
+              "stage": "retrieval",
+              "start": "2026-12-05T14:40:37.619959+00:00",
+              "ms": 2049.87,
+              "worker": "browser",
+              "offsetMs": 1304.92
+            },
+            {
+              "stage": "direct",
+              "start": "2026-12-05T14:40:39.669893+00:00",
+              "ms": 1083.74,
+              "worker": "browser",
+              "offsetMs": 3354.86
+            },
+            {
+              "stage": "grade_and_archive",
+              "start": "2026-12-05T14:40:41.135317+00:00",
+              "ms": 66.22,
+              "worker": "scorer",
+              "offsetMs": 4820.28
+            }
+          ]
+        },
+        {
+          "task": 9002,
+          "trial": 3,
+          "start": "2026-12-05T14:40:51.308688+00:00",
+          "id": "37522a1e8b5b4885b9f7c0188338f242",
+          "submitMs": 21.92,
+          "scoreCompleteMs": 4750.91,
+          "observedMs": 4966.55,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 61.52
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 4733.04
+            },
+            {
+              "phase": "done",
+              "seenMs": 4966.54
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "e8e229aad9fd31449259af57376beb7a59839066ccd699e1b360f5afc3cd96a0",
+                "network.har": "1af5c1c37d8c5ecd2476768393cedc0ad89b48e67e0633b15dd62d51c9af2a8a"
+              },
+              "folder": "runs/37522a1e8b5b4885b9f7c0188338f242/direct"
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "rawSha256": {
+                "trace.zip": "d89f98520fee4eca138d1871f5d0aee98d1a993af94435500b7fcc0466690a32",
+                "network.har": "941a75b89a179347c71561a469d4c4ac0d8664dbfc53e3f1fbc144b84dc8d5d9"
+              },
+              "folder": "runs/37522a1e8b5b4885b9f7c0188338f242/retrieval"
+            }
+          },
+          "error": "",
+          "phases": [
+            {
+              "stage": "scorer_import",
+              "start": "2026-12-05T14:40:51.413897+00:00",
+              "ms": 2309.5,
+              "worker": "scorer",
+              "offsetMs": 105.21
+            },
+            {
+              "stage": "browser_launch",
+              "start": "2026-12-05T14:40:51.691251+00:00",
+              "ms": 814.64,
+              "worker": "browser",
+              "offsetMs": 382.56
+            },
+            {
+              "stage": "retrieval",
+              "start": "2026-12-05T14:40:52.628959+00:00",
+              "ms": 1995.11,
+              "worker": "browser",
+              "offsetMs": 1320.27
+            },
+            {
+              "stage": "direct",
+              "start": "2026-12-05T14:40:54.625468+00:00",
+              "ms": 972.99,
+              "worker": "browser",
+              "offsetMs": 3316.78
+            },
+            {
+              "stage": "grade_and_archive",
+              "start": "2026-12-05T14:40:55.878178+00:00",
+              "ms": 62.22,
+              "worker": "scorer",
+              "offsetMs": 4569.49
+            }
+          ]
+        }
+      ],
+      "p50": 4802.49,
+      "passed": 6,
+      "total": 6,
+      "suitePassed": 12,
+      "phaseP50": {
+        "browser_launch": 817.18,
+        "direct": 972.99,
+        "grade_and_archive": 62.22,
+        "retrieval": 1995.11,
+        "scorer_import": 2303.06
+      }
+    }
+  }
+}

@@ -43,3 +43,18 @@ python examples/arena_lab/freeze_pages.py
 首页的「持续失败修复对照」展示 Qwen 年假明细和网页 9002 的修复前后对照。任选一轮，展开服务端 Trace 节点或切换截图、页面元素、动作参数和评分回执。[打开归档目录](web-demo/benchmarks/interview/repairs) · [同机复跑记录](performance/README.md#两项持续失败修复)
 
 首页的「Qwen 年假耗时对照」并排列出首个有效输出、完整回答、通过率与每轮工具回执。在左侧可切换上次 8.33 秒基线和本次同机优化前复测，右侧展示优化后的真实 Qwen 回答。三个仓库按上面的目录结构检出后，运行 `python examples/interview_portal/performance/build_leave_latency.py` 可从 HR 原始记录重新生成对照数据。[对照页面](web-demo/benchmarks/interview/leave-latency/index.html)
+
+### 网页 9002 提交至评分耗时
+
+首页「9002 网页耗时对照」可选本次同机复测或历史 7.28 秒基线，切换轮次、策略和步骤，查看书架导航、真实截图及独立评分回执。9002 在历史、同期优化前、优化后三批的端到端 P50 分别为 7276.36、6751.24、4802.49 ms。各批每种策略均为 3/3，通过路径为打开 Mystery 分类、读取首本书价格 47.82，共两步。[并排展示数据](web-demo/benchmarks/interview/book-latency/data.json)
+
+| 同机三轮阶段 P50（ms） | 浏览器启动 | 直接策略 | 检索辅助 | 独立评分器加载 | 评分与结果归档 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 优化前 | 776.06 | 955.50 | 1792.54 | 1732.62 | 55.82 |
+| 优化后 | 817.18 | 972.99 | 1995.11 | 2303.06 | 62.22 |
+
+门户在当前书店作业开始后即创建独立评分进程。评分依赖的加载与浏览器执行重叠，浏览器成功退出后才通过标准输入发出评分信号。快照 HTTP 服务的关闭检查间隔也从 500 ms 调整为 50 ms。每轮仍重新启动 Chrome，两种策略使用独立上下文，真实生成 HAR、Playwright Trace 和官方评分结果。各阶段计时有重叠，页面按实际时间戳绘制。历史批次没有新增的阶段探针。
+
+在运行中的面试门户上，从 WebWorld 根目录执行 `python examples/arena_lab/performance/web_job.py --tasks 9001 9002 --rounds 3 --out runs/new-book-batch.json`。每批共六个作业；目标任务的三次正式结果之外，另有独立冒烟验证：9002 再次通过双策略评分，重复提交返回 409。负向检查中，缺少浏览器完成信号时评分器中止，在临时副本中把提交值改为 35.88 时评分为 0。[本次优化前后批次及环境](../arena_lab/performance/book-latency)
+
+在保留三批原始 live-runs 的机器上，执行 `python examples/interview_portal/performance/build_book_latency.py --run-root <live-runs目录>` 重建展示数据。仓库附带标准化轨迹、截图、独立评分回执和原始 Trace/HAR 的 SHA-256，可直接回放；“本机原始 Trace”入口读取采样机器上的原始文件。

@@ -13,6 +13,7 @@ from time import perf_counter
 from playwright.sync_api import sync_playwright
 from policies import HERE, NoMatch, bookstore, memory_index, stock_task
 from trajectory import convert
+import phase_trace
 
 BOOKS="https://books.toscrape.com/"
 STOCK=[
@@ -142,10 +143,12 @@ def main():
             super().do_GET()
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(ShopHandler,directory=str(HERE)))
     # Only the controlled catalog page is served over loopback.
-    Thread(target=server.serve_forever,daemon=True).start()
+    Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
     try:
+        launch = phase_trace.start()
         with sync_playwright() as pw:
             browser=pw.chromium.launch(channel="chrome",headless=not args.headed,args=["--enable-features=WebMCP"])
+            phase_trace.finish(out, "browser", "browser_launch", launch)
             save(out/("environment-"+"-".join(args.suites)+".json"),{"browser":"Chrome "+browser.version,
                  "start_utc":datetime.now(timezone.utc).isoformat(),"step_budget":8,"suites":args.suites})
             if "bookstore" in args.suites:
@@ -154,7 +157,8 @@ def main():
                 for i,task in enumerate(book_tasks):
                     if args.task is not None and task["id"]!=args.task: continue
                     for strategy in (["direct","retrieval"] if i%2==0 else ["retrieval","direct"]):
-                        run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None))
+                        with phase_trace.span(out, "browser", strategy):
+                            run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None))
             if "webmcp" in args.suites:
                 url=f"http://127.0.0.1:{server.server_port}/shop.html"
                 for i,task in enumerate(STOCK):

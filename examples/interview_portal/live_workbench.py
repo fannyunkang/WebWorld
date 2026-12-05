@@ -1,4 +1,5 @@
 """One fresh browser pair per interview run, with progress read from its artifacts."""
+from contextlib import ExitStack
 from datetime import datetime, timezone
 import json
 import os
@@ -64,15 +65,30 @@ def execute(folder, task):
                         "--task",str(task),"--book-snapshot"]),
             ("scoring",[SCORER,LAB/"score.py",folder]),
         ]
-        for phase, command in commands:
-            manifest(folder,task,phase)
-            with (folder / (phase+".log")).open("w",encoding="utf8") as log:
-                result = subprocess.run(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=180)
-            if result.returncode:
-                lines = (folder/(phase+".log")).read_text(encoding="utf8",errors="replace").splitlines()
-                detail = next((s.strip() for s in reversed(lines) if "Error" in s), lines[-1] if lines else "")
-                hint = "请确认本机 Magento 已在 7780 端口启动，或选择书店任务。" if family=="magento" and phase=="running" else ""
-                raise RuntimeError(hint+detail[:270])
+        with ExitStack() as resources:
+            scorer = None
+            if family == "bookstore":
+                # Import in an isolated process while the browser runs. No result is
+                # read until bench exits successfully and its Trace and HAR are closed.
+                log = resources.enter_context((folder / "scoring.log").open("w", encoding="utf8"))
+                scorer = resources.enter_context(subprocess.Popen(
+                    [SCORER, LAB / "score.py", folder, "--wait-for-browser"], cwd=ROOT,
+                    env=env, stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT,
+                ))
+                resources.callback(scorer.kill)
+            for phase, command in commands:
+                manifest(folder,task,phase)
+                if phase == "scoring" and scorer is not None:
+                    scorer.communicate(input=b"grade\n", timeout=180)
+                    result = scorer
+                else:
+                    with (folder / (phase+".log")).open("w",encoding="utf8") as log:
+                        result = subprocess.run(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=180)
+                if result.returncode:
+                    lines = (folder/(phase+".log")).read_text(encoding="utf8",errors="replace").splitlines()
+                    detail = next((s.strip() for s in reversed(lines) if "Error" in s), lines[-1] if lines else "")
+                    hint = "请确认本机 Magento 已在 7780 端口启动，或选择书店任务。" if family=="magento" and phase=="running" else ""
+                    raise RuntimeError(hint+detail[:270])
         if len(read(folder/"results.json")["episodes"]) != 2:
             raise RuntimeError("本轮未生成完整的双策略结果")
         manifest(folder,task,"done")

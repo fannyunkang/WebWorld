@@ -1,0 +1,54 @@
+{
+  "started": "2026-12-05T14:44:08.863499+00:00",
+  "rounds": 1,
+  "pollSeconds": 0.2,
+  "samples": [
+    {
+      "task": 9002,
+      "trial": 1,
+      "start": "2026-12-05T14:44:08.863499+00:00",
+      "id": "c54fd70fc9c8476d8a68d1e0d9dbabe8",
+      "submitMs": 21.43,
+      "scoreCompleteMs": 6387.42,
+      "observedMs": 7206.87,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 527.37
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 6374.18
+        },
+        {
+          "phase": "done",
+          "seenMs": 7206.85
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": "",
+      "busyProbe": {
+        "passed": true,
+        "status": 409,
+        "detail": "本机已有任务正在运行，请稍后再试"
+      }
+    }
+  ]
+}

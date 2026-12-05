@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9002 网页任务耗时对照</title><link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="book.css"></head>
+<body><header><a href="/">← 面试首页</a><a href="../repairs/index.html">查看书架取值修复</a></header>
+<main><section class="heading"><h1>9002 网页任务耗时对照</h1><p>在侦探小说书架读取首本书的价格。直接和检索辅助策略各用独立浏览器会话，由 WebArena-Verified 评分。</p></section>
+<div class="pickers"><label>优化前对照 <select id="baseline"><option value="control">本次同机复测</option><option value="archive">上次 7.28 秒基线</option></select></label>
+<label>轮次 <select id="trial"><option value="0">第 1 轮</option><option value="1">第 2 轮</option><option value="2">第 3 轮</option></select></label>
+<label>回放策略 <select id="strategy"><option value="direct">直接操作</option><option value="retrieval">检索辅助</option></select></label>
+<label>轨迹位置 <select id="step"><option value="0">观察首页</option><option value="1" selected>选择书架</option><option value="2">读取价格</option><option value="3">独立评分</option></select></label></div>
+<div id="change" class="runline" aria-live="polite">正在读取实测报告…</div><div id="cards" class="grid" aria-live="polite"></div>
+<section class="method"><h3>计时口径与实测环境</h3><p id="env"></p><p>端到端耗时从客户端发出请求起算，到服务写入评分完成标记为止。浏览器启动含 Playwright 驱动；策略执行含独立会话、截图、HAR 和 Trace 归档；独立评分含判定与结果归档。时间线以同一刻度显示，色条重叠表示两个进程同时运行。未标色区间包含进程启动、索引准备、关闭与调度。</p>
+<a href="data.json" download>下载配对实测数据</a></section></main><script src="book.js"></script></body></html>
