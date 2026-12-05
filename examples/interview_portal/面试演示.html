@@ -37,6 +37,7 @@
     #hr-pair-form button {background:#20523e;color:white;cursor:pointer}
     #hr-pair-form a {color:#275642}
   .web-benchmark{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:16px 0}.web-benchmark label{display:grid;gap:4px;font-size:14px}.web-benchmark select,.web-benchmark button{font:inherit;padding:7px;border:1px solid #85a393;border-radius:5px}.web-benchmark button{background:#20523e;color:white;cursor:pointer}
+  .bank-launch{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bank-launch label{width:100%;font-weight:650}.bank-launch select{max-width:100%;border:1px solid #85a393;border-radius:5px;padding:8px;font:inherit}.bank-launch button{border:0;cursor:pointer}
   </style>
 </head>
 <body>
@@ -77,8 +78,11 @@
       <a class="preview" href="http://127.0.0.1:8766/live/bank.html" aria-label="进入银行客户经理 Agent"><img src="portal-assets/bank.jpg" width="1140" height="610" alt="银行补件后的双产品材料核对结果"></a>
       <div class="body"><h2 id="bank">银行客户经理 Agent</h2>
         <p>选择演示企业，编辑并补交一份业务材料。对照两款产品的材料清单，观察新增覆盖项和仍需补交的资料。</p>
-        <div class="actions"><a class="primary" href="http://127.0.0.1:8766/live/bank.html">打开材料核对台 <span class="arrow" aria-hidden="true">→</span></a>
-          <nav aria-label="银行项目辅助入口"><a href="bank-demo/runs/20261130-132634-547766/index.html">授信调查案例</a><a href="面试讲稿.html#bank">启动与讲稿</a></nav>
+        <div class="actions"><form class="bank-launch" action="http://127.0.0.1:8766/live/bank.html">
+            <label for="bank-company">演示企业</label>
+            <select name="company" id="bank-company"><option value="CUST-1001">杭州星河精密制造有限公司</option><option value="CUST-1002">宁波海联供应链有限公司</option><option value="CUST-1003">成都启明电子科技有限公司</option><option value="CUST-1004">苏州绿能环保工程有限公司</option></select>
+            <button class="primary">进入现场补件</button></form>
+          <nav aria-label="银行项目辅助入口"><a href="http://127.0.0.1:8766/live/bank.html#acceptance">材料验收实测与错误率</a><a href="bank-demo/runs/20261130-132634-547766/index.html">授信调查案例</a><a href="面试讲稿.html#bank">启动与讲稿</a></nav>
         </div>
       </div>
     </article>
