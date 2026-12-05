@@ -73,7 +73,11 @@ def trace_groups(path):
                 method=event.get("method")
                 if method == "evaluateExpression" and "/* first-frame-paint-timing */" in event.get("params", {}).get("expression", ""):
                     continue
-                if method=="screenshot":
+                params = event.get("params", {})
+                if method == "newCDPSession" or event.get("class") == "CDPSession":
+                    continue
+                viewport_boundary = method in ("waitForFunction","evaluateExpression") and "/* archive-viewport */" in params.get("expression", "")
+                if method=="screenshot" or viewport_boundary:
                     groups.append(batch)
                     batch=[]
                 elif method!="newPage":

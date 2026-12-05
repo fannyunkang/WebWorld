@@ -55,3 +55,17 @@ python examples/arena_lab/score.py $out
 - 每条任务每种策略执行一次，步数预算 8。所有上下文相互隔离。检索采用仓库内存索引、字段 BM25、轻量打分和通用手册；本批没有调用 LLM。报告分别显示全样本和成功样本的平均步数，包括提前停止情况。官方任务成功率、自建任务成功率分别统计。
 
 实验后可用 `wsl -d Ubuntu-20.04 -- docker stop webworld-interview-magento` 停止本机商城。离线报告可以继续使用。[官方评测器](https://github.com/ServiceNow/webarena-verified) · [公开练习书店](https://books.toscrape.com/) · [WebMCP 原生接口](https://developer.chrome.com/docs/ai/webmcp/imperative-api)
+
+## 9002 冷热最慢轮
+
+面试首页 WebWorld 卡片的「9002 冷热最慢轮」可回放历史异常、交错复核和各次验证。选择实验后可比较配置间最大值、P95、P50 与独立评分通过率，也可固定配置、策略和先后位置对照冷轮与热轮。逐步证据和最慢轮原始 Playwright Trace 随仓库发布。
+
+准备上述冻结书店、Chrome、Playwright 与独立评分环境后，从仓库根目录运行下列命令。使用新的清单文件名。每 5 轮重启评分器，Chrome 每轮重启，两种策略使用独立上下文。40 轮包含 A、B 各 20 轮，共 80 次策略执行。
+
+```powershell
+python examples/arena_lab/performance/order_control.py --run-root runs/cold-max --out runs/cold-max/balanced.json --rounds 40 --alternate --reuse-scorer --cold-comparison capture --candidate viewport
+```
+
+配置 A 复现上期设置。配置 B 可选 `continuous`（动作后直接截图并保留连续录屏）、`steps`（逐步真实截图和原生 DOM、动作 Trace）、`network`（从原生 Trace 导出 HAR）、`bundled`（额外合并固定站点的 CSS 与脚本）或 `viewport`（首屏菜单就绪检查与封面按视口加载）。复核历史两种合成调度时使用 `--cold-comparison frames`。每轮运行 ID 对应输出目录中的评分回执、三张截图、Trace、HAR 和阶段计时。发布页所用清单位于 `performance/cold-max/`。
+
+最终交错验证中，上期配置与视口加载候选的策略最大值为 1371.99 / 1239.62 ms，策略 P95 为 1272.20 / 1173.65 ms，FCP P95 为 244 / 200 ms。每版 40/40 次独立评分通过，全部两步提交 47.82，三张截图与历史像素归档的 SHA-256 一致。上期策略 P95 门槛为 1123.28 ms，因此现场工作台继续默认使用上期配置。

@@ -1,5 +1,6 @@
 """Run paired browser tasks. One fresh browser context and one HAR per episode."""
 import argparse
+from base64 import b64decode
 from io import BytesIO
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -12,11 +13,13 @@ import sys
 from threading import Thread
 from time import perf_counter
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
 from policies import HERE, NoMatch, bookstore, memory_index, stock_task
 from trajectory import convert
 import phase_trace
+import catalog_bundle
 from snapshot_asset import LOCAL_SRC, ORIGINAL_SRC, pinned
 
 BOOKS="https://books.toscrape.com/"
@@ -35,6 +38,9 @@ class Episode:
     def __init__(self,page,folder,profile_first_frame=False):
         self.profile_first_frame = profile_first_frame
         self.first_frame = {}
+        self.frame_timings = []
+        self.capture_profile = "classic"
+        self.cdp = None
         self.page,self.folder=page,folder
         self.steps,self.hits,self.tool_calls=[],[],[]
         self.spans = []
@@ -59,11 +65,29 @@ class Episode:
         pending=image.with_suffix(".part")
         with self.measure("archive", "screenshot"):
             started = perf_counter()
-            image_bytes = self.page.screenshot(type="jpeg", quality=62, timeout=8000)
+            if index and self.capture_profile != "classic":
+                # This fixed-viewport snapshot has no editable controls in use.
+                # The traced readiness call also delimits the end of this action.
+                if self.capture_profile == "continuous":
+                    self.page.wait_for_function("/* archive-viewport */ () => document.fonts.status === 'loaded'", timeout=8000)
+                else:
+                    self.page.evaluate("/* archive-viewport */ () => document.fonts.ready.then(() => true)")
+                if self.cdp is None:
+                    self.cdp = self.page.context.new_cdp_session(self.page)
+                packet = self.cdp.send("Page.captureScreenshot", {"format":"jpeg", "quality":62,
+                                       "optimizeForSpeed":self.capture_profile in ("network", "bundled", "viewport"), "fromSurface":True, "captureBeyondViewport":False})
+                image_bytes = b64decode(packet["data"], validate=True)
+            else:
+                image_bytes = self.page.screenshot(type="jpeg", quality=62, timeout=8000)
             captured = perf_counter()
             pending.write_bytes(image_bytes)
+            flushed = perf_counter()
             pending.replace(image)
             written = perf_counter()
+        if self.profile_first_frame:
+            self.frame_timings.append(dict(index=index, captureMs=(captured-started)*1000,
+                                           writeMs=(flushed-captured)*1000, replaceMs=(written-flushed)*1000,
+                                           bytes=len(image_bytes)))
         if self.profile_first_frame and index == 0:
             # Read Paint Timing only after the real frame is archived. It overlaps
             # navigation and capture and must not be summed with host-side spans.
@@ -106,17 +130,37 @@ class Episode:
                        f"{row['ms']} ms · {self.page.url}",index)
 
 
-def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_navigation=False):
+def export_trace_har(trace, target, browser_version):
+    """Export the actual HAR entries already collected by Playwright tracing."""
+    with ZipFile(trace) as archive:
+        context = json.loads(archive.open("trace.trace").readline())
+        entries = [json.loads(line)["snapshot"] for line in archive.read("trace.network").splitlines()]
+    # HAR 1.2 makes pages optional. Remove their references when exporting
+    # standalone request records. Bodies remain available in the native ZIP.
+    for entry in entries:
+        entry.pop("pageref", None)
+        entry["response"]["content"].pop("_sha1", None)
+    target.write_text(json.dumps({"log": {"version": "1.2",
+        "creator": {"name": "Playwright Trace", "version": context["playwrightVersion"]},
+        "browser": {"name": "chromium", "version": browser_version}, "entries": entries}},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+
+
+def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_navigation=False,capture_profile="classic"):
     folder=root/family/strategy/str(task["id"])
     folder.mkdir(parents=True)
     ep = Episode(None, folder, profile_first_frame=family=="bookstore" and task["id"]==9002)
+    native_har = capture_profile in ("network", "bundled", "viewport")
     with ep.measure("setup", "new_context"):
+        har_options = {} if native_har else {"record_har_path": folder/"network.har", "record_har_content": "omit"}
         ctx = browser.new_context(viewport={"width":1280,"height":850}, storage_state=storage,
-                                  record_har_path=folder/"network.har", record_har_content="omit")
+                                  **har_options)
     ctx.set_default_timeout(6500)
     def start_trace():
         with ep.measure("setup", "start_trace"):
-            ctx.tracing.start(snapshots=True, screenshots=True)
+            # The fixed task already captures a full JPEG at each observed state.
+            # Keep native actions, DOM snapshots and network events in both modes.
+            ctx.tracing.start(snapshots=True, screenshots=capture_profile in ("classic", "continuous"))
     if not trace_at_navigation:
         start_trace()
     with ep.measure("setup", "new_page"):
@@ -124,6 +168,7 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_
     if trace_at_navigation:
         start_trace()
     ep.page = page
+    ep.capture_profile = capture_profile
     answer=None
     error=""
     ep.event("context","建立独立浏览器会话","done",browser.version)
@@ -133,7 +178,12 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_
             page.goto(url,wait_until="domcontentloaded",timeout=30000)
         if family=="bookstore":
             with ep.measure("page", "wait_menu"):
-                page.locator(".side_categories").wait_for()
+                if capture_profile != "viewport" or not page.evaluate("""() => {
+                    const menu = document.querySelector('.side_categories');
+                    return menu && menu.getClientRects().length > 0 &&
+                           getComputedStyle(menu).visibility === 'visible';
+                }"""):
+                    page.locator(".side_categories").wait_for()
         if family=="webmcp" and strategy=="webmcp":
             page.wait_for_selector('body[data-webmcp="ready"]',state="attached")
         if family=="magento": page.locator("#nav").wait_for(timeout=25000)
@@ -157,6 +207,8 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_
         with ep.measure("archive", "flush_trace_and_har"):
             ctx.tracing.stop(path=folder/"trace.zip")
             ctx.close()
+            if native_har:
+                export_trace_har(folder/"trace.zip", folder/"network.har", browser.version)
     record={"family":family,"strategy":strategy,"id":task["id"],"goal":task["goal"],"steps":ep.steps,
             "hits":ep.hits,"tool_calls":ep.tool_calls,"answer":answer,"error":error,
             "browser":browser.version,"start_url":url}
@@ -168,6 +220,7 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_
          "retrieved_data":None if error or task_type=="NAVIGATE" else [answer],"error_details":error or None})
     if ep.first_frame:
         save(folder/"first-frame.json", ep.first_frame)
+        save(folder/"frame-timings.json", ep.frame_timings)
     save(folder/"strategy-spans.json", ep.spans)
     print(f"{family} {task['id']} {strategy}: {len(ep.steps)} steps, {error or 'submitted'}",flush=True)
 
@@ -189,6 +242,9 @@ def main():
                    help="Test starting native tracing after blank-tab creation")
     p.add_argument("--default-frame-pipeline", action="store_true",
                    help="Replay the original headless 9002 frame scheduling")
+    p.add_argument("--original-action-capture", action="store_true", help="Replay the previous 9002 capture and delivery settings")
+    p.add_argument("--capture-profile", choices=("classic","continuous","steps","network","bundled","viewport"),
+                   default="classic", help="Task 9002 evidence capture / snapshot delivery configuration")
     args=p.parse_args()
     book_tasks=json.loads((HERE/"tasks.json").read_text(encoding="utf8"))
     magento_tasks=json.loads((HERE/"magento_tasks.json").read_text(encoding="utf8"))
@@ -210,8 +266,16 @@ def main():
         "/book-snapshot/static/oscar/fonts/" + f.name: f
         for f in font_dir.glob("*%3F*") if f.is_file()
     } if args.book_snapshot and not args.original_font_paths else {}
+    fast_capture = (os.name == "nt" and not args.headed and args.book_snapshot and args.task == 9002
+                    and args.suites == ["bookstore"] and not args.original_action_capture
+                    and not args.default_frame_pipeline and not args.original_font_paths and args.capture_profile != "classic")
+    profile = args.capture_profile if fast_capture else "classic"
+    native_har = profile in ("network", "bundled", "viewport")
+    bundle = profile in ("bundled", "viewport")
+    font_url = "/book-snapshot/static/oscar/fonts/fontawesome-webfont.woff%3Fv=3.2.1"
     class ShopHandler(SimpleHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        disable_nagle_algorithm = fast_capture
         # Avoid initializing the Windows registry MIME database on the first
         # HTML request. Unknown extensions retain the standard-library behavior.
         snapshot_types = {".html": "text/html", ".css": "text/css", ".js": "application/javascript",
@@ -229,13 +293,31 @@ def main():
             font = encoded_fonts.get(urlsplit(path).path)
             return str(font) if font else super().translate_path(path)
 
+        def end_headers(self):
+            if native_har and self.path.startswith("/book-snapshot/") and not self.path.endswith(".html"):
+                self.send_header("Cache-Control", "private, max-age=3600, immutable")
+            super().end_headers()
+
         def send_head(self):
+            if bundle and self.path == catalog_bundle.BUNDLE:
+                content = catalog_bundle.widgets(snapshot)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/javascript")
+                self.send_header("Content-Length", str(len(content)))
+                self.end_headers()
+                return BytesIO(content)
             if local_script:
                 path = Path(self.translate_path(self.path))
                 if path.suffix == ".html" and path.resolve().is_relative_to(snapshot) and path.is_file():
                     body = path.read_bytes().replace(ORIGINAL_SRC, LOCAL_SRC)
+                    if bundle:
+                        body = catalog_bundle.package(snapshot, body)
+                        if profile == "viewport":
+                            body = catalog_bundle.defer_offscreen_covers(body)
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html")
+                    if fast_capture and font_url in encoded_fonts:
+                        self.send_header("Link", f'<{font_url}>; rel=preload; as=font; type="font/woff"; crossorigin')
                     self.send_header("Content-Length", str(len(body)))
                     self.end_headers()
                     return BytesIO(body)
@@ -264,7 +346,8 @@ def main():
             phase_trace.finish(out, "browser", "browser_launch", launch)
             save(out/("environment-"+"-".join(args.suites)+".json"),{"browser":"Chrome "+browser.version,
                  "start_utc":datetime.now(timezone.utc).isoformat(),"step_budget":8,"suites":args.suites,
-                 "frame_barrier": frame_barrier,
+                 "frame_barrier": frame_barrier, "direct_capture": fast_capture, "continuous_filmstrip": profile in ("classic","continuous"),
+                 "har_from_native_trace": native_har, "bundled_catalog": bundle, "capture_profile": profile,
                  "snapshot_jquery": "pinned-local" if local_script else "original-url"})
             if "bookstore" in args.suites:
                 book_url=f"http://127.0.0.1:{server.server_port}/book-snapshot/index.html" if args.book_snapshot else BOOKS
@@ -276,7 +359,8 @@ def main():
                     for strategy in (("direct","retrieval") if direct_first else ("retrieval","direct")):
                         with phase_trace.span(out, "browser", strategy):
                             run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None),
-                                        trace_at_navigation=args.book_snapshot and task["id"]==9002 and args.trace_at_navigation)
+                                        trace_at_navigation=args.book_snapshot and task["id"]==9002 and args.trace_at_navigation,
+                                        capture_profile=profile)
             if "webmcp" in args.suites:
                 url=f"http://127.0.0.1:{server.server_port}/shop.html"
                 for i,task in enumerate(STOCK):

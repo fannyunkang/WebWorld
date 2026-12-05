@@ -21,10 +21,22 @@ def run(args):
     worker = ScoringWorker()
     atexit.register(worker.close)
     rows = []
+    arm_trials = [0, 0]
     for trial in range(1, args.rounds + 1):
         first = "retrieval" if args.alternate and trial % 2 == 0 else "direct"
         original_fonts = args.original_font_paths or (args.font_crossover and trial % 4 in (0, 1))
         default_frames = args.default_frame_pipeline or (args.frame_crossover and trial % 4 in (0, 1))
+        arm = None
+        within_arm = trial
+        if args.cold_comparison:
+            # Five jobs share one scorer. ABABA/BABAB swaps the cold job each block.
+            arm = (trial - 1) % 2
+            if (trial - 1) % 5 == 0:
+                worker.close()
+            arm_trials[arm] += 1
+            within_arm = arm_trials[arm]
+            first = "direct" if within_arm % 2 else "retrieval"
+            default_frames = args.cold_comparison == "frames" and arm == 0
         folder = args.run_root.resolve() / uuid4().hex
         folder.mkdir(parents=True)
         with ExitStack() as resources:
@@ -38,6 +50,8 @@ def run(args):
                 resources.callback(scorer.kill)
             subprocess.run([sys.executable, args.lab / "bench.py", "--out", folder, "--suites", "bookstore",
                             "--task", "9002", "--book-snapshot", "--book-first", first,
+                            *(["--original-action-capture"] if args.original_action_capture or args.cold_comparison == "frames" or (args.cold_comparison == "capture" and arm == 0) else []),
+                            *(["--capture-profile", args.candidate] if args.cold_comparison == "capture" and arm == 1 else []),
                             *(["--default-frame-pipeline"] if default_frames else []),
                             *(["--original-font-paths"] if original_fonts else []),
                             *(["--trace-at-navigation"] if args.trace_at_navigation else [])],
@@ -54,6 +68,8 @@ def run(args):
                          id=folder.name, phases=phases, strategies={
             s["strategy"]:dict(score=s["score"], answer=s["answer"], expected=s["expected"], steps=len(s["steps"])) for s in episodes
         }))
+        if arm is not None:
+            rows[-1].update(arm=arm, withinArm=within_arm, block=(trial-1)//5+1)
         print(f"round {trial}/{args.rounds} · {first} first · {folder.name}", flush=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x",encoding="utf8") as f:
@@ -77,7 +93,14 @@ if __name__ == "__main__":
     p.add_argument("--default-frame-pipeline", action="store_true")
     p.add_argument("--frame-crossover", action="store_true",
                    help="Test default/modified/modified/default frame scheduling in four-round blocks")
+    p.add_argument("--original-action-capture", action="store_true")
+    p.add_argument("--cold-comparison", choices=("frames","capture"))
+    p.add_argument("--candidate", choices=("continuous","steps","network","bundled","viewport"), default="viewport")
     args=p.parse_args()
+    if args.cold_comparison and (not args.alternate or not args.reuse_scorer or args.rounds % 20
+                                or args.frame_crossover or args.font_crossover or args.default_frame_pipeline
+                                or args.original_action_capture or args.original_font_paths or args.trace_at_navigation):
+        p.error("Balanced cold comparison requires --alternate --reuse-scorer and 20-round multiples")
     if args.frame_crossover and (not args.alternate or args.default_frame_pipeline
                                  or args.font_crossover or args.rounds % 4):
         p.error("Frame crossover requires alternating order in complete four-round blocks")
