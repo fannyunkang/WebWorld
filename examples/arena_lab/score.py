@@ -1,6 +1,10 @@
 """Grade completed episodes with WebArena-Verified and build a portable local dashboard."""
 import phase_trace
 IMPORT_START = phase_trace.start()
+from contextlib import redirect_stdout, redirect_stderr
+from time import perf_counter
+import os
+import traceback
 import argparse
 import sys
 from collections import defaultdict, Counter
@@ -38,15 +42,7 @@ def failure(ep,payload):
     if msg: return "执行异常"
     return "提交值或访问路径不符合验收条件"
 
-def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("run",type=Path)
-    parser.add_argument("--wait-for-browser", action="store_true",
-                        help="Preload evaluator dependencies, then accept one ready signal on stdin")
-    args=parser.parse_args();root=args.run.resolve()
-    phase_trace.finish(root, "scorer", "scorer_import", IMPORT_START)
-    if args.wait_for_browser and sys.stdin.buffer.readline() != b"grade\n":
-        raise SystemExit("Browser run did not authorize scoring")
+def grade(root):
     grade_start = phase_trace.start()
     files=sorted(root.glob("*/*/*/episode.json"))
     if not files: raise ValueError("No episodes")
@@ -105,5 +101,47 @@ def main():
     (root/"index.html").write_text((HERE/"dashboard.html").read_text(encoding="utf8").replace("/*RUN_DATA*/",data),encoding="utf8")
     phase_trace.finish(root, "scorer", "grade_and_archive", grade_start)
     print(json.dumps(summary,ensure_ascii=False))
+
+def run_service():
+    import_ms = (perf_counter() - IMPORT_START[1]) * 1000
+    completed = 0
+    for line in sys.stdin:
+        root = Path(json.loads(line))
+        ok = False
+        with (root / "scoring.log").open("a", encoding="utf8") as log, redirect_stdout(log), redirect_stderr(log):
+            try:
+                save(root / "scorer-session.json", dict(pid=os.getpid(), warm=completed > 0,
+                     importStart=IMPORT_START[0], sessionImportMs=import_ms))
+                with (root / "scorer-phases.jsonl").open("a", encoding="utf8") as output:
+                    stamp = phase_trace.start()[0] if completed else IMPORT_START[0]
+                    output.write(json.dumps(dict(stage="scorer_import", start=stamp,
+                                                 ms=0 if completed else import_ms)) + "\n")
+                grade(root)
+                completed += 1
+                ok = True
+            except Exception:
+                traceback.print_exc()
+        print(json.dumps(dict(id=root.name, ok=ok)), flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("run",type=Path,nargs="?")
+    parser.add_argument("--serve", action="store_true")
+    parser.add_argument("--wait-for-browser", action="store_true",
+                        help="Preload evaluator dependencies, then accept one ready signal on stdin")
+    args=parser.parse_args()
+    if args.serve:
+        if args.run or args.wait_for_browser:
+            parser.error("--serve accepts job paths on stdin")
+        run_service()
+        return
+    if not args.run:
+        parser.error("run directory required")
+    root=args.run.resolve()
+    phase_trace.finish(root, "scorer", "scorer_import", IMPORT_START)
+    if args.wait_for_browser and sys.stdin.buffer.readline() != b"grade\n":
+        raise SystemExit("Browser run did not authorize scoring")
+    grade(root)
 
 if __name__=="__main__": main()

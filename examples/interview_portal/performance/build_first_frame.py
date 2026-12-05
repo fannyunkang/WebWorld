@@ -50,12 +50,15 @@ def episode(job, root, side, out):
     return row
 
 
-def stats(jobs):
+FRAME_METRICS = ("firstFrame", "total", "fcp", "capture", "write", "fonts", "captureOther")
+
+
+def stats(jobs, names=FRAME_METRICS):
     stats_by_side = {}
     for side in ("both", *SIDES):
         rows = [(j[s], j["first"] == s) for j in jobs for s in SIDES if side in ("both", s)]
         metrics = {}
-        for name in ("firstFrame", "total", "fcp", "capture", "write", "fonts", "captureOther"):
+        for name in names:
             values = [(r["metrics"][name], first) for r, first in rows if r["metrics"][name] is not None]
             first = [v for v, flag in values if flag]
             second = [v for v, flag in values if not flag]
@@ -65,7 +68,7 @@ def stats(jobs):
     return stats_by_side
 
 
-def build(src, root, out):
+def paired_report(src, root, out, read_episode=episode, names=FRAME_METRICS):
     (out / "frames").mkdir(parents=True, exist_ok=True)
     result = {"batches": {}}
     seen = set()
@@ -82,11 +85,15 @@ def build(src, root, out):
                 raise ValueError(f"Invalid order or duplicate job {job['id']}")
             seen.add(job["id"])
             jobs.append(dict(id=job["id"], trial=i, first=order[0],
-                             **{s: episode(job, root / job["id"], s, out) for s in SIDES}))
+                             **{s: read_episode(job, root / job["id"], s, out) for s in SIDES}))
         if len(jobs) != 20:
             raise ValueError("Expected 20 rounds per version")
-        result["batches"][version] = dict(jobs=jobs, stats=stats(jobs))
-    save(out / "data.json", result)
+        result["batches"][version] = dict(jobs=jobs, stats=stats(jobs, names))
+    return result
+
+
+def build(src, root, out):
+    save(out / "data.json", paired_report(src, root, out))
 
 
 if __name__ == "__main__":

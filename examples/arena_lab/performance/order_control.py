@@ -1,4 +1,6 @@
 """Run task 9002 with a fixed or alternating strategy order and independent scoring."""
+import atexit
+from contextlib import ExitStack
 import argparse
 import json
 import os
@@ -14,28 +16,39 @@ def run(args):
     if args.out.exists():
         raise FileExistsError(args.out)
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", NO_PROXY="localhost,127.0.0.1")
+    sys.path.insert(0, str(LAB))
+    from scoring_worker import ScoringWorker
+    worker = ScoringWorker()
+    atexit.register(worker.close)
     rows = []
     for trial in range(1, args.rounds + 1):
         first = "retrieval" if args.alternate and trial % 2 == 0 else "direct"
+        original_fonts = args.original_font_paths or (args.font_crossover and trial % 4 in (0, 1))
         folder = args.run_root.resolve() / uuid4().hex
         folder.mkdir(parents=True)
-        with (folder / "scoring.log").open("wb") as log, subprocess.Popen(
-            [args.scorer_python, args.lab / "score.py", folder, "--wait-for-browser"],
-            env=env, stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT,
-        ) as scorer:
-            try:
-                subprocess.run([sys.executable, args.lab / "bench.py", "--out", folder, "--suites", "bookstore",
-                                "--task", "9002", "--book-snapshot", "--book-first", first,
-                                *(["--original-font-paths"] if args.original_font_paths else [])],
-                               env=env, check=True, timeout=180)
+        with ExitStack() as resources:
+            if args.reuse_scorer:
+                worker.start(args.scorer_python, args.lab, env)
+            else:
+                log = resources.enter_context((folder / "scoring.log").open("wb"))
+                scorer = resources.enter_context(subprocess.Popen(
+                    [args.scorer_python, args.lab / "score.py", folder, "--wait-for-browser"],
+                    env=env, stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT))
+                resources.callback(scorer.kill)
+            subprocess.run([sys.executable, args.lab / "bench.py", "--out", folder, "--suites", "bookstore",
+                            "--task", "9002", "--book-snapshot", "--book-first", first,
+                            *(["--original-font-paths"] if original_fonts else []),
+                            *(["--trace-at-navigation"] if args.trace_at_navigation else [])],
+                           env=env, check=True, timeout=180)
+            if args.reuse_scorer:
+                worker.grade(folder)
+            else:
                 scorer.communicate(input=b"grade\n", timeout=180)
                 if scorer.returncode:
                     raise RuntimeError(f"Independent scorer failed: {folder / 'scoring.log'}")
-            finally:
-                scorer.kill()
         phases = [json.loads(s) for s in (folder / "browser-phases.jsonl").read_text().splitlines()]
         episodes = json.loads((folder / "results.json").read_text(encoding="utf8"))["episodes"]
-        rows.append(dict(trial=trial, first=first, id=folder.name, phases=phases, strategies={
+        rows.append(dict(trial=trial, first=first, originalFonts=original_fonts, id=folder.name, phases=phases, strategies={
             s["strategy"]:dict(score=s["score"], answer=s["answer"], expected=s["expected"], steps=len(s["steps"])) for s in episodes
         }))
         print(f"round {trial}/{args.rounds} · {first} first · {folder.name}", flush=True)
@@ -54,7 +67,13 @@ if __name__ == "__main__":
     p.add_argument("--alternate", action="store_true")
     p.add_argument("--original-font-paths", action="store_true",
                    help="Reproduce the pre-fix font-serving control on the same snapshot")
+    p.add_argument("--font-crossover", action="store_true",
+                   help="Test original/fixed/fixed/original font handling in balanced four-round blocks")
+    p.add_argument("--reuse-scorer", action="store_true")
+    p.add_argument("--trace-at-navigation", action="store_true")
     args=p.parse_args()
+    if args.font_crossover and (not args.alternate or args.original_font_paths or args.rounds % 4):
+        p.error("Font crossover requires alternating order in complete four-round blocks")
     if args.rounds < 1 or (args.alternate and args.rounds % 2):
         p.error("Use a positive round count and an even count for counterbalanced runs")
     run(args)

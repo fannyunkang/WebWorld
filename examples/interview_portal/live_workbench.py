@@ -1,4 +1,5 @@
 """One fresh browser pair per interview run, with progress read from its artifacts."""
+import atexit
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import json
@@ -35,6 +36,10 @@ TASKS = {t["id"]:dict(id=t["id"],family=family,title=TITLES[t["id"]],goal=t["goa
          for family,file in [("bookstore","tasks.json"),("magento","magento_tasks.json")]
          for t in read(LAB / file)}
 gate = Lock()
+sys.path.insert(0, str(LAB))
+from scoring_worker import ScoringWorker
+price_scorer = ScoringWorker()
+atexit.register(price_scorer.close)
 
 
 def manifest(folder, task, phase, message=""):
@@ -67,7 +72,9 @@ def execute(folder, task):
         ]
         with ExitStack() as resources:
             scorer = None
-            if family == "bookstore":
+            if task == 9002:
+                price_scorer.start(SCORER, LAB, env)
+            elif family == "bookstore":
                 # Import in an isolated process while the browser runs. No result is
                 # read until bench exits successfully and its Trace and HAR are closed.
                 log = resources.enter_context((folder / "scoring.log").open("w", encoding="utf8"))
@@ -78,6 +85,9 @@ def execute(folder, task):
                 resources.callback(scorer.kill)
             for phase, command in commands:
                 manifest(folder,task,phase)
+                if phase == "scoring" and task == 9002:
+                    price_scorer.grade(folder)
+                    continue
                 if phase == "scoring" and scorer is not None:
                     scorer.communicate(input=b"grade\n", timeout=180)
                     result = scorer

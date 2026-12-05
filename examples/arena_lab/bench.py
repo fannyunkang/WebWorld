@@ -73,7 +73,14 @@ class Episode:
                 "bytes": len(image_bytes),
                 "paint": self.page.evaluate("""() => { /* first-frame-paint-timing */
                     const entry = performance.getEntriesByName("first-contentful-paint")[0];
-                    return {fcpMs: entry?.startTime ?? null, originMs: performance.timeOrigin};
+                    const nav = performance.getEntriesByType("navigation")[0];
+                    const resources = performance.getEntriesByType("resource")
+                        .filter(r => /\.(css|js)$|\/fonts\//.test(r.name))
+                        .map(r => ({url:r.name, start:r.startTime, end:r.responseEnd,
+                                    bytes:r.transferSize, blocking:r.renderBlockingStatus}));
+                    return {fcpMs: entry?.startTime ?? null, originMs: performance.timeOrigin,
+                            responseStart:nav.responseStart, responseEnd:nav.responseEnd,
+                            interactive:nav.domInteractive, dcl:nav.domContentLoadedEventEnd, resources};
                 }"""),
             }
 
@@ -99,15 +106,24 @@ class Episode:
                        f"{row['ms']} ms · {self.page.url}",index)
 
 
-def run_episode(browser,root,task,strategy,family,url,act,storage=None):
+def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_navigation=False):
     folder=root/family/strategy/str(task["id"])
     folder.mkdir(parents=True)
-    ctx=browser.new_context(viewport={"width":1280,"height":850}, storage_state=storage,
-                            record_har_path=folder/"network.har",record_har_content="omit")
+    ep = Episode(None, folder, profile_first_frame=family=="bookstore" and task["id"]==9002)
+    with ep.measure("setup", "new_context"):
+        ctx = browser.new_context(viewport={"width":1280,"height":850}, storage_state=storage,
+                                  record_har_path=folder/"network.har", record_har_content="omit")
     ctx.set_default_timeout(6500)
-    ctx.tracing.start(snapshots=True,screenshots=True)
-    page=ctx.new_page()
-    ep=Episode(page,folder,profile_first_frame=family=="bookstore" and task["id"]==9002)
+    def start_trace():
+        with ep.measure("setup", "start_trace"):
+            ctx.tracing.start(snapshots=True, screenshots=True)
+    if not trace_at_navigation:
+        start_trace()
+    with ep.measure("setup", "new_page"):
+        page = ctx.new_page()
+    if trace_at_navigation:
+        start_trace()
+    ep.page = page
     answer=None
     error=""
     ep.event("context","建立独立浏览器会话","done",browser.version)
@@ -169,6 +185,8 @@ def main():
     p.add_argument("--book-snapshot",action="store_true",help="Use the frozen upstream bookstore HTML at localhost")
     p.add_argument("--original-font-paths", action="store_true",
                    help="Replay the historical snapshot font URL handling for paired measurements")
+    p.add_argument("--trace-at-navigation", action="store_true",
+                   help="Test starting native tracing after blank-tab creation")
     args=p.parse_args()
     book_tasks=json.loads((HERE/"tasks.json").read_text(encoding="utf8"))
     magento_tasks=json.loads((HERE/"magento_tasks.json").read_text(encoding="utf8"))
@@ -249,7 +267,8 @@ def main():
                     direct_first = args.book_first == "direct" or (args.book_first == "scheduled" and i % 2 == 0)
                     for strategy in (("direct","retrieval") if direct_first else ("retrieval","direct")):
                         with phase_trace.span(out, "browser", strategy):
-                            run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None))
+                            run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None),
+                                        trace_at_navigation=args.book_snapshot and task["id"]==9002 and args.trace_at_navigation)
             if "webmcp" in args.suites:
                 url=f"http://127.0.0.1:{server.server_port}/shop.html"
                 for i,task in enumerate(STOCK):

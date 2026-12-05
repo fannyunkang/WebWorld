@@ -128,3 +128,35 @@ python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS
 ```
 
 用原始归档重建发布数据可执行 `python examples/interview_portal/performance/build_first_frame.py --run-root RUNS`。重建新批次时，以 `--source` 传入包含 control.json、optimized.json 和对应 control-host.json、optimized-host.json 的目录（主机记录由 host_metadata.py 生成）。仓库内可查逐次计时、标准化轨迹、截图、原生字体等待日志、字体请求及评分回执。本机原始 Trace 链接指向采样机器上对应的 ZIP。
+
+### 9002 先跑开销分解
+
+[面试对照页](web-demo/benchmarks/interview/stage-latency/index.html)可切换直接操作、检索辅助或合并统计，查看各阶段 P50、P95、先跑开销和独立评分；按轮次回放原图、元素、动作参数与执行反馈。[原始批次及环境记录](../arena_lab/performance/stage-latency)
+
+上期 223.4 ms 先跑开销中，原生 newPage 占 66.5 ms，导航至菜单就绪 51.6 ms，首屏截图 23.8 ms，页面操作与检索 34.2 ms，后续归档 33.1 ms，其余 14.1 ms。此次增加了上下文、Trace 初始化、标签页和浏览器 Navigation Timing 探针。正式同机对照每版 20 轮，直接与检索各先跑 10 次。
+
+| 合计，每版 40 次 | 优化前 P50 / P95 / 先跑开销（ms） | 优化后 P50 / P95 / 先跑开销（ms） |
+| --- | ---: | ---: |
+| 策略总耗时 | 1015.6 / 1247.0 / 198.3 | 978.5 / 1260.3 / 147.1 |
+| 上下文、Trace 和建页 | 189.9 / 235.1 / 65.7 | 180.0 / 222.1 / 48.6 |
+| 首屏导航至菜单就绪 | 268.0 / 320.3 / 35.9 | 249.2 / 304.3 / 20.5 |
+| 首屏截图 | 75.5 / 94.5 / 28.6 | 71.7 / 91.1 / 41.6 |
+| 检索与页面操作 | 183.0 / 222.6 / 31.1 | 176.7 / 218.7 / 12.4 |
+| 后续截图与轨迹归档 | 275.2 / 332.3 / 32.2 | 277.4 / 323.1 / 21.4 |
+| 其他 | 24.7 / 31.3 / 4.8 | 23.3 / 28.5 / 2.6 |
+
+单独试过延后原生 Trace 到建页之后，20 轮初始化先跑开销为 67.4 ms。本次采用评分进程复用。门户按需启动独立进程加载 WebArena-Verified，首轮冷启动纳入统计。后续 19 轮复用依赖，每轮重新读取当前提交与 HAR，重新创建配置、reader 和 evaluator，重新评分和归档。浏览器仍然每轮重启，策略使用独立上下文。评分器导入与先跑策略的重叠均值从 1023 ms 降至 47 ms，80 次均以两步、47.82 通过。策略 P95 有 13.3 ms 回升；尾部样本与整体中位数走向不同。
+
+上期 FCP P50 为 176 → 202 ms，主文档完成时间基本相同，主样式表返回到 FCP 的中位间隔为 149.5 → 172.2 ms。额外 16 轮使用「原字体 / 修复 / 修复 / 原字体」四轮区组，两个版本和两种先跑顺序等量。各版本 16 次 FCP 的 P50 为 176 → 186 ms，四个区组的中位差分别为 −18、+22、+14、+2 ms。该对照支持字体加载路径影响部分样本，无法将历史的全部 26 ms 归因于字体。当前正式批次一直使用修复后的字体。
+
+从仓库根目录运行下列命令。LAB 为准备好冻结书店资源的实验目录，RUNS 为归档目录，SCORER 为 WebArena-Verified 的解释器。每条命令的输出文件须使用新路径。
+
+```text
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER --alternate --rounds 20 --out control.json
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER --alternate --rounds 20 --reuse-scorer --out optimized.json
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER --alternate --rounds 16 --font-crossover --out font-crossover.json
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER --alternate --rounds 20 --trace-at-navigation --out navigation-trace.json
+python examples/interview_portal/performance/build_stage_latency.py --run-root RUNS
+```
+
+重建发布批次需保留上期 first-frame 和本期四批次的原始运行目录；新批次可用 --source 指定包含四个清单与两份 host_metadata.py 输出的目录。仓库附带完整展示数据、真实截图与逐次评分，本机保留原始 Trace ZIP 和 HAR。

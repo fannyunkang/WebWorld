@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9002 先跑开销分解 · WebWorld</title>
+<link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="../book-latency/book.css">
+<style>
+main{max-width:1190px}.heading{margin-bottom:20px}.numbers td,.numbers th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.numbers{min-width:600px}
+.numbers thead{background:#eff5f1}.numbers tr.total{background:#e7f1eb;font-weight:700}.numbers th[scope=row]{font-weight:550}.grid img{max-height:300px}.grid pre{max-height:20rem;overflow:auto}
+.grid article,.grid small{overflow-wrap:anywhere}.method p{max-width:92ch}.pickers label{display:grid;font-size:14px;gap:3px}.method details{border-top:1px solid #dce5de;margin-top:10px}
+.stack{display:flex;gap:2px;height:14px;margin:8px 0 5px;border-radius:4px;overflow:hidden}.stack span{height:100%}
+.numbers thead th[colspan]{text-align:center}.numbers thead tr:nth-child(2) th{text-align:right}.numbers tbody td:nth-child(5),.numbers thead th[colspan]:last-child{border-left:1px solid #cfdbd3}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px;color:#3b5148;font-size:14px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+</style></head><body><header><a href="/">← 面试首页</a><a href="../first-frame/index.html">上期首屏截图对照</a></header>
+<main><section class="heading"><h1>9002 先跑开销分解</h1><p>在 Mystery 书架提交首本书的价格。对照每轮重新启动评分进程与复用评分进程时，两种网页策略的浏览器轨迹。</p></section>
+<section class="method"><div class="sectionhead"><h2>优化前后 · 阶段耗时</h2><label>统计范围 <select id="cohort"><option value="both">两种策略合计</option><option value="direct">直接操作</option><option value="retrieval">检索辅助</option></select></label></div>
+<p id="outcome" aria-live="polite">正在读取实测数据…</p>
+<div class="scroll"><table class="numbers"><thead><tr><th rowspan="2">阶段（ms）</th><th colspan="3">优化前</th><th colspan="3">优化后</th></tr>
+<tr><th>P50</th><th>P95</th><th>先跑开销</th><th>P50</th><th>P95</th><th>先跑开销</th></tr></thead><tbody id="budget"></tbody></table></div>
+<details><summary>展开上下文、标签页和首屏渲染明细</summary><div class="scroll"><table class="numbers"><thead><tr><th>计时点（ms）</th><th>优化前 P50</th><th>P95</th><th>先跑开销</th><th>优化后 P50</th><th>P95</th><th>先跑开销</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p>首次内容绘制（FCP）、主文档响应和 DOMContentLoaded 来自浏览器导航时钟，会与策略阶段重叠。FCP 表示首次画出页面内容的时刻。</p></details></section>
+<section class="method"><h2>223 毫秒与 FCP 的来源</h2><p id="history"></p><div class="stack" id="stack" aria-hidden="true"></div><div class="key" id="key"></div><p id="fcp"></p><p id="experiment"></p>
+<details><summary>查看四组字体交错实验和评分器重叠计时</summary><div id="blocks"></div><p id="overlap"></p><p id="pilot"></p></details></section>
+<section><h2>逐轮核对</h2><div class="pickers"><label>回放策略<select id="side"><option value="direct">直接操作</option><option value="retrieval">检索辅助</option></select></label>
+<label>配对轮次<select id="round"></select></label><label>轨迹位置<select id="step"><option value="0">观察首页</option><option value="1">打开分类</option><option value="2">读取价格</option><option value="3">独立评分</option></select></label></div>
+<div class="grid" id="cards" aria-live="polite"></div></section>
+<section class="method"><h2>如何复核</h2><p id="host"></p><p>每版 20 轮，每种策略先跑、后跑各 10 次。每轮启动新 Chrome，每个策略使用独立上下文。优化组保留首次冷启动，后续 19 轮复用评分进程的依赖，每轮根据当轮轨迹和提交值重新构建评分实例。</p>
+<p>先跑开销取先跑与后跑两组平均值之差；同一策略的总耗时可按互斥阶段逐次加总，各阶段的 P50、P95 分别统计。P95 取排序后的第 ⌈0.95 × 样本数⌉ 项。策略总耗时含归档；浏览器启动和独立评分另计。归档含动作后截图、Trace、HAR 和轨迹转换。「其他」包含事件、读取探针及尾部文件写入。</p>
+<a href="data.json" download>下载配对数据与归因证据</a></section></main><script src="stages.js"></script></body></html>
