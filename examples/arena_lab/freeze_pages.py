@@ -7,6 +7,7 @@ import re
 from urllib.parse import urljoin,urlsplit
 import requests
 from bs4 import BeautifulSoup
+from snapshot_asset import DIGEST, RELATIVE, REMOTE, pinned
 
 HERE=Path(__file__).resolve().parent
 BASE="https://books.toscrape.com/"
@@ -29,6 +30,14 @@ def fetch(url):
     raise last
 
 def main():
+    if not pinned(DEST):
+        response = requests.get(REMOTE, timeout=25)
+        response.raise_for_status()
+        if sha256(response.content).hexdigest() != DIGEST:
+            raise ValueError("Upstream jQuery differs from the pinned release")
+        vendor = DEST / RELATIVE
+        vendor.parent.mkdir(parents=True, exist_ok=True)
+        vendor.write_bytes(response.content)
     home=BeautifulSoup(fetch(BASE).read_bytes(),"html.parser")
     urls={BASE}
     for a in home.select(".side_categories a"):

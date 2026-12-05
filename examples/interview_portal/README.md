@@ -76,3 +76,30 @@ python examples/arena_lab/freeze_pages.py
 分词器每个进程选择一次 jieba 或现有回退。Windows 无界面书店快照使用软件渲染，快照服务复用 HTTP 连接并直接识别常见 MIME 类型；真实 JPEG 以原质量和分辨率写入并原子替换。逐项分段位于每条现场轨迹的 strategy-spans.json。归档中的原生 Trace/HAR 哈希用于复核。
 
 从 WebWorld 根目录运行 `python examples/arena_lab/performance/web_job.py --tasks 9001 9002 --rounds 3 --out runs/new-retrieval.json`。可通过 `python examples/arena_lab/performance/order_control.py --run-root <live-runs目录> --out runs/new-order.json --scorer-python <评分解释器>` 复测当前版本的相反顺序。随仓库发布的 order-control.json 是改动前测得的诊断批次。运行 `python examples/interview_portal/performance/build_retrieval_latency.py --run-root <live-runs目录>` 可由三个已归档批次和原始轨迹重建页面。
+
+### 9002 交替顺序评测
+
+从面试首页 WebWorld 项目卡片打开「9002 交替顺序评测」。可按策略、先跑或后跑、轮次和步骤筛选，查看两版真实截图、动作参数、评分回执和分段耗时。[展示页面](web-demo/benchmarks/interview/order-gap/index.html) · [两批原始计时和环境](../arena_lab/performance/order-gap)
+
+每个版本各 20 轮。奇数轮直接先跑，偶数轮检索辅助先跑；每轮启动新浏览器，两种策略使用独立上下文。每种策略各有 10 次先跑和 10 次后跑。80 次真实执行均用两步提交 47.82，通过 WebArena-Verified 独立评分。
+
+| 策略总耗时 | 优化前 P50 | 优化后 P50 | 优化前 P95 | 优化后 P95 |
+| --- | ---: | ---: | ---: | ---: |
+| 直接操作 | 1190.64 ms | 1143.30 ms | 1530.18 ms | 1328.16 ms |
+| 检索辅助 | 1152.99 ms | 1110.46 ms | 1406.08 ms | 1303.68 ms |
+
+先前固定顺序的三轮 P50 差约 317 ms。交替后，优化前同一轮「检索 − 直接」的平均值在检索先跑组为 +294.31 ms，在直接先跑组为 −324.91 ms。两组均值再平均为 −15.30 ms，两组之差的一半给出的先跑开销估计为 309.61 ms。其中首屏截图 116.79 ms、页面操作 85.74 ms、检索 0.14 ms，其余归档及其他工作合计 106.94 ms。检索辅助每次查询累计平均 4.35 ms。
+
+快照包含同步加载的公网 jQuery。保留原始 HTML 和金标哈希，从快照服务返回 HTML 时把该引用指向本机相同版本、经 SHA-256 校验的发布文件。两批各 40 份 HAR 内的首次脚本请求 P50 从 165.66 降到 26.25 ms。优化后的先跑开销仍有 277.04 ms，首屏截图贡献 124.44 ms。两批按版本先后执行，这些观测值受主机及网络状态影响。
+
+复跑时使用两个包含相同源页面的独立 arena_lab 副本。对照副本使用原始快照（无 vendor/jquery-1.9.1.min.js），优化副本先执行其 freeze_pages.py，生成并校验本机资源。保留相同 Chrome、评分器与快照清单。确保 Python 可运行 Playwright，评分解释器已安装 webarena-verified。分别用两个副本替换下列命令中的 LAB，以不同、尚不存在的输出文件名运行两次。
+
+```text
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER_PYTHON --alternate --rounds 20 --out BATCH.json
+```
+
+已发布的两批 ID 和计时在 examples/arena_lab/performance/order-gap。使用保留原始目录的 RUNS 执行下列命令可重建报告。仓库包含 80 条标准化轨迹、独立评分、分段时间与真实截图。原始 Playwright ZIP 和 HAR 保留在采样机器上，其哈希位于每次执行的证据 JSON 中。
+
+```text
+python examples/interview_portal/performance/build_order_gap.py --run-root RUNS
+```

@@ -1,5 +1,6 @@
 """Run paired browser tasks. One fresh browser context and one HAR per episode."""
 import argparse
+from io import BytesIO
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from functools import partial
@@ -15,6 +16,7 @@ from playwright.sync_api import sync_playwright
 from policies import HERE, NoMatch, bookstore, memory_index, stock_task
 from trajectory import convert
 import phase_trace
+from snapshot_asset import LOCAL_SRC, ORIGINAL_SRC, pinned
 
 BOOKS="https://books.toscrape.com/"
 STOCK=[
@@ -157,6 +159,8 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     for suite in args.suites:
         if (out/suite).exists(): p.error("批次目录已含该任务集，请使用新的 --out")
+    snapshot = (HERE / "book-snapshot").resolve()
+    local_script = args.book_snapshot and "bookstore" in args.suites and pinned(snapshot)
     class ShopHandler(SimpleHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         # Avoid initializing the Windows registry MIME database on the first
@@ -166,6 +170,18 @@ def main():
 
         def guess_type(self, path):
             return self.snapshot_types.get(Path(path).suffix.lower()) or super().guess_type(path)
+
+        def send_head(self):
+            if local_script:
+                path = Path(self.translate_path(self.path))
+                if path.suffix == ".html" and path.resolve().is_relative_to(snapshot) and path.is_file():
+                    body = path.read_bytes().replace(ORIGINAL_SRC, LOCAL_SRC)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    return BytesIO(body)
+            return super().send_head()
 
         def log_message(self,*args): pass
         def do_GET(self):
@@ -184,7 +200,8 @@ def main():
             browser=pw.chromium.launch(channel="chrome",headless=not args.headed,args=flags)
             phase_trace.finish(out, "browser", "browser_launch", launch)
             save(out/("environment-"+"-".join(args.suites)+".json"),{"browser":"Chrome "+browser.version,
-                 "start_utc":datetime.now(timezone.utc).isoformat(),"step_budget":8,"suites":args.suites})
+                 "start_utc":datetime.now(timezone.utc).isoformat(),"step_budget":8,"suites":args.suites,
+                 "snapshot_jquery": "pinned-local" if local_script else "original-url"})
             if "bookstore" in args.suites:
                 book_url=f"http://127.0.0.1:{server.server_port}/book-snapshot/index.html" if args.book_snapshot else BOOKS
                 with phase_trace.span(out, "index", "memory_index_build"):

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9002 交替顺序评测 · WebWorld</title>
+<link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="../book-latency/book.css">
+<style>
+  th,td{font-variant-numeric:tabular-nums}.scroll table{min-width:510px}
+  .grid img{max-height:310px}.stats b{font-variant-numeric:tabular-nums}
+  .grid pre{max-height:28em;overflow:auto;font-size:13px}.grid article{overflow-wrap:anywhere}
+  .attribution td:not(:first-child),.attribution th:not(:first-child){text-align:right}
+  .pickers label{display:grid;gap:3px;font-size:14px}.pickers select{font-size:16px}
+  .grid details{border-top:1px solid #dce5de}.method p:last-child{margin-bottom:0}
+  .stage-meter{display:block;width:100%;height:6px;margin-top:4px;accent-color:#397759}
+  .stage-table td{width:55%;font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><a href="/">← 面试首页</a><a href="../retrieval-latency/index.html">上次固定顺序评测</a></header>
+<main><section class="heading"><h1>9002 交替顺序评测</h1><p>打开 Mystery 书架，读取第一本书的价格。每轮启动一次 Chrome，两种策略使用各自的浏览器上下文，交替先跑。</p></section>
+<section class="method"><h2>先跑的一方多花了多久？</h2><p id="finding" aria-live="polite">正在读取实测数据…</p>
+<p id="network"></p><details><summary>查看首屏截图、页面操作和检索的配对分解</summary>
+<p>策略差取同一轮「检索辅助 − 直接操作」的平均值。先跑开销取两种顺序下平均策略差之差的一半。单位为毫秒，正数表示额外耗时。</p>
+<div class="scroll"><table class="attribution"><thead><tr><th>Trace 阶段</th><th>优化前先跑开销</th><th>优化后先跑开销</th><th>优化前策略差</th><th>优化后策略差</th></tr></thead><tbody id="gaps"></tbody></table></div></details></section>
+<section><h2>并排对照与轨迹回放</h2>
+<div class="pickers"><label>策略<select id="strategy"><option value="retrieval">检索辅助</option><option value="direct">直接操作</option></select></label>
+<label>执行位置<select id="position"><option value="all">全部位置</option><option value="first">只看先跑</option><option value="second">只看后跑</option></select></label>
+<label>配对轮次<select id="trial"></select></label><label>轨迹位置<select id="step"><option value="0">观察首页</option><option value="1">选择书架</option><option value="2">读取价格</option><option value="3">独立评分</option></select></label></div>
+<div id="cards" class="grid" aria-live="polite"></div></section>
+<section class="method"><h2>如何复核</h2><p id="host"></p>
+<p>策略耗时从该策略开始执行到归档结束，含新建上下文、截图和轨迹写入。浏览器启动、公共索引构建和独立评分单独计时。首屏截图是首次截图调用，页面操作包括导航与读取。每个阶段只计一次。</p>
+<p>每个版本各跑 20 轮，每种策略各先跑 10 次。P50 取中位数，P95 取排序后第 ⌈0.95 × 样本数⌉ 项。按位置筛选后只有 10 次，P95 对应最慢一次。两批依次采样，机器负载与网络波动也会影响差值。</p>
+<a href="data.json" download>下载 40 轮配对数据</a></section></main><script src="gap.js"></script></body></html>
