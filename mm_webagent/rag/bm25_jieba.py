@@ -6,13 +6,13 @@ import math
 import re
 from collections import Counter
 
+try:
+    import jieba
+except ImportError:
+    jieba = None
+
 
 def tokenize(text: str) -> list[str]:
-    try:
-        import jieba
-    except ImportError:
-        jieba = None
-
     if jieba:
         tokens = [token.strip().lower() for token in jieba.cut(text) if token.strip()]
     else:

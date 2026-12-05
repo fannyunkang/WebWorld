@@ -1,0 +1,40 @@
+{
+  "control": {
+    "tokenize": 44,
+    "moduleSearch": 44,
+    "queryMs": 112.902,
+    "hits": [
+      {
+        "document": "Mystery",
+        "score": 1.2978754711342577
+      },
+      {
+        "document": "Romance",
+        "score": 0.762848156308858
+      },
+      {
+        "document": "Science Fiction",
+        "score": 0.22994466324678545
+      }
+    ]
+  },
+  "optimized": {
+    "tokenize": 44,
+    "moduleSearch": 0,
+    "queryMs": 6.427,
+    "hits": [
+      {
+        "document": "Mystery",
+        "score": 1.2978754711342577
+      },
+      {
+        "document": "Romance",
+        "score": 0.762848156308858
+      },
+      {
+        "document": "Science Fiction",
+        "score": 0.22994466324678545
+      }
+    ]
+  }
+}

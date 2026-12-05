@@ -1,0 +1,267 @@
+{
+  "started": "2026-12-05T14:49:11.688403+00:00",
+  "rounds": 3,
+  "pollSeconds": 0.2,
+  "samples": [
+    {
+      "task": 9001,
+      "trial": 1,
+      "start": "2026-12-05T14:49:11.688403+00:00",
+      "id": "5874c553c77944ceb986bdc36f0f5d95",
+      "submitMs": 30.67,
+      "scoreCompleteMs": 6649.44,
+      "observedMs": 6878.43,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 53.52
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 6644.63
+        },
+        {
+          "phase": "done",
+          "seenMs": 6878.42
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9002,
+      "trial": 1,
+      "start": "2026-12-05T14:49:18.566060+00:00",
+      "id": "2493df9da92c4a89b8be95750efd671a",
+      "submitMs": 4.85,
+      "scoreCompleteMs": 5019.62,
+      "observedMs": 5245.37,
+      "stages": [
+        {
+          "phase": "queued",
+          "seenMs": 18.64
+        },
+        {
+          "phase": "running",
+          "seenMs": 250.1
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 5010.57
+        },
+        {
+          "phase": "done",
+          "seenMs": 5245.36
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9002,
+      "trial": 2,
+      "start": "2026-12-05T14:49:23.812622+00:00",
+      "id": "0db294d6bbd2443594bbedda3dccc838",
+      "submitMs": 5.06,
+      "scoreCompleteMs": 11116.81,
+      "observedMs": 11152.11,
+      "stages": [
+        {
+          "phase": "queued",
+          "seenMs": 18.21
+        },
+        {
+          "phase": "running",
+          "seenMs": 244.32
+        },
+        {
+          "phase": "done",
+          "seenMs": 11152.11
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9001,
+      "trial": 2,
+      "start": "2026-12-05T14:49:34.964386+00:00",
+      "id": "475de18b8f234aa2a1bcd94fbd63bb44",
+      "submitMs": 5.14,
+      "scoreCompleteMs": 11053.16,
+      "observedMs": 12939.35,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 30.12
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 11402.33
+        },
+        {
+          "phase": "done",
+          "seenMs": 12939.34
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9001,
+      "trial": 3,
+      "start": "2026-12-05T14:49:47.903877+00:00",
+      "id": "3690a17b44454b179d8c060111d301f1",
+      "submitMs": 772.75,
+      "scoreCompleteMs": 21280.52,
+      "observedMs": 21527.46,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 783.54
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 21072.37
+        },
+        {
+          "phase": "done",
+          "seenMs": 21527.45
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "It's Only the Himalayas",
+          "expected": "It's Only the Himalayas",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    },
+    {
+      "task": 9002,
+      "trial": 3,
+      "start": "2026-12-05T14:50:09.431003+00:00",
+      "id": "011ced021420442da19ab48aa63e8d6a",
+      "submitMs": 5.81,
+      "scoreCompleteMs": 5547.63,
+      "observedMs": 5603.4,
+      "stages": [
+        {
+          "phase": "queued",
+          "seenMs": 19.85
+        },
+        {
+          "phase": "running",
+          "seenMs": 247.73
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 5367.1
+        },
+        {
+          "phase": "done",
+          "seenMs": 5603.39
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    }
+  ]
+}

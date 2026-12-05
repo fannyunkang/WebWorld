@@ -1,0 +1,1867 @@
+{
+  "host": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "arch": "AMD64",
+    "python": "3.10.10",
+    "logicalCpu": 16,
+    "physicalCpu": 8,
+    "ramGiB": 15.42,
+    "processor": "AMD Ryzen 9 4900H with Radeon Graphics",
+    "httpx": "0.28.1",
+    "runtimeFiles": {
+      "web_worker": "1f1e2cb80b16a23d7c359543ed03cc622694f8a6dd7e7d774ea86543e5de0ae1",
+      "browser_runner": "545874a50500760a33e85d67ba0ecd6fe0b31e3aa2a664c9a201f3d775acf69a",
+      "scorer": "cac40696dffdd864dcbb16f1995537bc2241e95c154cbcbc7c4d01bfdce323e9",
+      "bank_intake": "477c21bcdddfd4484ba98928ee6a6346c171ba0fc214499f41e6400e98fc46d2",
+      "hr_stack": "fa0b3bc470b792139ea7652f88267db83c4ffa78823ebecef39cf610b1216cd3"
+    },
+    "browser": "Chrome 158.0.8127.89",
+    "stepBudget": 8,
+    "scorer": "webarena-verified 1.2.3",
+    "snapshotManifestHash": "b4fbad5caf2148b29b06ea2ca5a0684d0efe2f102d067a993060ae73e9859248"
+  },
+  "batches": {
+    "control": {
+      "jobs": [
+        {
+          "id": "2493df9da92c4a89b8be95750efd671a",
+          "trial": 1,
+          "endMs": 5019.62,
+          "indexMs": 126.54,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 50.142,
+                "page": 793.6129999999999,
+                "archive": 967.92,
+                "other": 219.045,
+                "total": 2030.72,
+                "firstFrame": 627.747
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:49:20.233828+00:00",
+                  "ms": 517.765
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:49:20.751667+00:00",
+                  "ms": 65.554
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:20.817245+00:00",
+                  "ms": 627.747
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:49:21.446788+00:00",
+                  "ms": 14.654
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:49:21.461513+00:00",
+                  "ms": 50.142
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:49:21.511922+00:00",
+                  "ms": 167.482
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:21.679241+00:00",
+                  "ms": 125.379
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:49:21.806037+00:00",
+                  "ms": 28.158
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:21.833355+00:00",
+                  "ms": 65.126
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:49:21.900234+00:00",
+                  "ms": 138.081
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:49:22.038622+00:00",
+                  "ms": 11.587
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/2493df9da92c4a89b8be95750efd671a/retrieval",
+              "rawSha256": {
+                "trace.zip": "dba5bef7e4e8a545efa3b827fbedcc29e922aa10dd177bc2302f9f8f9d076012",
+                "network.har": "350c0dd140d327a424d7ea09338f5a3d58c073093fe39bc94e4d171853586fd6"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 0,
+                "page": 520.8710000000001,
+                "archive": 329.17400000000004,
+                "other": 165.445,
+                "total": 1015.49,
+                "firstFrame": 56.565
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:49:22.213003+00:00",
+                  "ms": 239.978
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:49:22.453592+00:00",
+                  "ms": 54.839
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:22.508096+00:00",
+                  "ms": 56.565
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:49:22.565570+00:00",
+                  "ms": 14.117
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:49:22.580706+00:00",
+                  "ms": 185.16
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:22.765821+00:00",
+                  "ms": 86.499
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:49:22.852553+00:00",
+                  "ms": 26.777
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:22.880055+00:00",
+                  "ms": 60.551
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:49:22.942573+00:00",
+                  "ms": 113.629
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:49:23.056274+00:00",
+                  "ms": 11.93
+                }
+              ],
+              "hits": [],
+              "folder": "runs/2493df9da92c4a89b8be95750efd671a/direct",
+              "rawSha256": {
+                "trace.zip": "fad82820a11c505b2817fec5fb8d721b14ddffc15f80d59caeb9a1bf5609e523",
+                "network.har": "2512e48419587b9e620d422e1b8ea0658c091c184ed2f090970ebcc891098407"
+              }
+            }
+          }
+        },
+        {
+          "id": "0db294d6bbd2443594bbedda3dccc838",
+          "trial": 2,
+          "endMs": 11116.81,
+          "indexMs": 119.48,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 70.329,
+                "page": 797.8829999999999,
+                "archive": 4706.451,
+                "other": 184.117,
+                "total": 5758.78,
+                "firstFrame": 4353.057
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:49:27.781324+00:00",
+                  "ms": 489.894
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:49:28.271214+00:00",
+                  "ms": 50.91
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:28.321879+00:00",
+                  "ms": 4353.057
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:49:32.677095+00:00",
+                  "ms": 22.385
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:49:32.700093+00:00",
+                  "ms": 70.329
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:49:32.771343+00:00",
+                  "ms": 202.068
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:32.973705+00:00",
+                  "ms": 130.59
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:49:33.103758+00:00",
+                  "ms": 32.626
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:33.137661+00:00",
+                  "ms": 54.977
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:49:33.193911+00:00",
+                  "ms": 151.844
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:49:33.345616+00:00",
+                  "ms": 15.983
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/0db294d6bbd2443594bbedda3dccc838/retrieval",
+              "rawSha256": {
+                "trace.zip": "357cc52e499d947208b97212877c485a42ec2abcc9ab6a0b58dc4d6fd5bff2a3",
+                "network.har": "4054b645a39f76e8f9d8b51d4820ad8244ecbccad44d1b72630bdcb4599f4078"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 0,
+                "page": 526.8249999999999,
+                "archive": 327.229,
+                "other": 185.546,
+                "total": 1039.6,
+                "firstFrame": 60.236
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:49:33.544399+00:00",
+                  "ms": 267.131
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:49:33.811929+00:00",
+                  "ms": 57.577
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:33.869359+00:00",
+                  "ms": 60.236
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:49:33.930486+00:00",
+                  "ms": 18.126
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:49:33.948830+00:00",
+                  "ms": 154.961
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:34.104080+00:00",
+                  "ms": 78.599
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:49:34.184562+00:00",
+                  "ms": 29.03
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:49:34.213367+00:00",
+                  "ms": 61.956
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:49:34.276059+00:00",
+                  "ms": 113.05
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:49:34.389182+00:00",
+                  "ms": 13.388
+                }
+              ],
+              "hits": [],
+              "folder": "runs/0db294d6bbd2443594bbedda3dccc838/direct",
+              "rawSha256": {
+                "trace.zip": "6577a7f595049070a2c116e18773f3c73c5acf5bf94ec7768b0388dcc1e916f8",
+                "network.har": "1d51d0a128f03f8f64a90c0f63d1da3e119525955eb7eac4618c999ce09949db"
+              }
+            }
+          }
+        },
+        {
+          "id": "011ced021420442da19ab48aa63e8d6a",
+          "trial": 3,
+          "endMs": 5547.63,
+          "indexMs": 160.97,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 52.255,
+                "page": 907.1560000000001,
+                "archive": 1118.278,
+                "other": 270.961,
+                "total": 2348.65,
+                "firstFrame": 750.633
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:50:11.256016+00:00",
+                  "ms": 596.518
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:50:11.853127+00:00",
+                  "ms": 96.521
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:50:11.949663+00:00",
+                  "ms": 750.633
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:50:12.701203+00:00",
+                  "ms": 16.446
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:50:12.717382+00:00",
+                  "ms": 52.255
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:50:12.770371+00:00",
+                  "ms": 166.473
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:50:12.936610+00:00",
+                  "ms": 140.397
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:50:13.078515+00:00",
+                  "ms": 31.198
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:50:13.110214+00:00",
+                  "ms": 67.449
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:50:13.178189+00:00",
+                  "ms": 146.619
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:50:13.325639+00:00",
+                  "ms": 13.18
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/011ced021420442da19ab48aa63e8d6a/retrieval",
+              "rawSha256": {
+                "trace.zip": "716b889fec268b9231efc84e5ed3033d28facc3fb72d36a022f253a033734443",
+                "network.har": "7aaecffcf08dbff1be2054eba81c7e4583cf0a7bcaadd35f2bc42eeb7dd9ce51"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 0,
+                "page": 546.473,
+                "archive": 347.80400000000003,
+                "other": 189.323,
+                "total": 1083.6,
+                "firstFrame": 59.659
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:50:13.525127+00:00",
+                  "ms": 277.347
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:50:13.802193+00:00",
+                  "ms": 58.651
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:50:13.861081+00:00",
+                  "ms": 59.659
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:50:13.921205+00:00",
+                  "ms": 16.791
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:50:13.939406+00:00",
+                  "ms": 166.523
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:50:14.106087+00:00",
+                  "ms": 105.032
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:50:14.212415+00:00",
+                  "ms": 27.161
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:50:14.239319+00:00",
+                  "ms": 54.986
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:50:14.295623+00:00",
+                  "ms": 114.931
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:50:14.410934+00:00",
+                  "ms": 13.196
+                }
+              ],
+              "hits": [],
+              "folder": "runs/011ced021420442da19ab48aa63e8d6a/direct",
+              "rawSha256": {
+                "trace.zip": "44ac4115ca90b27d8ff9af4c9b5e0ea625c89124dc2ccc29e47d210ca513143c",
+                "network.har": "6c0442731a8593f44739b99e54a47de00a954e05ffed5985ba273713b8ba2e35"
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "retrieval": {
+          "retrieval": 52.255,
+          "page": 797.8829999999999,
+          "archive": 1118.278,
+          "other": 219.045,
+          "total": 2348.65,
+          "firstFrame": 750.633,
+          "passed": 3,
+          "steps": 2
+        },
+        "direct": {
+          "retrieval": 0,
+          "page": 526.8249999999999,
+          "archive": 329.17400000000004,
+          "other": 185.546,
+          "total": 1039.6,
+          "firstFrame": 59.659,
+          "passed": 3,
+          "steps": 2
+        }
+      },
+      "indexP50": 126.54
+    },
+    "optimized": {
+      "jobs": [
+        {
+          "id": "293fb4cb37bb426ebce61fed52b1cbf8",
+          "trial": 1,
+          "endMs": 4558.02,
+          "indexMs": 56.22,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 4.218,
+                "page": 539.6109999999999,
+                "archive": 492.37699999999995,
+                "other": 252.024,
+                "total": 1288.23,
+                "firstFrame": 170.596
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:53:11.292435+00:00",
+                  "ms": 283.234
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:53:11.575183+00:00",
+                  "ms": 58.313
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:11.634445+00:00",
+                  "ms": 170.596
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:53:11.805565+00:00",
+                  "ms": 19.241
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:53:11.825394+00:00",
+                  "ms": 4.218
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:53:11.830418+00:00",
+                  "ms": 149.917
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:11.980817+00:00",
+                  "ms": 87.449
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:53:12.067764+00:00",
+                  "ms": 28.906
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:12.097687+00:00",
+                  "ms": 85.94
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:53:12.183722+00:00",
+                  "ms": 133.564
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:53:12.318436+00:00",
+                  "ms": 14.828
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/293fb4cb37bb426ebce61fed52b1cbf8/retrieval",
+              "rawSha256": {
+                "trace.zip": "d4644f920ed62fd18a7457ebcb1efb7cefdfaf484b7740ff528487cb7bea8862",
+                "network.har": "d413c09c51f0f1d5037679cf72ca79df090cf94bf35df144b961bc8455ad75be"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 0,
+                "page": 475.927,
+                "archive": 335.62600000000003,
+                "other": 158.007,
+                "total": 969.56,
+                "firstFrame": 64.584
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:53:12.489213+00:00",
+                  "ms": 247.907
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:53:12.736741+00:00",
+                  "ms": 50.101
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:12.787392+00:00",
+                  "ms": 64.584
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:53:12.852367+00:00",
+                  "ms": 14.758
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:53:12.867970+00:00",
+                  "ms": 139.008
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:13.006866+00:00",
+                  "ms": 90.392
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:53:13.098116+00:00",
+                  "ms": 24.153
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:13.122659+00:00",
+                  "ms": 74.593
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:53:13.197585+00:00",
+                  "ms": 95.877
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:53:13.293602+00:00",
+                  "ms": 10.18
+                }
+              ],
+              "hits": [],
+              "folder": "runs/293fb4cb37bb426ebce61fed52b1cbf8/direct",
+              "rawSha256": {
+                "trace.zip": "81290b2f43200b430a2614966bb29801ac39c657de251ee1816f5d810107f9e7",
+                "network.har": "d479a964091f87def59a9d1c05a5dfc3fe4e5fc58b3828c899e7523e0cece885"
+              }
+            }
+          }
+        },
+        {
+          "id": "8461b78aedea4580a4b01283edaa5aa0",
+          "trial": 2,
+          "endMs": 4011.63,
+          "indexMs": 45.81,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 4.745,
+                "page": 556.905,
+                "archive": 500.402,
+                "other": 224.308,
+                "total": 1286.36,
+                "firstFrame": 208.423
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:53:15.843079+00:00",
+                  "ms": 275.661
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:53:16.118761+00:00",
+                  "ms": 54.026
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:16.172595+00:00",
+                  "ms": 208.423
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:53:16.382223+00:00",
+                  "ms": 16.291
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:53:16.398393+00:00",
+                  "ms": 4.745
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:53:16.405072+00:00",
+                  "ms": 184.339
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:16.589763+00:00",
+                  "ms": 79.828
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:53:16.669851+00:00",
+                  "ms": 26.588
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:16.697004+00:00",
+                  "ms": 73.075
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:53:16.770165+00:00",
+                  "ms": 125.553
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:53:16.896079+00:00",
+                  "ms": 13.523
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/8461b78aedea4580a4b01283edaa5aa0/retrieval",
+              "rawSha256": {
+                "trace.zip": "bc9a0ec3e67aa3b34d948be1f028dbdbe0266c9c1555e3244a20c2722295c63d",
+                "network.har": "0fb8a72c56e26143dc2ee686212b1a15fdfaf392fff5cfb14d3bc31ec9894044"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 0,
+                "page": 460.809,
+                "archive": 338.70099999999996,
+                "other": 160.65,
+                "total": 960.16,
+                "firstFrame": 62.021
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:53:17.066362+00:00",
+                  "ms": 233.377
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:53:17.300088+00:00",
+                  "ms": 52.798
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:17.352663+00:00",
+                  "ms": 62.021
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:53:17.415533+00:00",
+                  "ms": 15.222
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:53:17.432163+00:00",
+                  "ms": 132.126
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:17.564324+00:00",
+                  "ms": 82.184
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:53:17.647101+00:00",
+                  "ms": 27.286
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:17.674735+00:00",
+                  "ms": 73.604
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:53:17.749250+00:00",
+                  "ms": 109.149
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:53:17.858657+00:00",
+                  "ms": 11.743
+                }
+              ],
+              "hits": [],
+              "folder": "runs/8461b78aedea4580a4b01283edaa5aa0/direct",
+              "rawSha256": {
+                "trace.zip": "6d09b59ee5fef16e1e73d88ad2a573ce23c25b4aa6dd85f20589330fe69e766d",
+                "network.har": "126a8a54014771eacc95d66e8fc81f9cb24c66176279bd2918e04e84a9499dee"
+              }
+            }
+          }
+        },
+        {
+          "id": "73db7c04de574ac39a750165edfb5a29",
+          "trial": 3,
+          "endMs": 4049.47,
+          "indexMs": 54.74,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 3.781,
+                "page": 571.2819999999999,
+                "archive": 466.16799999999995,
+                "other": 235.789,
+                "total": 1277.02,
+                "firstFrame": 154.744
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:53:27.677588+00:00",
+                  "ms": 285.527
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:53:27.963744+00:00",
+                  "ms": 47.229
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:28.010921+00:00",
+                  "ms": 154.744
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:53:28.166295+00:00",
+                  "ms": 16.344
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:53:28.182585+00:00",
+                  "ms": 3.781
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:53:28.187603+00:00",
+                  "ms": 196.278
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:28.383714+00:00",
+                  "ms": 98.905
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:53:28.483090+00:00",
+                  "ms": 25.904
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:28.508718+00:00",
+                  "ms": 58.049
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:53:28.568061+00:00",
+                  "ms": 140.128
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:53:28.707879+00:00",
+                  "ms": 14.342
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/73db7c04de574ac39a750165edfb5a29/retrieval",
+              "rawSha256": {
+                "trace.zip": "33ca9c2d9381bf1eef363c5039750f655a8f22534ffe23cda1865a76bf7a4b56",
+                "network.har": "2903af85171ac82ff4a0a2bdeb677a04f89b3d4ef362c8c1f2b491feb0f35359"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true,
+              "metrics": {
+                "retrieval": 0,
+                "page": 471.226,
+                "archive": 346.979,
+                "other": 197.255,
+                "total": 1015.46,
+                "firstFrame": 67.966
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:53:28.918299+00:00",
+                  "ms": 240.78
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:53:29.159163+00:00",
+                  "ms": 55.536
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:29.215025+00:00",
+                  "ms": 67.966
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:53:29.283970+00:00",
+                  "ms": 14.676
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:53:29.298723+00:00",
+                  "ms": 135.556
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:29.434132+00:00",
+                  "ms": 78.893
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:53:29.514014+00:00",
+                  "ms": 24.678
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:53:29.539263+00:00",
+                  "ms": 76.255
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:53:29.616212+00:00",
+                  "ms": 108.889
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:53:29.725042+00:00",
+                  "ms": 14.976
+                }
+              ],
+              "hits": [],
+              "folder": "runs/73db7c04de574ac39a750165edfb5a29/direct",
+              "rawSha256": {
+                "trace.zip": "e407ec15efa244366b4c1188f09972b4fcd99c73815f3a2cb0a5ab1fbb516d35",
+                "network.har": "a29611a152fcfdc4ee28f5e80a0bb7eaa2569f9b0b51a48d9b5fd8c8ab2e3f08"
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "retrieval": {
+          "retrieval": 4.218,
+          "page": 556.905,
+          "archive": 492.37699999999995,
+          "other": 235.789,
+          "total": 1286.36,
+          "firstFrame": 170.596,
+          "passed": 3,
+          "steps": 2
+        },
+        "direct": {
+          "retrieval": 0,
+          "page": 471.226,
+          "archive": 338.70099999999996,
+          "other": 160.65,
+          "total": 969.56,
+          "firstFrame": 64.584,
+          "passed": 3,
+          "steps": 2
+        }
+      },
+      "indexP50": 54.74
+    },
+    "order-control": {
+      "jobs": [
+        {
+          "id": "a9528faac59f4b3995812fd64fab2162",
+          "trial": 1,
+          "endMs": null,
+          "indexMs": 120.59,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "steps": 2,
+              "expected": "47.82",
+              "metrics": {
+                "retrieval": 44.167,
+                "page": 448.322,
+                "archive": 1425.831,
+                "other": 337.38,
+                "total": 2255.7,
+                "firstFrame": 350.866
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:52:01.978963+00:00",
+                  "ms": 237.418
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:52:02.214849+00:00",
+                  "ms": 50.969
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:02.267408+00:00",
+                  "ms": 350.866
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:52:02.618409+00:00",
+                  "ms": 12.363
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:52:02.631169+00:00",
+                  "ms": 44.167
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:52:02.862401+00:00",
+                  "ms": 120.922
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:02.984215+00:00",
+                  "ms": 767.502
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:52:03.752869+00:00",
+                  "ms": 26.65
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:03.779308+00:00",
+                  "ms": 163.365
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:52:03.943766+00:00",
+                  "ms": 134.572
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:52:04.078449+00:00",
+                  "ms": 9.526
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/a9528faac59f4b3995812fd64fab2162/retrieval",
+              "rawSha256": {
+                "trace.zip": "9e58fed494cc5bd5094ffa0d192a6b2bbac1137442b1a676dacdf55586a1ad22",
+                "network.har": "cf07c757fab3597f1d71f64a4b3218a9504ccd63ef2eb004b7ababca85bc8a6f"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "steps": 2,
+              "expected": "47.82",
+              "metrics": {
+                "retrieval": 0,
+                "page": 780.1070000000002,
+                "archive": 8461.348,
+                "other": 223.285,
+                "total": 9464.74,
+                "firstFrame": 3605.962
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:51:52.585762+00:00",
+                  "ms": 552.388
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:51:53.138251+00:00",
+                  "ms": 54.383
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:51:53.192506+00:00",
+                  "ms": 3605.962
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:51:56.799239+00:00",
+                  "ms": 15.638
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:51:56.815998+00:00",
+                  "ms": 131.94
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:51:56.947293+00:00",
+                  "ms": 122.688
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:51:57.070927+00:00",
+                  "ms": 25.758
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:51:57.096599+00:00",
+                  "ms": 53.526
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:51:57.151832+00:00",
+                  "ms": 4669.526
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:52:01.821742+00:00",
+                  "ms": 9.646
+                }
+              ],
+              "hits": [],
+              "folder": "runs/a9528faac59f4b3995812fd64fab2162/direct",
+              "rawSha256": {
+                "trace.zip": "6e9534509982a136ff9e300f2b7245fc9ba8c90c0d0f80b1592c12d6578e8e9c",
+                "network.har": "bc64f17ee859e81d3745badde34994249afa4270b34092464f375ce3ea990a77"
+              }
+            }
+          }
+        },
+        {
+          "id": "d296bc2a983d436e92bf15c454ecd859",
+          "trial": 2,
+          "endMs": null,
+          "indexMs": 123.16,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "steps": 2,
+              "expected": "47.82",
+              "metrics": {
+                "retrieval": 65.27,
+                "page": 524.866,
+                "archive": 366.666,
+                "other": 180.278,
+                "total": 1137.08,
+                "firstFrame": 69.032
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:52:12.050586+00:00",
+                  "ms": 278.44
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:52:12.328261+00:00",
+                  "ms": 54.2
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:12.383248+00:00",
+                  "ms": 69.032
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:52:12.453071+00:00",
+                  "ms": 20.41
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:52:12.473720+00:00",
+                  "ms": 65.27
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:52:12.543156+00:00",
+                  "ms": 142.108
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:12.685395+00:00",
+                  "ms": 87.895
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:52:12.773588+00:00",
+                  "ms": 29.708
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:12.803340+00:00",
+                  "ms": 62.405
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:52:12.867341+00:00",
+                  "ms": 135.378
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:52:13.002503+00:00",
+                  "ms": 11.956
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/d296bc2a983d436e92bf15c454ecd859/retrieval",
+              "rawSha256": {
+                "trace.zip": "9aa10542027238ea6327b6c5a62374fce2574ce44b920a400664892ed0362cd2",
+                "network.har": "1426a781fcef9cf27182d38b3ec30167786c5d4c6ff518a637d7d9ae34784507"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "steps": 2,
+              "expected": "47.82",
+              "metrics": {
+                "retrieval": 0,
+                "page": 794.6949999999999,
+                "archive": 2844.1620000000003,
+                "other": 1945.823,
+                "total": 5584.68,
+                "firstFrame": 464.047
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:52:06.562578+00:00",
+                  "ms": 505.76
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:52:07.067839+00:00",
+                  "ms": 58.534
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:07.126870+00:00",
+                  "ms": 464.047
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:52:07.591543+00:00",
+                  "ms": 14.501
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:52:09.279750+00:00",
+                  "ms": 187.036
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:09.466854+00:00",
+                  "ms": 153.575
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:52:09.620770+00:00",
+                  "ms": 28.864
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:09.650384+00:00",
+                  "ms": 54.86
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:52:09.705107+00:00",
+                  "ms": 2159.141
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:52:11.864103+00:00",
+                  "ms": 12.539
+                }
+              ],
+              "hits": [],
+              "folder": "runs/d296bc2a983d436e92bf15c454ecd859/direct",
+              "rawSha256": {
+                "trace.zip": "ca82d0029282fd0ba53c4086b0a43d27c55e6c13f8e583a157c835f029ddc88e",
+                "network.har": "039d0b8cbda9e9bb1b8c4046a753575d6864923b1b2bf86f8a9f6cad849542af"
+              }
+            }
+          }
+        },
+        {
+          "id": "dcbaee94c39d497bbfa5674943b18c85",
+          "trial": 3,
+          "endMs": null,
+          "indexMs": 110.93,
+          "strategies": {
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "steps": 2,
+              "expected": "47.82",
+              "metrics": {
+                "retrieval": 53.583,
+                "page": 483.957,
+                "archive": 344.925,
+                "other": 152.295,
+                "total": 1034.76,
+                "firstFrame": 61.338
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:52:17.054289+00:00",
+                  "ms": 261.16
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:52:17.315285+00:00",
+                  "ms": 61.001
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:17.376557+00:00",
+                  "ms": 61.338
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:52:17.437930+00:00",
+                  "ms": 15.674
+                },
+                {
+                  "group": "retrieval",
+                  "operation": "query_index",
+                  "start": "2026-12-05T14:52:17.454202+00:00",
+                  "ms": 53.583
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:52:17.511992+00:00",
+                  "ms": 119.437
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:17.630740+00:00",
+                  "ms": 106.288
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:52:17.737305+00:00",
+                  "ms": 26.685
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:17.765305+00:00",
+                  "ms": 60.876
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:52:17.826803+00:00",
+                  "ms": 104.309
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:52:17.930903+00:00",
+                  "ms": 12.114
+                }
+              ],
+              "hits": [
+                [
+                  {
+                    "document": "Mystery",
+                    "score": 1.29788
+                  },
+                  {
+                    "document": "Romance",
+                    "score": 0.76285
+                  },
+                  {
+                    "document": "Science Fiction",
+                    "score": 0.22994
+                  }
+                ]
+              ],
+              "folder": "runs/dcbaee94c39d497bbfa5674943b18c85/retrieval",
+              "rawSha256": {
+                "trace.zip": "544ecf971b3e3bf3904755edf01c5d7cbd0abdad6bc551ea5c27369e3a5c1d9b",
+                "network.har": "61bbc58670fe358bb802ab9ea8fb007a51b702b6156c50f853b8b5d69f10400b"
+              }
+            },
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "steps": 2,
+              "expected": "47.82",
+              "metrics": {
+                "retrieval": 0,
+                "page": 718.8879999999999,
+                "archive": 1052.027,
+                "other": 224.565,
+                "total": 1995.48,
+                "firstFrame": 552.316
+              },
+              "spans": [
+                {
+                  "group": "page",
+                  "operation": "initial_navigation",
+                  "start": "2026-12-05T14:52:15.127562+00:00",
+                  "ms": 486.715
+                },
+                {
+                  "group": "page",
+                  "operation": "wait_menu",
+                  "start": "2026-12-05T14:52:15.614814+00:00",
+                  "ms": 54.186
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:15.669169+00:00",
+                  "ms": 552.316
+                },
+                {
+                  "group": "page",
+                  "operation": "read_shelf_menu",
+                  "start": "2026-12-05T14:52:16.223162+00:00",
+                  "ms": 20.491
+                },
+                {
+                  "group": "page",
+                  "operation": "打开分类 Mystery",
+                  "start": "2026-12-05T14:52:16.247922+00:00",
+                  "ms": 132.891
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:16.380839+00:00",
+                  "ms": 298.694
+                },
+                {
+                  "group": "page",
+                  "operation": "读取页面并提交 price",
+                  "start": "2026-12-05T14:52:16.680637+00:00",
+                  "ms": 24.605
+                },
+                {
+                  "group": "archive",
+                  "operation": "screenshot",
+                  "start": "2026-12-05T14:52:16.705110+00:00",
+                  "ms": 69.545
+                },
+                {
+                  "group": "archive",
+                  "operation": "flush_trace_and_har",
+                  "start": "2026-12-05T14:52:16.776067+00:00",
+                  "ms": 117.63
+                },
+                {
+                  "group": "archive",
+                  "operation": "episode_and_trajectory",
+                  "start": "2026-12-05T14:52:16.893098+00:00",
+                  "ms": 13.842
+                }
+              ],
+              "hits": [],
+              "folder": "runs/dcbaee94c39d497bbfa5674943b18c85/direct",
+              "rawSha256": {
+                "trace.zip": "e48a924379919c11cdc257fb04fbb2dbfecc22383b73581bfc7fc458e1e072a0",
+                "network.har": "5ca7971d88ec3aa482c57fa712e89fd441bcac3dc1fc1c9adda2a9bf4d2bf965"
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "retrieval": {
+          "retrieval": 53.583,
+          "page": 483.957,
+          "archive": 366.666,
+          "other": 180.278,
+          "total": 1137.08,
+          "firstFrame": 69.032,
+          "passed": 3,
+          "steps": 2
+        },
+        "direct": {
+          "retrieval": 0,
+          "page": 780.1070000000002,
+          "archive": 2844.1620000000003,
+          "other": 224.565,
+          "total": 5584.68,
+          "firstFrame": 552.316,
+          "passed": 3,
+          "steps": 2
+        }
+      },
+      "indexP50": 120.59
+    }
+  }
+}

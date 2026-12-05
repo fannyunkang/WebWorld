@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 import json
 import re
 from decimal import Decimal
@@ -16,7 +17,7 @@ def memory_index(records):
     return OperationMemoryRetriever([RagDocument(label, label+" "+notes, "handbook", "ui_guide") for label, notes in records.items()])
 
 
-def choose_visible(query, labels, index, log):
+def choose_visible(query, labels, index, log, measure=None):
     words = set(re.findall(r"\w+", query.lower()))
     exact = next((s for s in labels if s.casefold()==query.casefold()), None)
     if exact:
@@ -24,7 +25,8 @@ def choose_visible(query, labels, index, log):
     if index:
         # A long list of unrelated shelf labels dilutes the task in query rewriting.
         # Use site context for retrieval; validate the returned target against the live menu.
-        hits = index.retrieve(query, "Bookstore subject navigation", top_k=3)
+        with measure("retrieval", "query_index") if measure else nullcontext():
+            hits = index.retrieve(query, "Bookstore subject navigation", top_k=3)
         log.append([{"document":h.document.id, "score":round(h.final_score,5)} for h in hits])
         # Require lexical support in the retrieved passage as well as a visible destination.
         for hit in hits:
@@ -51,8 +53,10 @@ def choose_visible(query, labels, index, log):
 def bookstore(ep, task, index):
     page = ep.page
     menu = page.locator(".side_categories a")
-    labels = [s.strip() for s in menu.all_inner_texts()]
-    shelf = choose_visible(task["shelf"],labels,index,ep.hits)
+    measure = getattr(ep, "measure", None)
+    with measure("page", "read_shelf_menu") if measure else nullcontext():
+        labels = [s.strip() for s in menu.all_inner_texts()]
+    shelf = choose_visible(task["shelf"],labels,index,ep.hits,measure)
     ep.step("打开分类 "+shelf, lambda: page.locator(".side_categories").get_by_role("link",name=shelf,exact=True).click())
     if task["page"]==2:
         ep.step("打开下一页",lambda: page.locator("li.next a").click())

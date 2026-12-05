@@ -58,3 +58,21 @@ python examples/arena_lab/freeze_pages.py
 在运行中的面试门户上，从 WebWorld 根目录执行 `python examples/arena_lab/performance/web_job.py --tasks 9001 9002 --rounds 3 --out runs/new-book-batch.json`。每批共六个作业；目标任务的三次正式结果之外，另有独立冒烟验证：9002 再次通过双策略评分，重复提交返回 409。负向检查中，缺少浏览器完成信号时评分器中止，在临时副本中把提交值改为 35.88 时评分为 0。[本次优化前后批次及环境](../arena_lab/performance/book-latency)
 
 在保留三批原始 live-runs 的机器上，执行 `python examples/interview_portal/performance/build_book_latency.py --run-root <live-runs目录>` 重建展示数据。仓库附带标准化轨迹、截图、独立评分回执和原始 Trace/HAR 的 SHA-256，可直接回放；“本机原始 Trace”入口读取采样机器上的原始文件。
+
+### 9002 检索辅助策略
+
+首页「检索辅助性能剖析」并排展示三轮策略总耗时、检索、页面操作、归档、步数及独立评分。可切换直接策略作参照，展开实际 Top-3 命中和分段 Trace，逐步查看当次浏览器画面。[页面数据](web-demo/benchmarks/interview/retrieval-latency/data.json) · [原始实测、换序对照和函数剖析](../arena_lab/performance/retrieval-latency)
+
+| 三轮 P50（ms） | 检索辅助优化前 | 检索辅助优化后 | 直接策略优化前 | 直接策略优化后 |
+| --- | ---: | ---: | ---: | ---: |
+| 策略总耗时 | 2348.65 | 1286.36 | 1039.60 | 969.56 |
+| 索引查询 | 52.26 | 4.22 | 0 | 0 |
+| 页面操作 | 797.88 | 556.90 | 526.82 | 471.23 |
+| 截图及轨迹归档 | 1118.28 | 492.38 | 329.17 | 338.70 |
+| 其中首张截图 | 750.63 | 170.60 | 59.66 | 64.58 |
+
+各列为独立中位数，策略总耗时还包括上下文创建、事件及其他工作。索引构建在两个策略之前单独计时。9002 默认先执行检索辅助；旧实现中交换顺序后，直接策略 P50 为 5584.68 ms，检索辅助为 1137.08 ms。首轮截图存在较大波动，换序诊断单列。优化后检索排序、分数和可见菜单校验均保留；三轮两种策略均为两步、47.82、独立评分 1。两批端到端 P50 分别为 5547.63 和 4049.47 ms。
+
+分词器每个进程选择一次 jieba 或现有回退。Windows 无界面书店快照使用软件渲染，快照服务复用 HTTP 连接并直接识别常见 MIME 类型；真实 JPEG 以原质量和分辨率写入并原子替换。逐项分段位于每条现场轨迹的 strategy-spans.json。归档中的原生 Trace/HAR 哈希用于复核。
+
+从 WebWorld 根目录运行 `python examples/arena_lab/performance/web_job.py --tasks 9001 9002 --rounds 3 --out runs/new-retrieval.json`。可通过 `python examples/arena_lab/performance/order_control.py --run-root <live-runs目录> --out runs/new-order.json --scorer-python <评分解释器>` 复测当前版本的相反顺序。随仓库发布的 order-control.json 是改动前测得的诊断批次。运行 `python examples/interview_portal/performance/build_retrieval_latency.py --run-root <live-runs目录>` 可由三个已归档批次和原始轨迹重建页面。

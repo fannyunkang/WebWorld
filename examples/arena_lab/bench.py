@@ -1,5 +1,6 @@
 """Run paired browser tasks. One fresh browser context and one HAR per episode."""
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -31,6 +32,16 @@ class Episode:
     def __init__(self,page,folder):
         self.page,self.folder=page,folder
         self.steps,self.hits,self.tool_calls=[],[],[]
+        self.spans = []
+
+    @contextmanager
+    def measure(self, group, operation):
+        utc, clock = phase_trace.start()
+        try:
+            yield
+        finally:
+            self.spans.append(dict(group=group, operation=operation, start=utc,
+                                   ms=round((perf_counter()-clock)*1000, 3)))
 
     def event(self,key,label,state,detail="",frame=None):
         row=dict(key=key,label=label,state=state,detail=detail,frame=frame,
@@ -41,8 +52,10 @@ class Episode:
     def photo(self, index):
         image=self.folder/f"{index:02}.jpg"
         pending=image.with_suffix(".part")
-        self.page.screenshot(path=pending,type="jpeg",quality=62,timeout=8000)
-        pending.replace(image)
+        with self.measure("archive", "screenshot"):
+            image_bytes = self.page.screenshot(type="jpeg", quality=62, timeout=8000)
+            pending.write_bytes(image_bytes)
+            pending.replace(image)
 
     def step(self,label,action):
         if len(self.steps)>=8:
@@ -53,7 +66,8 @@ class Episode:
         index=len(self.steps)
         self.event(f"action-{index}",label,"running")
         try:
-            value=action()
+            with self.measure("page", label):
+                value=action()
             row["ok"]=True
             if isinstance(value,(str,int,float,bool)):row["result"]=value
             return value
@@ -79,8 +93,11 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None):
     ep.event("context","建立独立浏览器会话","done",browser.version)
     ep.event("observe","打开页面并观察控件","running")
     try:
-        page.goto(url,wait_until="domcontentloaded",timeout=30000)
-        if family=="bookstore": page.locator(".side_categories").wait_for()
+        with ep.measure("page", "initial_navigation"):
+            page.goto(url,wait_until="domcontentloaded",timeout=30000)
+        if family=="bookstore":
+            with ep.measure("page", "wait_menu"):
+                page.locator(".side_categories").wait_for()
         if family=="webmcp" and strategy=="webmcp":
             page.wait_for_selector('body[data-webmcp="ready"]',state="attached")
         if family=="magento": page.locator("#nav").wait_for(timeout=25000)
@@ -101,16 +118,19 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None):
         ep.event("operate" if observed else "observe",
                  "选择入口并执行页面动作" if observed else "打开页面并观察控件","failed",error)
     finally:
-        ctx.tracing.stop(path=folder/"trace.zip")
-        ctx.close()
+        with ep.measure("archive", "flush_trace_and_har"):
+            ctx.tracing.stop(path=folder/"trace.zip")
+            ctx.close()
     record={"family":family,"strategy":strategy,"id":task["id"],"goal":task["goal"],"steps":ep.steps,
             "hits":ep.hits,"tool_calls":ep.tool_calls,"answer":answer,"error":error,
             "browser":browser.version,"start_url":url}
-    save(folder/"episode.json",record)
-    convert(folder,record)
+    with ep.measure("archive", "episode_and_trajectory"):
+        save(folder/"episode.json",record)
+        convert(folder,record)
     task_type=task.get("type","RETRIEVE")
     save(folder/"agent_response.json",{"task_type":task_type,"status":"UNKNOWN_ERROR" if error else "SUCCESS",
          "retrieved_data":None if error or task_type=="NAVIGATE" else [answer],"error_details":error or None})
+    save(folder/"strategy-spans.json", ep.spans)
     print(f"{family} {task['id']} {strategy}: {len(ep.steps)} steps, {error or 'submitted'}",flush=True)
 
 
@@ -121,6 +141,8 @@ def main():
     p.add_argument("--task",type=int,help="Run one task ID with both policies")
     p.add_argument("--suites",nargs="+",choices=["bookstore","webmcp","magento"],default=["bookstore","webmcp","magento"])
     p.add_argument("--magento",default="http://localhost:7780/admin")
+    p.add_argument("--book-first", choices=("scheduled","direct","retrieval"),
+                   default="scheduled", help="Control order for paired diagnostic runs")
     p.add_argument("--headed",action="store_true")
     p.add_argument("--book-snapshot",action="store_true",help="Use the frozen upstream bookstore HTML at localhost")
     args=p.parse_args()
@@ -136,6 +158,15 @@ def main():
     for suite in args.suites:
         if (out/suite).exists(): p.error("批次目录已含该任务集，请使用新的 --out")
     class ShopHandler(SimpleHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+        # Avoid initializing the Windows registry MIME database on the first
+        # HTML request. Unknown extensions retain the standard-library behavior.
+        snapshot_types = {".html": "text/html", ".css": "text/css", ".js": "application/javascript",
+                          ".jpg": "image/jpeg", ".png": "image/png", ".woff": "font/woff"}
+
+        def guess_type(self, path):
+            return self.snapshot_types.get(Path(path).suffix.lower()) or super().guess_type(path)
+
         def log_message(self,*args): pass
         def do_GET(self):
             if self.path!="/shop.html" and not self.path.startswith("/book-snapshot/"):
@@ -147,16 +178,21 @@ def main():
     try:
         launch = phase_trace.start()
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(channel="chrome",headless=not args.headed,args=["--enable-features=WebMCP"])
+            flags = ["--enable-features=WebMCP"]
+            if os.name == "nt" and not args.headed and args.suites == ["bookstore"] and args.book_snapshot:
+                flags.append("--disable-gpu")
+            browser=pw.chromium.launch(channel="chrome",headless=not args.headed,args=flags)
             phase_trace.finish(out, "browser", "browser_launch", launch)
             save(out/("environment-"+"-".join(args.suites)+".json"),{"browser":"Chrome "+browser.version,
                  "start_utc":datetime.now(timezone.utc).isoformat(),"step_budget":8,"suites":args.suites})
             if "bookstore" in args.suites:
                 book_url=f"http://127.0.0.1:{server.server_port}/book-snapshot/index.html" if args.book_snapshot else BOOKS
-                memory=memory_index(json.loads((HERE/"shelf_memory.json").read_text(encoding="utf8")))
+                with phase_trace.span(out, "index", "memory_index_build"):
+                    memory=memory_index(json.loads((HERE/"shelf_memory.json").read_text(encoding="utf8")))
                 for i,task in enumerate(book_tasks):
                     if args.task is not None and task["id"]!=args.task: continue
-                    for strategy in (["direct","retrieval"] if i%2==0 else ["retrieval","direct"]):
+                    direct_first = args.book_first == "direct" or (args.book_first == "scheduled" and i % 2 == 0)
+                    for strategy in (("direct","retrieval") if direct_first else ("retrieval","direct")):
                         with phase_trace.span(out, "browser", strategy):
                             run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None))
             if "webmcp" in args.suites:

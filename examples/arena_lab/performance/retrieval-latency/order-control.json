@@ -1,0 +1,101 @@
+[
+  {
+    "trial": 1,
+    "id": "a9528faac59f4b3995812fd64fab2162",
+    "phases": [
+      {
+        "stage": "browser_launch",
+        "start": "2026-12-05T14:51:43.332417+00:00",
+        "ms": 8912.55
+      },
+      {
+        "stage": "direct",
+        "start": "2026-12-05T14:51:52.368673+00:00",
+        "ms": 9464.74
+      },
+      {
+        "stage": "retrieval",
+        "start": "2026-12-05T14:52:01.834008+00:00",
+        "ms": 2255.7
+      }
+    ],
+    "strategies": {
+      "direct": {
+        "score": 1.0,
+        "answer": "47.82",
+        "steps": 2
+      },
+      "retrieval": {
+        "score": 1.0,
+        "answer": "47.82",
+        "steps": 2
+      }
+    }
+  },
+  {
+    "trial": 2,
+    "id": "d296bc2a983d436e92bf15c454ecd859",
+    "phases": [
+      {
+        "stage": "browser_launch",
+        "start": "2026-12-05T14:52:05.358986+00:00",
+        "ms": 810.4
+      },
+      {
+        "stage": "direct",
+        "start": "2026-12-05T14:52:06.294791+00:00",
+        "ms": 5584.68
+      },
+      {
+        "stage": "retrieval",
+        "start": "2026-12-05T14:52:11.879827+00:00",
+        "ms": 1137.08
+      }
+    ],
+    "strategies": {
+      "direct": {
+        "score": 1.0,
+        "answer": "47.82",
+        "steps": 2
+      },
+      "retrieval": {
+        "score": 1.0,
+        "answer": "47.82",
+        "steps": 2
+      }
+    }
+  },
+  {
+    "trial": 3,
+    "id": "dcbaee94c39d497bbfa5674943b18c85",
+    "phases": [
+      {
+        "stage": "browser_launch",
+        "start": "2026-12-05T14:52:13.946688+00:00",
+        "ms": 850.56
+      },
+      {
+        "stage": "direct",
+        "start": "2026-12-05T14:52:14.913516+00:00",
+        "ms": 1995.48
+      },
+      {
+        "stage": "retrieval",
+        "start": "2026-12-05T14:52:16.910821+00:00",
+        "ms": 1034.76
+      }
+    ],
+    "strategies": {
+      "direct": {
+        "score": 1.0,
+        "answer": "47.82",
+        "steps": 2
+      },
+      "retrieval": {
+        "score": 1.0,
+        "answer": "47.82",
+        "steps": 2
+      }
+    }
+  }
+]

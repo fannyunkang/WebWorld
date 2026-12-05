@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9002 检索辅助性能剖析</title><link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="../book-latency/book.css"><link rel="stylesheet" href="retrieval.css"></head>
+<body><header><a href="/">← 面试首页</a><a href="../book-latency/index.html">双策略提交至评分</a></header>
+<main><section class="heading"><h1>检索辅助性能剖析</h1><p>任务 9002 · 在可见分类里找到侦探小说书架，读取第一本书的价格。</p></section>
+<div class="pickers"><label>策略 <select id="strategy"><option value="retrieval">检索辅助</option><option value="direct">直接操作</option></select></label>
+<label>实测轮次 <select id="trial"><option value="0">第 1 轮</option><option value="1">第 2 轮</option><option value="2">第 3 轮</option></select></label>
+<label>步骤 <select id="step"><option value="0">观察首页</option><option value="1" selected>选择书架</option><option value="2">读取价格</option><option value="3">独立评分</option></select></label></div>
+<div class="runline" id="change" aria-live="polite">正在读取实测报告…</div>
+<div id="cards" class="grid" aria-live="polite"></div>
+<section class="method"><h3>为什么检索辅助更慢？</h3><p id="order"></p><div id="orderRows"></div>
+<p>单次查询的函数剖析显示，优化前 44 次分词触发了 44 次可选模块查找，优化后同样分词 44 次，查询期间模块查找为 0。当前环境使用原有正则分词回退。</p>
+<p>两个版本沿用相同的评分器、输入和截图数量。Windows 无界面书店快照采用软件渲染，静态服务复用 HTTP 连接并直接识别常用文件类型。截图仍来自当前页面，保留原分辨率和 JPEG 质量。页面与归档的收益是这些改动合计的实测结果。</p></section>
+<details class="method"><summary>环境、边界和完整数据</summary><p id="env"></p><p>每版按原顺序运行 9001 和 9002 各三轮。策略耗时从创建独立上下文起算，包含提交和本策略的归档。页面包含导航、观察菜单、点击和读取；归档包含三次截图、Trace/HAR 关闭和首次轨迹转换。其余时间包括上下文及事件处理。索引构建在两个策略之前单列，独立评分在两个策略之后。各列 P50 分别取中位数。</p><a href="data.json" download>下载分段实测和命中记录</a></details>
+</main><script src="retrieval.js"></script></body></html>
