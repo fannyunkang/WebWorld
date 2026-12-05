@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9002 尾延迟回放 · WebWorld</title><link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="../book-latency/book.css">
+<style>
+main{max-width:1190px}.heading{margin-bottom:18px}td{font-variant-numeric:tabular-nums}
+.comparison th:not(:first-child),.comparison td{text-align:right}.comparison{min-width:510px}
+.grid img{max-height:310px}.grid pre{max-height:22rem;overflow:auto}.grid article{overflow-wrap:anywhere}
+.pickers label{display:grid;gap:4px;font-size:14px}.pickers select{max-width:100%}
+.phase{display:grid;grid-template-columns:7em minmax(40px,1fr) 4.5em;align-items:center;gap:8px;font-size:14px}
+.phase div{height:7px;background:#edf2ee}.phase i{height:100%;display:block;background:#408367}.phase b{text-align:right;font-weight:500}
+.sectionhead h2{margin:0}.method p{max-width:94ch}.grid details{border-top:1px solid #dce5de}
+#history{font:inherit;background:#245e49;color:white;border:0;border-radius:5px;padding:7px 12px;cursor:pointer}
+</style></head><body><header><a href="/">← 面试首页</a><a href="../stage-latency/index.html">上期分阶段评测</a></header>
+<main><section class="heading"><h1>9002 尾延迟回放</h1><p>打开 Mystery 书架，读取首本书的价格。比较默认合成调度与逐帧等待合成阶段完成时的耗时和浏览器原图。</p></section>
+<section class="method"><div class="sectionhead"><h2>同机优化前后</h2><label>统计范围 <select id="cohort"><option value="both">两种策略合计</option><option value="direct">直接操作</option><option value="retrieval">检索辅助</option></select></label></div>
+<p id="pass" aria-live="polite">正在读取实测数据…</p><div class="scroll"><table class="comparison"><thead><tr><th>指标（ms）</th><th>优化前</th><th>优化后</th><th>后 − 前</th></tr></thead><tbody id="stats"></tbody></table></div>
+<details><summary>查看交错复核与运行条件</summary><p id="cross"></p><p id="env"></p>
+<p>正式批次各 20 轮，每轮新启 Chrome，两种策略各先跑 10 次。两批都复用独立评分进程并包含首次冷启动。P95 取排序后的第 ⌈0.95 × n⌉ 项，合并 40 次时为第三慢。先跑开销取先跑组均值减后跑组均值。</p></details></section>
+<section class="method"><h2>上期两个 P95 为何一起升高？</h2>
+<p>上期改用常驻评分器后，耗时与 FCP 排名前三的执行重合。第 16、1 轮第一张录屏帧很晚出现，字体就绪后截图仍有明显等待。第 11 轮恰好决定两个 P95，导航、页面操作和归档也各自变慢。Trace 能定位到首帧交付的时间段，无法单独判定浏览器内部线程的阻塞原因。</p>
+<button id="history" type="button">核对上期第 11 轮与正常轮</button></section>
+<section><h2>轨迹对照</h2><div class="pickers">
+<label>比较方式<select id="mode"><option value="matched">慢轮与正常轮</option><option value="versions">优化前后同一排名</option></select></label>
+<label>数据批次<select id="batch"><option value="optimized">本次优化后</option><option value="control">本次优化前</option><option value="history-optimized">上期复用评分器后</option><option value="history-control">上期复用评分器前</option></select></label>
+<label>排序指标<select id="metric"><option value="total">策略总耗时</option><option value="fcp">首次内容绘制 FCP</option></select></label>
+<label>慢轮<select id="rank"></select></label><label>轨迹位置<select id="step"><option value="0">观察首页</option><option value="1">打开分类</option><option value="2">读取价格</option><option value="3">独立评分</option></select></label></div>
+<p id="match"></p><div class="grid" id="cards" aria-live="polite"></div></section>
+<section class="method"><h2>计时与证据</h2><p>分阶段条形图使用同一刻度。策略总耗时包括建页至归档的全过程。FCP 由浏览器 Paint Timing 记录，原生录屏首帧以 Trace 的 goto 调用为起点，两者时钟起点不同。字体就绪到截图返回属于首屏截图耗时。</p>
+<a href="data.json" download>下载尾部样本、正常轮匹配及统计</a></section></main><script src="tail.js"></script></body></html>

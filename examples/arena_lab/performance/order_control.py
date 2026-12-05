@@ -24,6 +24,7 @@ def run(args):
     for trial in range(1, args.rounds + 1):
         first = "retrieval" if args.alternate and trial % 2 == 0 else "direct"
         original_fonts = args.original_font_paths or (args.font_crossover and trial % 4 in (0, 1))
+        default_frames = args.default_frame_pipeline or (args.frame_crossover and trial % 4 in (0, 1))
         folder = args.run_root.resolve() / uuid4().hex
         folder.mkdir(parents=True)
         with ExitStack() as resources:
@@ -37,6 +38,7 @@ def run(args):
                 resources.callback(scorer.kill)
             subprocess.run([sys.executable, args.lab / "bench.py", "--out", folder, "--suites", "bookstore",
                             "--task", "9002", "--book-snapshot", "--book-first", first,
+                            *(["--default-frame-pipeline"] if default_frames else []),
                             *(["--original-font-paths"] if original_fonts else []),
                             *(["--trace-at-navigation"] if args.trace_at_navigation else [])],
                            env=env, check=True, timeout=180)
@@ -48,7 +50,8 @@ def run(args):
                     raise RuntimeError(f"Independent scorer failed: {folder / 'scoring.log'}")
         phases = [json.loads(s) for s in (folder / "browser-phases.jsonl").read_text().splitlines()]
         episodes = json.loads((folder / "results.json").read_text(encoding="utf8"))["episodes"]
-        rows.append(dict(trial=trial, first=first, originalFonts=original_fonts, id=folder.name, phases=phases, strategies={
+        rows.append(dict(trial=trial, first=first, originalFonts=original_fonts, defaultFrames=default_frames,
+                         id=folder.name, phases=phases, strategies={
             s["strategy"]:dict(score=s["score"], answer=s["answer"], expected=s["expected"], steps=len(s["steps"])) for s in episodes
         }))
         print(f"round {trial}/{args.rounds} · {first} first · {folder.name}", flush=True)
@@ -71,7 +74,13 @@ if __name__ == "__main__":
                    help="Test original/fixed/fixed/original font handling in balanced four-round blocks")
     p.add_argument("--reuse-scorer", action="store_true")
     p.add_argument("--trace-at-navigation", action="store_true")
+    p.add_argument("--default-frame-pipeline", action="store_true")
+    p.add_argument("--frame-crossover", action="store_true",
+                   help="Test default/modified/modified/default frame scheduling in four-round blocks")
     args=p.parse_args()
+    if args.frame_crossover and (not args.alternate or args.default_frame_pipeline
+                                 or args.font_crossover or args.rounds % 4):
+        p.error("Frame crossover requires alternating order in complete four-round blocks")
     if args.font_crossover and (not args.alternate or args.original_font_paths or args.rounds % 4):
         p.error("Font crossover requires alternating order in complete four-round blocks")
     if args.rounds < 1 or (args.alternate and args.rounds % 2):

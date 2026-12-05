@@ -187,6 +187,8 @@ def main():
                    help="Replay the historical snapshot font URL handling for paired measurements")
     p.add_argument("--trace-at-navigation", action="store_true",
                    help="Test starting native tracing after blank-tab creation")
+    p.add_argument("--default-frame-pipeline", action="store_true",
+                   help="Replay the original headless 9002 frame scheduling")
     args=p.parse_args()
     book_tasks=json.loads((HERE/"tasks.json").read_text(encoding="utf8"))
     magento_tasks=json.loads((HERE/"magento_tasks.json").read_text(encoding="utf8"))
@@ -253,10 +255,16 @@ def main():
             flags = ["--enable-features=WebMCP"]
             if os.name == "nt" and not args.headed and args.suites == ["bookstore"] and args.book_snapshot:
                 flags.append("--disable-gpu")
+            frame_barrier = (os.name == "nt" and not args.headed and args.book_snapshot
+                             and args.suites == ["bookstore"] and args.task == 9002
+                             and not args.default_frame_pipeline)
+            if frame_barrier:
+                flags.append("--run-all-compositor-stages-before-draw")
             browser=pw.chromium.launch(channel="chrome",headless=not args.headed,args=flags)
             phase_trace.finish(out, "browser", "browser_launch", launch)
             save(out/("environment-"+"-".join(args.suites)+".json"),{"browser":"Chrome "+browser.version,
                  "start_utc":datetime.now(timezone.utc).isoformat(),"step_budget":8,"suites":args.suites,
+                 "frame_barrier": frame_barrier,
                  "snapshot_jquery": "pinned-local" if local_script else "original-url"})
             if "bookstore" in args.suites:
                 book_url=f"http://127.0.0.1:{server.server_port}/book-snapshot/index.html" if args.book_snapshot else BOOKS

@@ -160,3 +160,31 @@ python examples/interview_portal/performance/build_stage_latency.py --run-root R
 ```
 
 重建发布批次需保留上期 first-frame 和本期四批次的原始运行目录；新批次可用 --source 指定包含四个清单与两份 host_metadata.py 输出的目录。仓库附带完整展示数据、真实截图与逐次评分，本机保留原始 Trace ZIP 和 HAR。
+
+### 9002 尾延迟与真实慢轮回放
+
+面试首页 WebWorld 卡片的「9002 尾延迟回放」可按总耗时或 FCP 排序，切换慢轮与正常轮、优化前后同一排名，逐步核对真实图片、动作参数和独立评分。[展示页](web-demo/benchmarks/interview/tail-latency/index.html) · [三批实测与同机环境](../arena_lab/performance/tail-latency)
+
+上期改为复用评分器后，两个指标最慢的三次均为第 16 轮检索先跑、第 1 轮直接先跑、第 11 轮直接先跑。第 16 轮截图日志显示，字体就绪后至截图返回为 461.1 ms，同策略同位置的正常第 2 轮为 52.2 ms；导航反而快了约 26 ms。决定两个 P95 的第 11 轮，导航至菜单就绪为 354.5 ms，对照第 17 轮为 260.8 ms；后续归档为 348.0 对 297.8 ms。首帧交付延后与多阶段同时变慢都可能形成尾部。原生录屏与截图日志没有记录足以识别具体合成线程阻塞原因的调度数据。
+
+只针对 Windows 无界面本机 9002 书店单任务，在现有 Chrome 软件渲染配置上启用 `--run-all-compositor-stages-before-draw`。此开关使合成器等待各阶段完成再结束一帧。冻结页面、动作、JPEG 质量、完整 Trace、评分器及两种策略的独立上下文沿用原配置。[Chromium 开关定义](https://chromium.googlesource.com/chromium/src/+/HEAD/components/viz/common/switches.cc)
+
+| 每版 40 次执行 | 优化前 P50 / P95 / 先跑开销（ms） | 优化后 P50 / P95 / 先跑开销（ms） |
+| --- | ---: | ---: |
+| 策略总耗时 | 1013.9 / 1236.8 / 113.8 | 994.2 / 1123.3 / 129.0 |
+| FCP | 188 / 240 / 47.8 | 194 / 216 / 46.4 |
+
+正式批次各 20 轮，分别包含首次评分器冷启动，直接和检索辅助各先跑 10 次，80 次均以两步提交 47.82 并通过。总耗时最大值 1340.32 → 1453.71 ms。另做 16 轮「默认 / 修改 / 修改 / 默认」交错复核，每组 16 次执行，全部通过。该诊断中总耗时 P95 为 1324.33 → 1099.25 ms，FCP 为 600 → 220 ms；每组的 P95 此时等于最大值，且唯一冷启动在默认模式。
+
+展示页按 nearest rank 选出达到 P95 的全部执行（含并列）。正常轮在同策略和执行位置中选最接近该组中位数的实测样本，优先同冷、热状态；缺少同状态样本时页面说明差异。分段条使用相同刻度，导航时钟的 FCP 和原生录屏首帧分别标示。代码仓库附带截图、轨迹、官方评分、原始 ZIP/HAR 哈希；原始 ZIP 可在采样机器的回放页打开。
+
+使用同一个准备好快照的 LAB、真实 Chrome 和 SCORER 评分解释器，运行目录 RUNS 指向原始轨迹存放位置。每条命令使用尚不存在的输出文件。
+
+```text
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER --alternate --rounds 20 --reuse-scorer --default-frame-pipeline --out control.json
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER --alternate --rounds 20 --reuse-scorer --out optimized.json
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER --alternate --rounds 16 --reuse-scorer --frame-crossover --out crossover.json
+python examples/interview_portal/performance/build_tail_latency.py --run-root RUNS
+```
+
+重建发布页面需要本次三批和上一期 stage-latency 的原始运行目录。可用 --source 指向新的三批清单及 control-host.json、optimized-host.json；环境文件使用 host_metadata.py 采集。
