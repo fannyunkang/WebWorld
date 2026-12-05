@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>持续失败修复对照 · 面试工作台</title><link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="repairs.css"></head>
+<body><header><a href="/">← 面试首页</a><a href="../performance/index.html">第四期性能基线</a></header>
+<main><section class="heading"><h1>持续失败修复对照</h1><p id="machine">正在读取实测证据…</p></section>
+<nav class="tabs" aria-label="选择修复用例"><button data-kind="hr" aria-current="page">HR · 年假明细</button><button data-kind="web">网页 · 书架价格</button></nav>
+<section aria-live="polite"><h2 id="title"></h2><p id="cause"></p><p id="change"></p></section>
+<div class="controls"><label>实测轮次 <select id="trial"><option value="0">第 1 轮</option><option value="1">第 2 轮</option><option value="2">第 3 轮</option></select></label><label id="stepLabel" hidden>轨迹位置 <select id="step"></select></label></div>
+<div id="pair" class="grid" aria-live="polite"></div>
+<p id="smoke"></p>
+<details class="method"><summary>复跑范围与计时口径</summary><p id="scope"></p><p>两版按相同顺序，各运行 3 轮。HR 每轮使用新会话并排除预热，计时从发出请求至首个正文及完整回答。网页每个作业含直接与检索辅助两条策略，耗时从提交至独立评分完成。P50 取目标用例 3 次观测的中位数。</p><a href="data.json" download>下载前后配对数据</a></details>
+</main><script src="repairs.js"></script></body></html>

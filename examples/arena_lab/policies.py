@@ -21,8 +21,6 @@ def choose_visible(query, labels, index, log):
     exact = next((s for s in labels if s.casefold()==query.casefold()), None)
     if exact:
         return exact
-    votes = [(len(words & set(re.findall(r"\w+", s.lower()))), s) for s in labels]
-    score, match = max(votes, default=(0,""))
     if index:
         # A long list of unrelated shelf labels dilutes the task in query rewriting.
         # Use site context for retrieval; validate the returned target against the live menu.
@@ -32,8 +30,21 @@ def choose_visible(query, labels, index, log):
         for hit in hits:
             if hit.document.id in labels and words.issubset(set(re.findall(r"\w+",hit.document.text.lower()))):
                 return hit.document.id
-    if score:
-        return match
+    # In a subject menu, form words such as "stories" say nothing about genre.
+    # Normalize subject vocabulary, then require an unambiguous visible label.
+    subjects = {"detective": "mystery", "whodunit": "mystery", "whodunits": "mystery",
+                "mysteries": "mystery"}
+    def genre_tokens(tokens):
+        return {subjects.get(word, word) for word in tokens
+                if word not in {"book", "books", "story", "stories", "shelf"}}
+
+    subject = genre_tokens(words)
+    votes = [(len(subject & genre_tokens(re.findall(r"\w+", label.casefold()))), label)
+             for label in labels]
+    best = max((score for score, _ in votes), default=0)
+    winners = [label for score, label in votes if best and score == best]
+    if len(winners) == 1:
+        return winners[0]
     raise NoMatch(f"无法将请求中的「{query}」映射到可见入口")
 
 

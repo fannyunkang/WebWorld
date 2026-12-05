@@ -1,0 +1,3628 @@
+{
+  "host": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "arch": "AMD64",
+    "python": "3.10.10",
+    "logicalCpu": 16,
+    "physicalCpu": 8,
+    "ramGiB": 15.42,
+    "processor": "AMD Ryzen 9 4900H with Radeon Graphics",
+    "httpx": "0.28.1",
+    "runtimeFiles": {
+      "web_worker": "018743e1a088375a58a8ad2b875806bf9be20f7b8b8d583975277aa82015d2df",
+      "browser_runner": "e09667f9259dadd80c1bae783c1ff98de91ecf0e5c7e561bfb5fd9d188e99874",
+      "scorer": "85426aeb7426d80690fb91d468b876a872233231d9f74638c7f872188ee1fd73",
+      "bank_intake": "477c21bcdddfd4484ba98928ee6a6346c171ba0fc214499f41e6400e98fc46d2",
+      "hr_stack": "fa0b3bc470b792139ea7652f88267db83c4ffa78823ebecef39cf610b1216cd3"
+    },
+    "browser": "Chrome 158.0.8127.89",
+    "stepBudget": 8,
+    "scorer": "webarena-verified 1.2.3",
+    "modelThreads": 6,
+    "modelManifestHash": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "snapshotManifestHash": "b4fbad5caf2148b29b06ea2ca5a0684d0efe2f102d067a993060ae73e9859248"
+  },
+  "regression": {
+    "started": "2026-12-05T14:21:07.568267+00:00",
+    "rows": [
+      {
+        "project": "bank",
+        "case": "A01/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "A01/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "A01/3",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "A01/4",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "A01/5",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "A02/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "A02/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "B01/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "B01/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "B01/3",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "B02/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "B02/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "B02/3",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "C01/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "C01/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "C02/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "C02/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "C02/3",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "D01/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "D01/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "D02/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "D02/2",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "D03/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "bank",
+        "case": "B03/1",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "business_structured_leave_001 / demo-rule-agent",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "business_structured_leave_001 / qwen3:1.7b",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "pair_leave_breakdown / demo-rule-agent",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "pair_leave_breakdown / qwen3:1.7b",
+        "status": "已修复",
+        "failures": [],
+        "baseline": [
+          [
+            "剩余应为 7 天",
+            "已用应为 3 天",
+            "总额应为 10 天",
+            "缺少成功的余额工具回执"
+          ]
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "payroll_policy_hr / demo-rule-agent",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "payroll_policy_hr / qwen3:1.7b",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "payroll_policy_employee / demo-rule-agent",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "hr",
+        "case": "payroll_policy_employee / qwen3:1.7b",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "web",
+        "case": "9001 / direct",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "web",
+        "case": "9001 / retrieval",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      },
+      {
+        "project": "web",
+        "case": "9002 / direct",
+        "status": "已修复",
+        "failures": [],
+        "baseline": [
+          [
+            "提交值或访问路径不符合验收条件"
+          ]
+        ]
+      },
+      {
+        "project": "web",
+        "case": "9002 / retrieval",
+        "status": "通过",
+        "failures": [],
+        "baseline": [
+          []
+        ]
+      }
+    ],
+    "errors": [],
+    "operational": [
+      {
+        "check": "网页同类任务运行中重复提交",
+        "passed": true,
+        "status": 409,
+        "detail": "本机已有任务正在运行，请稍后再试"
+      }
+    ]
+  },
+  "runs": {
+    "before": {
+      "hr": [
+        {
+          "case": "pair_leave_breakdown",
+          "role": "employee",
+          "model": "qwen3:1.7b",
+          "trial": 1,
+          "firstMs": 3716.86,
+          "answerMs": 3717.23,
+          "doneMs": 3719.83,
+          "firstEvent": "synthesis_delta",
+          "trace": "05498f0f-0c51-40f2-9212-f2e73116bae5",
+          "failures": [
+            "总额应为 10 天",
+            "已用应为 3 天",
+            "剩余应为 7 天",
+            "缺少成功的余额工具回执"
+          ],
+          "events": [
+            [
+              "status",
+              8.54
+            ],
+            [
+              "route",
+              8.63
+            ],
+            [
+              "supervisor_plan",
+              8.7
+            ],
+            [
+              "agent_start",
+              3704.85
+            ],
+            [
+              "status",
+              3706.75
+            ],
+            [
+              "agent_delta",
+              3706.86
+            ],
+            [
+              "agent_delta",
+              3706.95
+            ],
+            [
+              "agent_delta",
+              3707.05
+            ],
+            [
+              "agent_delta",
+              3707.17
+            ],
+            [
+              "agent_delta",
+              3707.27
+            ],
+            [
+              "agent_delta",
+              3707.37
+            ],
+            [
+              "agent_delta",
+              3707.51
+            ],
+            [
+              "agent_delta",
+              3707.67
+            ],
+            [
+              "agent_delta",
+              3707.79
+            ],
+            [
+              "agent_delta",
+              3707.9
+            ],
+            [
+              "agent_delta",
+              3708.05
+            ],
+            [
+              "agent_delta",
+              3708.22
+            ],
+            [
+              "agent_delta",
+              3708.4
+            ],
+            [
+              "agent_delta",
+              3708.52
+            ],
+            [
+              "agent_delta",
+              3708.68
+            ],
+            [
+              "agent_delta",
+              3708.8
+            ],
+            [
+              "agent_delta",
+              3708.93
+            ],
+            [
+              "agent_delta",
+              3709.05
+            ],
+            [
+              "agent_delta",
+              3709.17
+            ],
+            [
+              "agent_delta",
+              3709.26
+            ],
+            [
+              "agent_delta",
+              3709.38
+            ],
+            [
+              "agent_delta",
+              3709.5
+            ],
+            [
+              "agent_delta",
+              3709.59
+            ],
+            [
+              "agent_delta",
+              3709.7
+            ],
+            [
+              "agent_delta",
+              3709.79
+            ],
+            [
+              "agent_delta",
+              3709.91
+            ],
+            [
+              "agent_delta",
+              3710.03
+            ],
+            [
+              "agent_delta",
+              3710.11
+            ],
+            [
+              "agent_delta",
+              3710.22
+            ],
+            [
+              "agent_delta",
+              3710.34
+            ],
+            [
+              "agent_delta",
+              3710.45
+            ],
+            [
+              "agent_delta",
+              3710.56
+            ],
+            [
+              "agent_delta",
+              3710.69
+            ],
+            [
+              "agent_delta",
+              3710.91
+            ],
+            [
+              "agent_delta",
+              3711.06
+            ],
+            [
+              "agent_delta",
+              3711.23
+            ],
+            [
+              "agent_delta",
+              3711.45
+            ],
+            [
+              "agent_delta",
+              3711.65
+            ],
+            [
+              "agent_delta",
+              3711.83
+            ],
+            [
+              "agent_delta",
+              3712.28
+            ],
+            [
+              "agent_delta",
+              3712.5
+            ],
+            [
+              "agent_delta",
+              3712.7
+            ],
+            [
+              "agent_delta",
+              3712.9
+            ],
+            [
+              "agent_delta",
+              3713.06
+            ],
+            [
+              "agent_delta",
+              3713.17
+            ],
+            [
+              "agent_delta",
+              3713.28
+            ],
+            [
+              "agent_delta",
+              3713.47
+            ],
+            [
+              "agent_delta",
+              3713.68
+            ],
+            [
+              "agent_delta",
+              3713.85
+            ],
+            [
+              "agent_delta",
+              3714.06
+            ],
+            [
+              "agent_delta",
+              3714.25
+            ],
+            [
+              "agent_delta",
+              3714.39
+            ],
+            [
+              "agent_delta",
+              3714.54
+            ],
+            [
+              "agent_delta",
+              3714.72
+            ],
+            [
+              "agent_delta",
+              3714.85
+            ],
+            [
+              "agent_delta",
+              3715.02
+            ],
+            [
+              "agent_delta",
+              3715.17
+            ],
+            [
+              "agent_delta",
+              3715.47
+            ],
+            [
+              "agent_delta",
+              3715.65
+            ],
+            [
+              "agent_delta",
+              3715.8
+            ],
+            [
+              "agent_delta",
+              3715.98
+            ],
+            [
+              "agent_delta",
+              3716.2
+            ],
+            [
+              "agent_delta",
+              3716.37
+            ],
+            [
+              "agent_delta",
+              3716.51
+            ],
+            [
+              "agent_result",
+              3716.69
+            ],
+            [
+              "synthesis_delta",
+              3716.86
+            ],
+            [
+              "answer_delta",
+              3717.01
+            ],
+            [
+              "answer",
+              3717.23
+            ],
+            [
+              "trace",
+              3718.72
+            ],
+            [
+              "done",
+              3719.83
+            ]
+          ],
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "started_at": "2026-12-05T14:11:43.703134+00:00",
+              "ended_at": "2026-12-05T14:11:43.703134+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "key": "employee:perf_10d3ec732ab34884b529752c45fd3556",
+                "message_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "route",
+              "started_at": "2026-12-05T14:11:43.703134+00:00",
+              "ended_at": "2026-12-05T14:11:43.703134+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "selected_tool": "leave_balance",
+                "access_scope": "SELF_OR_UNSPECIFIED",
+                "risk_level": "LOW",
+                "target_hints": {
+                  "employeeIds": [],
+                  "departments": []
+                }
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_plan",
+              "started_at": "2026-12-05T14:11:43.703134+00:00",
+              "ended_at": "2026-12-05T14:11:43.703134+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "plugin_count": 6
+              },
+              "error_code": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "started_at": "2026-12-05T14:11:43.704139+00:00",
+              "ended_at": "2026-12-05T14:11:47.399978+00:00",
+              "duration_ms": 3696,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "tool_count": 0,
+                "citation_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:11:43.704139+00:00",
+              "ended_at": "2026-12-05T14:11:47.399978+00:00",
+              "duration_ms": 3696,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 1,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "started_at": "2026-12-05T14:11:47.400986+00:00",
+              "ended_at": "2026-12-05T14:11:47.400986+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "result_count": 1
+              },
+              "error_code": null
+            }
+          ],
+          "answer": "我无法直接提供年假总额、已使用和剩余的具体天数，因为这需要访问员工的详细信息。请登录系统后，使用“年假余额”功能查询您的年假余额。如果您是HR或ADMIN，可以使用“hr_get_leave_balance”功能查询他人年假余额。",
+          "tools": [],
+          "citations": []
+        },
+        {
+          "case": "pair_leave_breakdown",
+          "role": "employee",
+          "model": "qwen3:1.7b",
+          "trial": 2,
+          "firstMs": 3692.63,
+          "answerMs": 3692.88,
+          "doneMs": 3694.76,
+          "firstEvent": "synthesis_delta",
+          "trace": "700b7df3-47e6-4e89-8ef5-162769ae0d39",
+          "failures": [
+            "总额应为 10 天",
+            "已用应为 3 天",
+            "剩余应为 7 天",
+            "缺少成功的余额工具回执"
+          ],
+          "events": [
+            [
+              "status",
+              7.37
+            ],
+            [
+              "route",
+              7.47
+            ],
+            [
+              "supervisor_plan",
+              7.54
+            ],
+            [
+              "agent_start",
+              3681.44
+            ],
+            [
+              "status",
+              3683.28
+            ],
+            [
+              "agent_delta",
+              3683.41
+            ],
+            [
+              "agent_delta",
+              3683.51
+            ],
+            [
+              "agent_delta",
+              3683.58
+            ],
+            [
+              "agent_delta",
+              3683.67
+            ],
+            [
+              "agent_delta",
+              3683.77
+            ],
+            [
+              "agent_delta",
+              3683.86
+            ],
+            [
+              "agent_delta",
+              3683.95
+            ],
+            [
+              "agent_delta",
+              3684.05
+            ],
+            [
+              "agent_delta",
+              3684.16
+            ],
+            [
+              "agent_delta",
+              3684.25
+            ],
+            [
+              "agent_delta",
+              3684.35
+            ],
+            [
+              "agent_delta",
+              3684.44
+            ],
+            [
+              "agent_delta",
+              3684.56
+            ],
+            [
+              "agent_delta",
+              3684.65
+            ],
+            [
+              "agent_delta",
+              3684.75
+            ],
+            [
+              "agent_delta",
+              3684.88
+            ],
+            [
+              "agent_delta",
+              3684.97
+            ],
+            [
+              "agent_delta",
+              3685.06
+            ],
+            [
+              "agent_delta",
+              3685.15
+            ],
+            [
+              "agent_delta",
+              3685.25
+            ],
+            [
+              "agent_delta",
+              3685.36
+            ],
+            [
+              "agent_delta",
+              3685.45
+            ],
+            [
+              "agent_delta",
+              3685.56
+            ],
+            [
+              "agent_delta",
+              3685.66
+            ],
+            [
+              "agent_delta",
+              3685.75
+            ],
+            [
+              "agent_delta",
+              3685.86
+            ],
+            [
+              "agent_delta",
+              3685.95
+            ],
+            [
+              "agent_delta",
+              3686.05
+            ],
+            [
+              "agent_delta",
+              3686.15
+            ],
+            [
+              "agent_delta",
+              3686.77
+            ],
+            [
+              "agent_delta",
+              3687.24
+            ],
+            [
+              "agent_delta",
+              3687.45
+            ],
+            [
+              "agent_delta",
+              3687.72
+            ],
+            [
+              "agent_delta",
+              3687.84
+            ],
+            [
+              "agent_delta",
+              3688.0
+            ],
+            [
+              "agent_delta",
+              3688.12
+            ],
+            [
+              "agent_delta",
+              3688.25
+            ],
+            [
+              "agent_delta",
+              3688.32
+            ],
+            [
+              "agent_delta",
+              3688.44
+            ],
+            [
+              "agent_delta",
+              3688.68
+            ],
+            [
+              "agent_delta",
+              3688.83
+            ],
+            [
+              "agent_delta",
+              3688.97
+            ],
+            [
+              "agent_delta",
+              3689.16
+            ],
+            [
+              "agent_delta",
+              3689.29
+            ],
+            [
+              "agent_delta",
+              3689.44
+            ],
+            [
+              "agent_delta",
+              3689.57
+            ],
+            [
+              "agent_delta",
+              3689.75
+            ],
+            [
+              "agent_delta",
+              3689.88
+            ],
+            [
+              "agent_delta",
+              3690.02
+            ],
+            [
+              "agent_delta",
+              3690.18
+            ],
+            [
+              "agent_delta",
+              3690.32
+            ],
+            [
+              "agent_delta",
+              3690.5
+            ],
+            [
+              "agent_delta",
+              3690.65
+            ],
+            [
+              "agent_delta",
+              3690.82
+            ],
+            [
+              "agent_delta",
+              3691.03
+            ],
+            [
+              "agent_delta",
+              3691.17
+            ],
+            [
+              "agent_delta",
+              3691.31
+            ],
+            [
+              "agent_delta",
+              3691.53
+            ],
+            [
+              "agent_delta",
+              3691.85
+            ],
+            [
+              "agent_delta",
+              3691.99
+            ],
+            [
+              "agent_delta",
+              3692.09
+            ],
+            [
+              "agent_delta",
+              3692.18
+            ],
+            [
+              "agent_delta",
+              3692.3
+            ],
+            [
+              "agent_delta",
+              3692.39
+            ],
+            [
+              "agent_result",
+              3692.51
+            ],
+            [
+              "synthesis_delta",
+              3692.63
+            ],
+            [
+              "answer_delta",
+              3692.77
+            ],
+            [
+              "answer",
+              3692.88
+            ],
+            [
+              "trace",
+              3693.98
+            ],
+            [
+              "done",
+              3694.76
+            ]
+          ],
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "started_at": "2026-12-05T14:11:58.028203+00:00",
+              "ended_at": "2026-12-05T14:11:58.028203+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "key": "employee:perf_04d6b58af26d4bffa32f32676fbe241f",
+                "message_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "route",
+              "started_at": "2026-12-05T14:11:58.028203+00:00",
+              "ended_at": "2026-12-05T14:11:58.028203+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "selected_tool": "leave_balance",
+                "access_scope": "SELF_OR_UNSPECIFIED",
+                "risk_level": "LOW",
+                "target_hints": {
+                  "employeeIds": [],
+                  "departments": []
+                }
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_plan",
+              "started_at": "2026-12-05T14:11:58.028203+00:00",
+              "ended_at": "2026-12-05T14:11:58.028203+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "plugin_count": 6
+              },
+              "error_code": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "started_at": "2026-12-05T14:11:58.029193+00:00",
+              "ended_at": "2026-12-05T14:12:01.703197+00:00",
+              "duration_ms": 3674,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "tool_count": 0,
+                "citation_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:11:58.029193+00:00",
+              "ended_at": "2026-12-05T14:12:01.703197+00:00",
+              "duration_ms": 3674,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 1,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "started_at": "2026-12-05T14:12:01.704205+00:00",
+              "ended_at": "2026-12-05T14:12:01.704205+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "result_count": 1
+              },
+              "error_code": null
+            }
+          ],
+          "answer": "我无法直接提供年假总额、已使用和剩余的具体天数，因为这需要访问员工的详细信息。请登录系统后，使用“年假余额”功能查询您的年假余额。如果您是HR或ADMIN，可以使用“hr_get_leave_balance”功能查询他人年假余额。",
+          "tools": [],
+          "citations": []
+        },
+        {
+          "case": "pair_leave_breakdown",
+          "role": "employee",
+          "model": "qwen3:1.7b",
+          "trial": 3,
+          "firstMs": 4014.82,
+          "answerMs": 4015.17,
+          "doneMs": 4017.26,
+          "firstEvent": "synthesis_delta",
+          "trace": "25778bc7-3b66-4942-ab6a-16bdf8ae93ac",
+          "failures": [
+            "总额应为 10 天",
+            "已用应为 3 天",
+            "剩余应为 7 天",
+            "缺少成功的余额工具回执"
+          ],
+          "events": [
+            [
+              "status",
+              7.43
+            ],
+            [
+              "route",
+              7.52
+            ],
+            [
+              "supervisor_plan",
+              7.58
+            ],
+            [
+              "agent_start",
+              4003.46
+            ],
+            [
+              "status",
+              4005.35
+            ],
+            [
+              "agent_delta",
+              4005.47
+            ],
+            [
+              "agent_delta",
+              4005.57
+            ],
+            [
+              "agent_delta",
+              4005.67
+            ],
+            [
+              "agent_delta",
+              4005.76
+            ],
+            [
+              "agent_delta",
+              4005.86
+            ],
+            [
+              "agent_delta",
+              4005.96
+            ],
+            [
+              "agent_delta",
+              4006.06
+            ],
+            [
+              "agent_delta",
+              4006.16
+            ],
+            [
+              "agent_delta",
+              4006.26
+            ],
+            [
+              "agent_delta",
+              4006.38
+            ],
+            [
+              "agent_delta",
+              4006.51
+            ],
+            [
+              "agent_delta",
+              4006.61
+            ],
+            [
+              "agent_delta",
+              4006.73
+            ],
+            [
+              "agent_delta",
+              4006.82
+            ],
+            [
+              "agent_delta",
+              4006.93
+            ],
+            [
+              "agent_delta",
+              4007.03
+            ],
+            [
+              "agent_delta",
+              4007.12
+            ],
+            [
+              "agent_delta",
+              4007.22
+            ],
+            [
+              "agent_delta",
+              4007.31
+            ],
+            [
+              "agent_delta",
+              4007.45
+            ],
+            [
+              "agent_delta",
+              4007.55
+            ],
+            [
+              "agent_delta",
+              4007.66
+            ],
+            [
+              "agent_delta",
+              4007.83
+            ],
+            [
+              "agent_delta",
+              4007.97
+            ],
+            [
+              "agent_delta",
+              4008.15
+            ],
+            [
+              "agent_delta",
+              4008.27
+            ],
+            [
+              "agent_delta",
+              4008.39
+            ],
+            [
+              "agent_delta",
+              4008.7
+            ],
+            [
+              "agent_delta",
+              4008.85
+            ],
+            [
+              "agent_delta",
+              4008.97
+            ],
+            [
+              "agent_delta",
+              4009.11
+            ],
+            [
+              "agent_delta",
+              4009.22
+            ],
+            [
+              "agent_delta",
+              4009.34
+            ],
+            [
+              "agent_delta",
+              4009.46
+            ],
+            [
+              "agent_delta",
+              4009.6
+            ],
+            [
+              "agent_delta",
+              4009.72
+            ],
+            [
+              "agent_delta",
+              4009.83
+            ],
+            [
+              "agent_delta",
+              4009.95
+            ],
+            [
+              "agent_delta",
+              4010.09
+            ],
+            [
+              "agent_delta",
+              4010.23
+            ],
+            [
+              "agent_delta",
+              4010.55
+            ],
+            [
+              "agent_delta",
+              4010.74
+            ],
+            [
+              "agent_delta",
+              4010.9
+            ],
+            [
+              "agent_delta",
+              4011.05
+            ],
+            [
+              "agent_delta",
+              4011.26
+            ],
+            [
+              "agent_delta",
+              4011.42
+            ],
+            [
+              "agent_delta",
+              4011.55
+            ],
+            [
+              "agent_delta",
+              4011.72
+            ],
+            [
+              "agent_delta",
+              4011.87
+            ],
+            [
+              "agent_delta",
+              4012.07
+            ],
+            [
+              "agent_delta",
+              4012.23
+            ],
+            [
+              "agent_delta",
+              4012.4
+            ],
+            [
+              "agent_delta",
+              4012.59
+            ],
+            [
+              "agent_delta",
+              4012.73
+            ],
+            [
+              "agent_delta",
+              4012.86
+            ],
+            [
+              "agent_delta",
+              4013.02
+            ],
+            [
+              "agent_delta",
+              4013.15
+            ],
+            [
+              "agent_delta",
+              4013.34
+            ],
+            [
+              "agent_delta",
+              4013.48
+            ],
+            [
+              "agent_delta",
+              4013.62
+            ],
+            [
+              "agent_delta",
+              4013.78
+            ],
+            [
+              "agent_delta",
+              4014.29
+            ],
+            [
+              "agent_delta",
+              4014.46
+            ],
+            [
+              "agent_delta",
+              4014.56
+            ],
+            [
+              "agent_result",
+              4014.66
+            ],
+            [
+              "synthesis_delta",
+              4014.82
+            ],
+            [
+              "answer_delta",
+              4015.0
+            ],
+            [
+              "answer",
+              4015.17
+            ],
+            [
+              "trace",
+              4016.01
+            ],
+            [
+              "done",
+              4017.26
+            ]
+          ],
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "started_at": "2026-12-05T14:12:13.150823+00:00",
+              "ended_at": "2026-12-05T14:12:13.150823+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "key": "employee:perf_2b1d27a02d094424b7838ea1eb74dbe4",
+                "message_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "route",
+              "started_at": "2026-12-05T14:12:13.150823+00:00",
+              "ended_at": "2026-12-05T14:12:13.150823+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "selected_tool": "leave_balance",
+                "access_scope": "SELF_OR_UNSPECIFIED",
+                "risk_level": "LOW",
+                "target_hints": {
+                  "employeeIds": [],
+                  "departments": []
+                }
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_plan",
+              "started_at": "2026-12-05T14:12:13.151847+00:00",
+              "ended_at": "2026-12-05T14:12:13.151847+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "plugin_count": 6
+              },
+              "error_code": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "started_at": "2026-12-05T14:12:13.151847+00:00",
+              "ended_at": "2026-12-05T14:12:17.147032+00:00",
+              "duration_ms": 3995,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "tool_count": 0,
+                "citation_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:12:13.151847+00:00",
+              "ended_at": "2026-12-05T14:12:17.147032+00:00",
+              "duration_ms": 3995,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 1,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "started_at": "2026-12-05T14:12:17.149221+00:00",
+              "ended_at": "2026-12-05T14:12:17.149221+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "result_count": 1
+              },
+              "error_code": null
+            }
+          ],
+          "answer": "我无法直接提供年假总额、已使用和剩余的具体天数，因为这需要访问员工的详细信息。请登录系统后，使用“年假余额”功能查询您的年假余额。如果您是HR或ADMIN，可以使用“hr_get_leave_balance”功能查询他人年假余额。",
+          "tools": [],
+          "citations": []
+        }
+      ],
+      "web": [
+        {
+          "task": 9002,
+          "trial": 1,
+          "start": "2026-12-05T14:16:00.177372+00:00",
+          "id": "9df4dcfd347c49bf86431c65cc67e950",
+          "submitMs": 5.26,
+          "scoreCompleteMs": 6112.18,
+          "observedMs": 6139.38,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 17.5
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 4093.64
+            },
+            {
+              "phase": "done",
+              "seenMs": 6139.38
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 0.0,
+              "answer": "35.88",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "提交值或访问路径不符合验收条件",
+              "trajectory": true
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            }
+          },
+          "error": "",
+          "trajectory": "runs/9df4dcfd347c49bf86431c65cc67e950/trajectory.json"
+        },
+        {
+          "task": 9002,
+          "trial": 2,
+          "start": "2026-12-05T14:16:06.316155+00:00",
+          "id": "b55f53349af6495da0c27a4501de918a",
+          "submitMs": 23.06,
+          "scoreCompleteMs": 6854.14,
+          "observedMs": 6997.23,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 35.95
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 4957.74
+            },
+            {
+              "phase": "done",
+              "seenMs": 6997.22
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 0.0,
+              "answer": "35.88",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "提交值或访问路径不符合验收条件",
+              "trajectory": true
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            }
+          },
+          "error": "",
+          "trajectory": "runs/b55f53349af6495da0c27a4501de918a/trajectory.json"
+        },
+        {
+          "task": 9002,
+          "trial": 3,
+          "start": "2026-12-05T14:16:26.879096+00:00",
+          "id": "6e9ba2a2d59d45cfbc138ad8b1e55824",
+          "submitMs": 21.82,
+          "scoreCompleteMs": 6777.62,
+          "observedMs": 7005.27,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 33.17
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 4995.6
+            },
+            {
+              "phase": "done",
+              "seenMs": 7005.26
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 0.0,
+              "answer": "35.88",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "提交值或访问路径不符合验收条件",
+              "trajectory": true
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            }
+          },
+          "error": "",
+          "trajectory": "runs/6e9ba2a2d59d45cfbc138ad8b1e55824/trajectory.json"
+        }
+      ],
+      "started": {
+        "hr": "2026-12-05T14:11:38.701389+00:00",
+        "web": "2026-12-05T14:15:53.040592+00:00"
+      },
+      "hrPassed": 21,
+      "hrTotal": 24,
+      "webPassed": 9,
+      "webTotal": 12
+    },
+    "after": {
+      "hr": [
+        {
+          "case": "pair_leave_breakdown",
+          "role": "employee",
+          "model": "qwen3:1.7b",
+          "trial": 1,
+          "firstMs": 8698.3,
+          "answerMs": 8698.62,
+          "doneMs": 8701.99,
+          "firstEvent": "synthesis_delta",
+          "trace": "8ffd9da4-db28-483b-a56a-ca5e0043a283",
+          "failures": [],
+          "events": [
+            [
+              "status",
+              7.96
+            ],
+            [
+              "route",
+              8.05
+            ],
+            [
+              "supervisor_plan",
+              8.12
+            ],
+            [
+              "agent_start",
+              8675.6
+            ],
+            [
+              "status",
+              8678.43
+            ],
+            [
+              "agent_delta",
+              8678.57
+            ],
+            [
+              "agent_delta",
+              8678.68
+            ],
+            [
+              "agent_delta",
+              8679.07
+            ],
+            [
+              "agent_delta",
+              8679.47
+            ],
+            [
+              "agent_delta",
+              8679.67
+            ],
+            [
+              "agent_delta",
+              8679.82
+            ],
+            [
+              "agent_delta",
+              8679.95
+            ],
+            [
+              "agent_delta",
+              8680.09
+            ],
+            [
+              "agent_delta",
+              8680.23
+            ],
+            [
+              "agent_delta",
+              8680.38
+            ],
+            [
+              "agent_delta",
+              8680.5
+            ],
+            [
+              "agent_delta",
+              8680.65
+            ],
+            [
+              "agent_delta",
+              8680.84
+            ],
+            [
+              "agent_delta",
+              8681.05
+            ],
+            [
+              "agent_delta",
+              8681.19
+            ],
+            [
+              "agent_delta",
+              8681.33
+            ],
+            [
+              "agent_delta",
+              8681.48
+            ],
+            [
+              "agent_delta",
+              8681.63
+            ],
+            [
+              "agent_delta",
+              8681.76
+            ],
+            [
+              "agent_delta",
+              8681.96
+            ],
+            [
+              "agent_delta",
+              8682.12
+            ],
+            [
+              "agent_delta",
+              8682.27
+            ],
+            [
+              "agent_delta",
+              8682.47
+            ],
+            [
+              "agent_delta",
+              8682.63
+            ],
+            [
+              "agent_delta",
+              8682.83
+            ],
+            [
+              "agent_delta",
+              8683.01
+            ],
+            [
+              "agent_delta",
+              8683.19
+            ],
+            [
+              "agent_delta",
+              8683.41
+            ],
+            [
+              "agent_delta",
+              8683.59
+            ],
+            [
+              "agent_delta",
+              8683.75
+            ],
+            [
+              "agent_delta",
+              8683.89
+            ],
+            [
+              "agent_delta",
+              8684.04
+            ],
+            [
+              "agent_delta",
+              8684.18
+            ],
+            [
+              "agent_delta",
+              8684.31
+            ],
+            [
+              "agent_delta",
+              8684.45
+            ],
+            [
+              "agent_delta",
+              8684.6
+            ],
+            [
+              "agent_delta",
+              8684.75
+            ],
+            [
+              "agent_delta",
+              8684.9
+            ],
+            [
+              "agent_delta",
+              8685.08
+            ],
+            [
+              "agent_delta",
+              8685.22
+            ],
+            [
+              "agent_delta",
+              8685.69
+            ],
+            [
+              "agent_delta",
+              8685.96
+            ],
+            [
+              "agent_delta",
+              8686.18
+            ],
+            [
+              "agent_delta",
+              8686.41
+            ],
+            [
+              "agent_delta",
+              8686.67
+            ],
+            [
+              "agent_delta",
+              8686.89
+            ],
+            [
+              "agent_delta",
+              8687.17
+            ],
+            [
+              "agent_delta",
+              8687.4
+            ],
+            [
+              "agent_delta",
+              8687.62
+            ],
+            [
+              "agent_delta",
+              8687.83
+            ],
+            [
+              "agent_delta",
+              8688.06
+            ],
+            [
+              "agent_delta",
+              8688.28
+            ],
+            [
+              "agent_delta",
+              8688.55
+            ],
+            [
+              "agent_delta",
+              8688.77
+            ],
+            [
+              "agent_delta",
+              8688.98
+            ],
+            [
+              "agent_delta",
+              8689.23
+            ],
+            [
+              "agent_delta",
+              8689.5
+            ],
+            [
+              "agent_delta",
+              8689.72
+            ],
+            [
+              "agent_delta",
+              8689.95
+            ],
+            [
+              "agent_delta",
+              8690.17
+            ],
+            [
+              "agent_delta",
+              8690.4
+            ],
+            [
+              "agent_delta",
+              8690.68
+            ],
+            [
+              "agent_delta",
+              8690.9
+            ],
+            [
+              "agent_delta",
+              8691.2
+            ],
+            [
+              "agent_delta",
+              8691.43
+            ],
+            [
+              "agent_delta",
+              8691.65
+            ],
+            [
+              "agent_delta",
+              8691.88
+            ],
+            [
+              "agent_delta",
+              8692.1
+            ],
+            [
+              "agent_delta",
+              8692.37
+            ],
+            [
+              "agent_delta",
+              8692.66
+            ],
+            [
+              "agent_delta",
+              8692.97
+            ],
+            [
+              "agent_delta",
+              8693.38
+            ],
+            [
+              "agent_delta",
+              8693.65
+            ],
+            [
+              "agent_delta",
+              8693.74
+            ],
+            [
+              "agent_delta",
+              8693.85
+            ],
+            [
+              "agent_delta",
+              8693.98
+            ],
+            [
+              "agent_delta",
+              8694.18
+            ],
+            [
+              "agent_delta",
+              8694.42
+            ],
+            [
+              "tool_start",
+              8694.66
+            ],
+            [
+              "tool_result",
+              8694.85
+            ],
+            [
+              "status",
+              8695.05
+            ],
+            [
+              "agent_delta",
+              8695.22
+            ],
+            [
+              "agent_delta",
+              8695.4
+            ],
+            [
+              "agent_delta",
+              8695.69
+            ],
+            [
+              "agent_delta",
+              8695.84
+            ],
+            [
+              "agent_delta",
+              8695.99
+            ],
+            [
+              "agent_delta",
+              8696.16
+            ],
+            [
+              "agent_delta",
+              8696.33
+            ],
+            [
+              "agent_delta",
+              8696.48
+            ],
+            [
+              "agent_delta",
+              8696.64
+            ],
+            [
+              "agent_delta",
+              8696.8
+            ],
+            [
+              "agent_delta",
+              8696.95
+            ],
+            [
+              "agent_delta",
+              8697.1
+            ],
+            [
+              "agent_delta",
+              8697.25
+            ],
+            [
+              "agent_delta",
+              8697.41
+            ],
+            [
+              "agent_delta",
+              8697.56
+            ],
+            [
+              "agent_delta",
+              8697.67
+            ],
+            [
+              "agent_delta",
+              8697.8
+            ],
+            [
+              "agent_delta",
+              8697.95
+            ],
+            [
+              "agent_result",
+              8698.17
+            ],
+            [
+              "synthesis_delta",
+              8698.3
+            ],
+            [
+              "answer_delta",
+              8698.46
+            ],
+            [
+              "answer",
+              8698.62
+            ],
+            [
+              "trace",
+              8699.98
+            ],
+            [
+              "done",
+              8701.99
+            ]
+          ],
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "started_at": "2026-12-05T14:20:08.455525+00:00",
+              "ended_at": "2026-12-05T14:20:08.455525+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "key": "employee:perf_dafb23e080204e06a8fc7e4d6d328faa",
+                "message_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "route",
+              "started_at": "2026-12-05T14:20:08.455525+00:00",
+              "ended_at": "2026-12-05T14:20:08.455525+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "selected_tool": "leave_balance",
+                "access_scope": "SELF_OR_UNSPECIFIED",
+                "risk_level": "LOW",
+                "target_hints": {
+                  "employeeIds": [],
+                  "departments": []
+                }
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_plan",
+              "started_at": "2026-12-05T14:20:08.455525+00:00",
+              "ended_at": "2026-12-05T14:20:08.455525+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "plugin_count": 6
+              },
+              "error_code": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "started_at": "2026-12-05T14:20:08.455525+00:00",
+              "ended_at": "2026-12-05T14:20:17.124112+00:00",
+              "duration_ms": 8667,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "tool_count": 1,
+                "citation_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:20:08.455525+00:00",
+              "ended_at": "2026-12-05T14:20:14.217768+00:00",
+              "duration_ms": 5761,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 1,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 1
+              },
+              "error_code": null
+            },
+            {
+              "name": "tool",
+              "started_at": "2026-12-05T14:20:14.256685+00:00",
+              "ended_at": "2026-12-05T14:20:14.256685+00:00",
+              "duration_ms": 39,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "tool": "leave_balance"
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:20:14.256685+00:00",
+              "ended_at": "2026-12-05T14:20:17.124112+00:00",
+              "duration_ms": 2866,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 2,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "started_at": "2026-12-05T14:20:17.125114+00:00",
+              "ended_at": "2026-12-05T14:20:17.125114+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "result_count": 1
+              },
+              "error_code": null
+            }
+          ],
+          "answer": "您的年假总额为10天，已使用3天，剩余7天。",
+          "tools": [
+            "leave_balance"
+          ],
+          "citations": []
+        },
+        {
+          "case": "pair_leave_breakdown",
+          "role": "employee",
+          "model": "qwen3:1.7b",
+          "trial": 2,
+          "firstMs": 8237.35,
+          "answerMs": 8237.66,
+          "doneMs": 8241.21,
+          "firstEvent": "synthesis_delta",
+          "trace": "a43a874c-7682-4bbe-9fb1-50282ce43e68",
+          "failures": [],
+          "events": [
+            [
+              "status",
+              8.41
+            ],
+            [
+              "route",
+              8.5
+            ],
+            [
+              "supervisor_plan",
+              8.57
+            ],
+            [
+              "agent_start",
+              8214.86
+            ],
+            [
+              "status",
+              8217.41
+            ],
+            [
+              "agent_delta",
+              8217.57
+            ],
+            [
+              "agent_delta",
+              8217.71
+            ],
+            [
+              "agent_delta",
+              8217.87
+            ],
+            [
+              "agent_delta",
+              8218.0
+            ],
+            [
+              "agent_delta",
+              8218.16
+            ],
+            [
+              "agent_delta",
+              8218.32
+            ],
+            [
+              "agent_delta",
+              8218.5
+            ],
+            [
+              "agent_delta",
+              8218.66
+            ],
+            [
+              "agent_delta",
+              8218.82
+            ],
+            [
+              "agent_delta",
+              8219.19
+            ],
+            [
+              "agent_delta",
+              8219.44
+            ],
+            [
+              "agent_delta",
+              8220.06
+            ],
+            [
+              "agent_delta",
+              8220.49
+            ],
+            [
+              "agent_delta",
+              8220.63
+            ],
+            [
+              "agent_delta",
+              8220.96
+            ],
+            [
+              "agent_delta",
+              8221.14
+            ],
+            [
+              "agent_delta",
+              8221.23
+            ],
+            [
+              "agent_delta",
+              8221.36
+            ],
+            [
+              "agent_delta",
+              8221.51
+            ],
+            [
+              "agent_delta",
+              8221.66
+            ],
+            [
+              "agent_delta",
+              8221.86
+            ],
+            [
+              "agent_delta",
+              8222.04
+            ],
+            [
+              "agent_delta",
+              8222.19
+            ],
+            [
+              "agent_delta",
+              8222.38
+            ],
+            [
+              "agent_delta",
+              8222.56
+            ],
+            [
+              "agent_delta",
+              8222.81
+            ],
+            [
+              "agent_delta",
+              8222.95
+            ],
+            [
+              "agent_delta",
+              8223.12
+            ],
+            [
+              "agent_delta",
+              8223.28
+            ],
+            [
+              "agent_delta",
+              8223.48
+            ],
+            [
+              "agent_delta",
+              8223.63
+            ],
+            [
+              "agent_delta",
+              8223.89
+            ],
+            [
+              "agent_delta",
+              8224.01
+            ],
+            [
+              "agent_delta",
+              8224.16
+            ],
+            [
+              "agent_delta",
+              8224.36
+            ],
+            [
+              "agent_delta",
+              8224.54
+            ],
+            [
+              "agent_delta",
+              8224.85
+            ],
+            [
+              "agent_delta",
+              8225.0
+            ],
+            [
+              "agent_delta",
+              8225.3
+            ],
+            [
+              "agent_delta",
+              8225.45
+            ],
+            [
+              "agent_delta",
+              8225.61
+            ],
+            [
+              "agent_delta",
+              8225.9
+            ],
+            [
+              "agent_delta",
+              8226.08
+            ],
+            [
+              "agent_delta",
+              8226.22
+            ],
+            [
+              "agent_delta",
+              8226.4
+            ],
+            [
+              "agent_delta",
+              8226.58
+            ],
+            [
+              "agent_delta",
+              8226.76
+            ],
+            [
+              "agent_delta",
+              8226.94
+            ],
+            [
+              "agent_delta",
+              8227.13
+            ],
+            [
+              "agent_delta",
+              8227.44
+            ],
+            [
+              "agent_delta",
+              8227.61
+            ],
+            [
+              "agent_delta",
+              8227.77
+            ],
+            [
+              "agent_delta",
+              8227.95
+            ],
+            [
+              "agent_delta",
+              8228.1
+            ],
+            [
+              "agent_delta",
+              8228.3
+            ],
+            [
+              "agent_delta",
+              8228.46
+            ],
+            [
+              "agent_delta",
+              8228.61
+            ],
+            [
+              "agent_delta",
+              8228.89
+            ],
+            [
+              "agent_delta",
+              8229.02
+            ],
+            [
+              "agent_delta",
+              8229.16
+            ],
+            [
+              "agent_delta",
+              8229.42
+            ],
+            [
+              "agent_delta",
+              8229.56
+            ],
+            [
+              "agent_delta",
+              8229.74
+            ],
+            [
+              "agent_delta",
+              8229.91
+            ],
+            [
+              "agent_delta",
+              8230.06
+            ],
+            [
+              "agent_delta",
+              8230.23
+            ],
+            [
+              "agent_delta",
+              8230.52
+            ],
+            [
+              "agent_delta",
+              8230.65
+            ],
+            [
+              "agent_delta",
+              8230.92
+            ],
+            [
+              "agent_delta",
+              8231.05
+            ],
+            [
+              "agent_delta",
+              8231.2
+            ],
+            [
+              "agent_delta",
+              8231.35
+            ],
+            [
+              "agent_delta",
+              8231.51
+            ],
+            [
+              "agent_delta",
+              8231.73
+            ],
+            [
+              "agent_delta",
+              8231.94
+            ],
+            [
+              "agent_delta",
+              8232.1
+            ],
+            [
+              "agent_delta",
+              8232.36
+            ],
+            [
+              "agent_delta",
+              8232.49
+            ],
+            [
+              "tool_start",
+              8232.68
+            ],
+            [
+              "tool_result",
+              8232.9
+            ],
+            [
+              "status",
+              8233.13
+            ],
+            [
+              "agent_delta",
+              8233.3
+            ],
+            [
+              "agent_delta",
+              8233.55
+            ],
+            [
+              "agent_delta",
+              8233.75
+            ],
+            [
+              "agent_delta",
+              8233.92
+            ],
+            [
+              "agent_delta",
+              8234.11
+            ],
+            [
+              "agent_delta",
+              8234.44
+            ],
+            [
+              "agent_delta",
+              8234.84
+            ],
+            [
+              "agent_delta",
+              8235.11
+            ],
+            [
+              "agent_delta",
+              8235.45
+            ],
+            [
+              "agent_delta",
+              8235.63
+            ],
+            [
+              "agent_delta",
+              8235.97
+            ],
+            [
+              "agent_delta",
+              8236.12
+            ],
+            [
+              "agent_delta",
+              8236.26
+            ],
+            [
+              "agent_delta",
+              8236.4
+            ],
+            [
+              "agent_delta",
+              8236.55
+            ],
+            [
+              "agent_delta",
+              8236.7
+            ],
+            [
+              "agent_delta",
+              8236.9
+            ],
+            [
+              "agent_delta",
+              8237.04
+            ],
+            [
+              "agent_result",
+              8237.19
+            ],
+            [
+              "synthesis_delta",
+              8237.35
+            ],
+            [
+              "answer_delta",
+              8237.5
+            ],
+            [
+              "answer",
+              8237.66
+            ],
+            [
+              "trace",
+              8239.06
+            ],
+            [
+              "done",
+              8241.21
+            ]
+          ],
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "started_at": "2026-12-05T14:20:28.568241+00:00",
+              "ended_at": "2026-12-05T14:20:28.568241+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "key": "employee:perf_34919a9efb10490db20581bc78d66a1b",
+                "message_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "route",
+              "started_at": "2026-12-05T14:20:28.568241+00:00",
+              "ended_at": "2026-12-05T14:20:28.568241+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "selected_tool": "leave_balance",
+                "access_scope": "SELF_OR_UNSPECIFIED",
+                "risk_level": "LOW",
+                "target_hints": {
+                  "employeeIds": [],
+                  "departments": []
+                }
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_plan",
+              "started_at": "2026-12-05T14:20:28.568241+00:00",
+              "ended_at": "2026-12-05T14:20:28.568241+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "plugin_count": 6
+              },
+              "error_code": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "started_at": "2026-12-05T14:20:28.568241+00:00",
+              "ended_at": "2026-12-05T14:20:36.775175+00:00",
+              "duration_ms": 8206,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "tool_count": 1,
+                "citation_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:20:28.568241+00:00",
+              "ended_at": "2026-12-05T14:20:34.096496+00:00",
+              "duration_ms": 5527,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 1,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 1
+              },
+              "error_code": null
+            },
+            {
+              "name": "tool",
+              "started_at": "2026-12-05T14:20:34.141236+00:00",
+              "ended_at": "2026-12-05T14:20:34.141236+00:00",
+              "duration_ms": 44,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "tool": "leave_balance"
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:20:34.141236+00:00",
+              "ended_at": "2026-12-05T14:20:36.775175+00:00",
+              "duration_ms": 2633,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 2,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "started_at": "2026-12-05T14:20:36.776170+00:00",
+              "ended_at": "2026-12-05T14:20:36.776170+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "result_count": 1
+              },
+              "error_code": null
+            }
+          ],
+          "answer": "您的年假总额为10天，已使用3天，剩余7天。",
+          "tools": [
+            "leave_balance"
+          ],
+          "citations": []
+        },
+        {
+          "case": "pair_leave_breakdown",
+          "role": "employee",
+          "model": "qwen3:1.7b",
+          "trial": 3,
+          "firstMs": 8331.51,
+          "answerMs": 8331.94,
+          "doneMs": 8334.65,
+          "firstEvent": "synthesis_delta",
+          "trace": "c620d295-f078-4e00-a2fa-0a3e7147f4ac",
+          "failures": [],
+          "events": [
+            [
+              "status",
+              9.35
+            ],
+            [
+              "route",
+              9.49
+            ],
+            [
+              "supervisor_plan",
+              9.59
+            ],
+            [
+              "agent_start",
+              8311.69
+            ],
+            [
+              "status",
+              8313.93
+            ],
+            [
+              "agent_delta",
+              8314.12
+            ],
+            [
+              "agent_delta",
+              8314.28
+            ],
+            [
+              "agent_delta",
+              8314.47
+            ],
+            [
+              "agent_delta",
+              8314.62
+            ],
+            [
+              "agent_delta",
+              8314.75
+            ],
+            [
+              "agent_delta",
+              8314.91
+            ],
+            [
+              "agent_delta",
+              8315.04
+            ],
+            [
+              "agent_delta",
+              8315.21
+            ],
+            [
+              "agent_delta",
+              8315.34
+            ],
+            [
+              "agent_delta",
+              8315.49
+            ],
+            [
+              "agent_delta",
+              8315.66
+            ],
+            [
+              "agent_delta",
+              8315.8
+            ],
+            [
+              "agent_delta",
+              8315.96
+            ],
+            [
+              "agent_delta",
+              8316.09
+            ],
+            [
+              "agent_delta",
+              8316.22
+            ],
+            [
+              "agent_delta",
+              8316.38
+            ],
+            [
+              "agent_delta",
+              8316.51
+            ],
+            [
+              "agent_delta",
+              8316.64
+            ],
+            [
+              "agent_delta",
+              8316.77
+            ],
+            [
+              "agent_delta",
+              8316.9
+            ],
+            [
+              "agent_delta",
+              8317.06
+            ],
+            [
+              "agent_delta",
+              8317.19
+            ],
+            [
+              "agent_delta",
+              8317.32
+            ],
+            [
+              "agent_delta",
+              8317.47
+            ],
+            [
+              "agent_delta",
+              8317.61
+            ],
+            [
+              "agent_delta",
+              8317.74
+            ],
+            [
+              "agent_delta",
+              8317.87
+            ],
+            [
+              "agent_delta",
+              8318.0
+            ],
+            [
+              "agent_delta",
+              8318.13
+            ],
+            [
+              "agent_delta",
+              8318.32
+            ],
+            [
+              "agent_delta",
+              8318.5
+            ],
+            [
+              "agent_delta",
+              8318.65
+            ],
+            [
+              "agent_delta",
+              8318.81
+            ],
+            [
+              "agent_delta",
+              8318.96
+            ],
+            [
+              "agent_delta",
+              8319.09
+            ],
+            [
+              "agent_delta",
+              8319.25
+            ],
+            [
+              "agent_delta",
+              8319.38
+            ],
+            [
+              "agent_delta",
+              8319.55
+            ],
+            [
+              "agent_delta",
+              8319.68
+            ],
+            [
+              "agent_delta",
+              8319.83
+            ],
+            [
+              "agent_delta",
+              8319.96
+            ],
+            [
+              "agent_delta",
+              8320.12
+            ],
+            [
+              "agent_delta",
+              8320.25
+            ],
+            [
+              "agent_delta",
+              8320.41
+            ],
+            [
+              "agent_delta",
+              8320.54
+            ],
+            [
+              "agent_delta",
+              8320.98
+            ],
+            [
+              "agent_delta",
+              8321.27
+            ],
+            [
+              "agent_delta",
+              8321.37
+            ],
+            [
+              "agent_delta",
+              8321.5
+            ],
+            [
+              "agent_delta",
+              8321.61
+            ],
+            [
+              "agent_delta",
+              8321.69
+            ],
+            [
+              "agent_delta",
+              8321.8
+            ],
+            [
+              "agent_delta",
+              8321.91
+            ],
+            [
+              "agent_delta",
+              8322.04
+            ],
+            [
+              "agent_delta",
+              8322.17
+            ],
+            [
+              "agent_delta",
+              8322.3
+            ],
+            [
+              "agent_delta",
+              8322.43
+            ],
+            [
+              "agent_delta",
+              8322.58
+            ],
+            [
+              "agent_delta",
+              8323.02
+            ],
+            [
+              "agent_delta",
+              8323.35
+            ],
+            [
+              "agent_delta",
+              8323.69
+            ],
+            [
+              "agent_delta",
+              8324.08
+            ],
+            [
+              "agent_delta",
+              8324.47
+            ],
+            [
+              "agent_delta",
+              8324.61
+            ],
+            [
+              "agent_delta",
+              8324.77
+            ],
+            [
+              "agent_delta",
+              8325.03
+            ],
+            [
+              "agent_delta",
+              8325.15
+            ],
+            [
+              "agent_delta",
+              8325.31
+            ],
+            [
+              "agent_delta",
+              8325.58
+            ],
+            [
+              "agent_delta",
+              8325.7
+            ],
+            [
+              "agent_delta",
+              8325.95
+            ],
+            [
+              "agent_delta",
+              8326.07
+            ],
+            [
+              "agent_delta",
+              8326.27
+            ],
+            [
+              "agent_delta",
+              8326.45
+            ],
+            [
+              "agent_delta",
+              8326.61
+            ],
+            [
+              "agent_delta",
+              8326.76
+            ],
+            [
+              "agent_delta",
+              8326.94
+            ],
+            [
+              "agent_delta",
+              8327.17
+            ],
+            [
+              "tool_start",
+              8327.33
+            ],
+            [
+              "tool_result",
+              8327.54
+            ],
+            [
+              "status",
+              8327.69
+            ],
+            [
+              "agent_delta",
+              8327.89
+            ],
+            [
+              "agent_delta",
+              8328.1
+            ],
+            [
+              "agent_delta",
+              8328.26
+            ],
+            [
+              "agent_delta",
+              8328.41
+            ],
+            [
+              "agent_delta",
+              8328.7
+            ],
+            [
+              "agent_delta",
+              8328.84
+            ],
+            [
+              "agent_delta",
+              8328.95
+            ],
+            [
+              "agent_delta",
+              8329.1
+            ],
+            [
+              "agent_delta",
+              8329.25
+            ],
+            [
+              "agent_delta",
+              8329.46
+            ],
+            [
+              "agent_delta",
+              8329.62
+            ],
+            [
+              "agent_delta",
+              8329.8
+            ],
+            [
+              "agent_delta",
+              8329.95
+            ],
+            [
+              "agent_delta",
+              8330.15
+            ],
+            [
+              "agent_delta",
+              8330.31
+            ],
+            [
+              "agent_delta",
+              8330.48
+            ],
+            [
+              "agent_delta",
+              8330.64
+            ],
+            [
+              "agent_delta",
+              8330.98
+            ],
+            [
+              "agent_result",
+              8331.27
+            ],
+            [
+              "synthesis_delta",
+              8331.51
+            ],
+            [
+              "answer_delta",
+              8331.69
+            ],
+            [
+              "answer",
+              8331.94
+            ],
+            [
+              "trace",
+              8332.72
+            ],
+            [
+              "done",
+              8334.65
+            ]
+          ],
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "started_at": "2026-12-05T14:20:49.507744+00:00",
+              "ended_at": "2026-12-05T14:20:49.507744+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "key": "employee:perf_9b2fa12bfa22496dbafe43fba1ea6e02",
+                "message_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "route",
+              "started_at": "2026-12-05T14:20:49.507744+00:00",
+              "ended_at": "2026-12-05T14:20:49.507744+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "selected_tool": "leave_balance",
+                "access_scope": "SELF_OR_UNSPECIFIED",
+                "risk_level": "LOW",
+                "target_hints": {
+                  "employeeIds": [],
+                  "departments": []
+                }
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_plan",
+              "started_at": "2026-12-05T14:20:49.507744+00:00",
+              "ended_at": "2026-12-05T14:20:49.507744+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "plugin_count": 6
+              },
+              "error_code": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "started_at": "2026-12-05T14:20:49.507744+00:00",
+              "ended_at": "2026-12-05T14:20:57.811263+00:00",
+              "duration_ms": 8302,
+              "status": "SUCCESS",
+              "summary": {
+                "intent": "LEAVE_BALANCE",
+                "tool_count": 1,
+                "citation_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:20:49.507744+00:00",
+              "ended_at": "2026-12-05T14:20:55.148078+00:00",
+              "duration_ms": 5639,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 1,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 1
+              },
+              "error_code": null
+            },
+            {
+              "name": "tool",
+              "started_at": "2026-12-05T14:20:55.189244+00:00",
+              "ended_at": "2026-12-05T14:20:55.189244+00:00",
+              "duration_ms": 41,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "tool": "leave_balance"
+              },
+              "error_code": null
+            },
+            {
+              "name": "model",
+              "started_at": "2026-12-05T14:20:55.189244+00:00",
+              "ended_at": "2026-12-05T14:20:57.810262+00:00",
+              "duration_ms": 2620,
+              "status": "SUCCESS",
+              "summary": {
+                "agent": "LeaveAgent",
+                "turn": 2,
+                "available_tools": [
+                  "leave_balance",
+                  "hr_get_leave_balance"
+                ],
+                "tool_call_count": 0
+              },
+              "error_code": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "started_at": "2026-12-05T14:20:57.811263+00:00",
+              "ended_at": "2026-12-05T14:20:57.811263+00:00",
+              "duration_ms": 0,
+              "status": "SUCCESS",
+              "summary": {
+                "agents": [
+                  "LeaveAgent"
+                ],
+                "result_count": 1
+              },
+              "error_code": null
+            }
+          ],
+          "answer": "您的年假总额为10天，已使用3天，剩余7天。",
+          "tools": [
+            "leave_balance"
+          ],
+          "citations": []
+        }
+      ],
+      "web": [
+        {
+          "task": 9002,
+          "trial": 1,
+          "start": "2026-12-05T14:19:14.394456+00:00",
+          "id": "b0ebb639efc241df82ecc89f8ca79846",
+          "submitMs": 21.79,
+          "scoreCompleteMs": 6977.32,
+          "observedMs": 7218.93,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 44.2
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 5038.26
+            },
+            {
+              "phase": "done",
+              "seenMs": 7218.93
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            }
+          },
+          "error": "",
+          "trajectory": "runs/b0ebb639efc241df82ecc89f8ca79846/trajectory.json"
+        },
+        {
+          "task": 9002,
+          "trial": 2,
+          "start": "2026-12-05T14:19:21.613903+00:00",
+          "id": "af615f4e1ffc4273b4470ba33ebe61c8",
+          "submitMs": 16.47,
+          "scoreCompleteMs": 7602.84,
+          "observedMs": 8740.21,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 27.25
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 6275.57
+            },
+            {
+              "phase": "done",
+              "seenMs": 8740.21
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            }
+          },
+          "error": "",
+          "trajectory": "runs/af615f4e1ffc4273b4470ba33ebe61c8/trajectory.json"
+        },
+        {
+          "task": 9002,
+          "trial": 3,
+          "start": "2026-12-05T14:19:45.757916+00:00",
+          "id": "6a13dc846cf343f3910a06fb1b0253e7",
+          "submitMs": 24.61,
+          "scoreCompleteMs": 7276.36,
+          "observedMs": 7350.54,
+          "stages": [
+            {
+              "phase": "running",
+              "seenMs": 45.99
+            },
+            {
+              "phase": "scoring",
+              "seenMs": 5309.04
+            },
+            {
+              "phase": "done",
+              "seenMs": 7350.53
+            }
+          ],
+          "strategies": {
+            "direct": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            },
+            "retrieval": {
+              "score": 1.0,
+              "answer": "47.82",
+              "expected": "47.82",
+              "steps": 2,
+              "reason": "",
+              "trajectory": true
+            }
+          },
+          "error": "",
+          "trajectory": "runs/6a13dc846cf343f3910a06fb1b0253e7/trajectory.json"
+        }
+      ],
+      "started": {
+        "hr": "2026-12-05T14:20:03.379015+00:00",
+        "web": "2026-12-05T14:19:06.171668+00:00"
+      },
+      "hrPassed": 24,
+      "hrTotal": 24,
+      "webPassed": 12,
+      "webTotal": 12
+    }
+  }
+}

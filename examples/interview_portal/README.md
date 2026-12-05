@@ -39,3 +39,5 @@ python examples/arena_lab/freeze_pages.py
 ## 第四期性能与回归
 
 从首页点击“性能与回归总览”，查看三个项目的业务通过率、Locust 分档时延、HR SSE 逐次事件，以及网页作业提交至评分的时间。[复跑与基线比较](performance/README.md)
+
+首页的「持续失败修复对照」展示 Qwen 年假明细和网页 9002 的修复前后对照。任选一轮，展开服务端 Trace 节点或切换截图、页面元素、动作参数和评分回执。[打开归档目录](web-demo/benchmarks/interview/repairs) · [同机复跑记录](performance/README.md#两项持续失败修复)

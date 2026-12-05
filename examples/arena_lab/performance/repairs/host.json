@@ -1,0 +1,23 @@
+{
+  "os": "Windows-10-10.0.26200-SP0",
+  "arch": "AMD64",
+  "python": "3.10.10",
+  "logicalCpu": 16,
+  "physicalCpu": 8,
+  "ramGiB": 15.42,
+  "processor": "AMD Ryzen 9 4900H with Radeon Graphics",
+  "httpx": "0.28.1",
+  "runtimeFiles": {
+    "web_worker": "018743e1a088375a58a8ad2b875806bf9be20f7b8b8d583975277aa82015d2df",
+    "browser_runner": "e09667f9259dadd80c1bae783c1ff98de91ecf0e5c7e561bfb5fd9d188e99874",
+    "scorer": "85426aeb7426d80690fb91d468b876a872233231d9f74638c7f872188ee1fd73",
+    "bank_intake": "477c21bcdddfd4484ba98928ee6a6346c171ba0fc214499f41e6400e98fc46d2",
+    "hr_stack": "fa0b3bc470b792139ea7652f88267db83c4ffa78823ebecef39cf610b1216cd3"
+  },
+  "browser": "Chrome 158.0.8127.89",
+  "stepBudget": 8,
+  "scorer": "webarena-verified 1.2.3",
+  "modelThreads": 6,
+  "modelManifestHash": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "snapshotManifestHash": "b4fbad5caf2148b29b06ea2ca5a0684d0efe2f102d067a993060ae73e9859248"
+}

@@ -1,0 +1,345 @@
+{
+  "started": "2026-12-05T14:21:07.568267+00:00",
+  "rows": [
+    {
+      "project": "bank",
+      "case": "A01/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "A01/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "A01/3",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "A01/4",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "A01/5",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "A02/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "A02/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "B01/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "B01/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "B01/3",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "B02/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "B02/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "B02/3",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "C01/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "C01/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "C02/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "C02/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "C02/3",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "D01/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "D01/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "D02/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "D02/2",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "D03/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "bank",
+      "case": "B03/1",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "business_structured_leave_001 / demo-rule-agent",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "business_structured_leave_001 / qwen3:1.7b",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "pair_leave_breakdown / demo-rule-agent",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "pair_leave_breakdown / qwen3:1.7b",
+      "status": "已修复",
+      "failures": [],
+      "baseline": [
+        [
+          "剩余应为 7 天",
+          "已用应为 3 天",
+          "总额应为 10 天",
+          "缺少成功的余额工具回执"
+        ]
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "payroll_policy_hr / demo-rule-agent",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "payroll_policy_hr / qwen3:1.7b",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "payroll_policy_employee / demo-rule-agent",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "hr",
+      "case": "payroll_policy_employee / qwen3:1.7b",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "web",
+      "case": "9001 / direct",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "web",
+      "case": "9001 / retrieval",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    },
+    {
+      "project": "web",
+      "case": "9002 / direct",
+      "status": "已修复",
+      "failures": [],
+      "baseline": [
+        [
+          "提交值或访问路径不符合验收条件"
+        ]
+      ]
+    },
+    {
+      "project": "web",
+      "case": "9002 / retrieval",
+      "status": "通过",
+      "failures": [],
+      "baseline": [
+        []
+      ]
+    }
+  ],
+  "errors": [],
+  "operational": [
+    {
+      "check": "网页同类任务运行中重复提交",
+      "passed": true,
+      "status": 409,
+      "detail": "本机已有任务正在运行，请稍后再试"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from time import sleep
 import sys
 from threading import Lock, Thread
 from uuid import uuid4
@@ -41,7 +42,15 @@ def manifest(folder, task, phase, message=""):
     tmp.write_text(json.dumps(dict(id=folder.name, task=task, phase=phase, message=message,
                                    updated=datetime.now(timezone.utc).isoformat()),
                               ensure_ascii=False),encoding="utf8")
-    tmp.replace(path)
+    # A simultaneous status read can briefly hold the destination open on Windows.
+    for attempt in range(20):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if attempt == 19:
+                raise
+            sleep(0.05)
 
 
 def execute(folder, task):
