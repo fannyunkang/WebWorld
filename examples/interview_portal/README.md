@@ -17,6 +17,10 @@ python WebWorld/examples/interview_portal/interview_portal.py
 
 在首页 HR 卡片选择薪酬、年假数值或多轮追问。点击“现场运行”会创建新批次，自动进入逐题结果页；“查看该模块实测”打开归档结果。现场运行使用同级 HR 仓库中的 Skill、角色和本机 Qwen 服务。回放直接读取已提交的批次。
 
+## 网页策略评测与回放
+
+从首页的 WebWorld 卡片选任务和布局，点击“打开逐步对照”。报告顶部可以切换成功率、平均步数与平均耗时，任务区可跳到两条轨迹的首次分歧。查看 [64 次执行的原始结果](web-demo/benchmarks/interview/phase2/results.json) 或 [实验条件与复跑命令](../arena_lab/README.md)。
+
 ## 网页现场运行
 
 在安装了 Chrome 的机器上，进入 WebWorld 根目录，安装浏览器与评分依赖并生成书店快照。若评分器使用独立的 Python 环境，将 `WEBARENA_PYTHON` 指向该环境的解释器。

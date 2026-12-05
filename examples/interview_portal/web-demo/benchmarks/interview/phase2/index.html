@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略对照实验 · WebWorld</title><link rel="stylesheet" href="report.css"></head>
+<body><header><a href="/">← 面试首页</a><strong>WebWorld / 网页策略评测</strong><a href="/live/web.html#flow">现场对跑 ↗</a></header>
+<main><section class="intro"><div><h1>网页策略对照实验</h1><p>同一书店、两套布局，比较固定脚本与 Agent 的执行结果。</p></div><a href="results.json" download>下载实测 JSON ↓</a></section>
+<p id="status" role="status">正在载入实测批次…</p>
+<div id="content" hidden>
+<section class="panel"><div class="heading"><h2>实验设计</h2><span id="stamp"></span></div><ol class="design" id="design"></ol>
+<details><summary>执行环境与统计口径</summary><p id="provenance"></p><p>四组使用同版 Chrome，每次重建会话，截图视口 1280 × 850。两组固定脚本使用人工维护的分类映射；两组 Agent 都由 Playwright 执行，直接策略匹配可见文字，检索辅助额外查询操作手册。本批使用规则决策。</p>
+<p>平均步数包括失败动作和显式结束，不含初始观察。耗时从打开首页到提交或失败，扣除截图、压缩与写盘时间，不含浏览器启动。每格每题运行一次，表中耗时包含控件等待超时。原始 JSON 同时保留含截图的总耗时。</p></details></section>
+<section class="panel"><div class="heading"><h2>四组实测</h2><label>比较指标 <select id="metric"><option value="passed">成功率</option><option value="avgSteps">平均步数</option><option value="avgMs">平均耗时</option></select></label></div>
+<div class="legend"><span><i></i>原布局</span><span><i></i>新布局</span></div><div id="chart"></div><p id="paired"></p>
+<nav class="examples" aria-label="查看典型实测"><a href="?task=9002&amp;layout=original#replay">9002 · 第一次走错书架 ↘</a><a href="?task=9005&amp;layout=updated#replay">9005 · 新布局下的同义词 ↘</a><a href="?task=9008&amp;layout=updated#replay">9008 · 分类改名后的固定脚本 ↘</a></nav>
+<details><summary>各组数值与失败原因</summary><div class="scroll"><table><thead><tr><th>布局 / 方式</th><th>通过</th><th>平均步数</th><th>平均耗时</th><th>失败原因与次数</th></tr></thead><tbody id="numbers"></tbody></table></div></details></section>
+<section class="panel" id="replay"><div class="heading"><h2>双策略逐步回放</h2><div class="filters"><label>任务 <select id="task"></select></label><label>布局 <select id="layout"><option value="original">原布局</option><option value="updated">新布局</option></select></label></div></div>
+<h3 id="goal"></h3><p id="gold"></p><div id="verdicts"></div>
+<details><summary>核对本题的四组提交与失败原因</summary><div class="scroll"><table><thead><tr><th>执行方式</th><th>提交值</th><th>最后动作</th><th>验收结果</th></tr></thead><tbody id="caseRows"></tbody></table></div></details>
+<div class="jump"><strong id="fork"></strong><button id="jump">跳到首次分歧</button></div>
+<div class="controls"><button id="prev">← 上一步</button><div id="rail" aria-label="选择步骤"></div><button id="next">下一步 →</button></div>
+<div class="pair" id="pair"></div></section></div></main><script src="report.js"></script></body></html>

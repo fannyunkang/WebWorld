@@ -1,5 +1,24 @@
 # 网页操作 Agent 面试实验
 
+## 第二期四组配对实验
+
+在面试首页的 WebWorld 卡片选择任务与布局，点击“打开逐步对照”。报告也可从网页工作台的“四组实测与分歧回放”进入。顶部显示实验设计和可切换的成功率、步数、耗时图。每道题下方可以查看四种方法的提交值，再展开两条 Agent 轨迹，检查它们第一次执行不同动作或得到不同反馈的位置。
+
+- 8 项原书店任务复用相同输入和冻结的 `book_gold.json`。固定脚本预先知道任务对应分类；Agent 仅接收任务描述中的提示。运行前校验 8 份答案来源页面的 SHA-256。
+- 两种页面由同一份快照提供，新布局变换见 `phase2_layout.html`。它将侧栏移到顶部、重排分类，将 Mystery 和 Romance 分别改成 Crime & Mystery 和 Romantic Fiction，商品顺序和业务事实保留。报告记录布局文件和参考答案文件哈希。
+- 每项任务在每个布局运行 Selenium 固定脚本、Playwright 固定脚本、Playwright 直接策略及 Playwright 检索辅助各一次。浏览器会话隔离，按任务和布局轮换运行顺序。设定 8 步预算和 2 秒控件等待。返回值与独立参考答案精确比对。提前终止和失败动作都计入步数。
+- 组间耗时从打开首页起算，包含导航、决策、等待和读值，扣除所有方式均有的截图、编码与写盘时间。原始结果保留含取证时间的 `wallMs`。单次执行可用于复现失败，耗时排序需多轮复验。
+- 按同序号比较策略动作标签（包含目标或字段），然后比较执行状态、目标页面路径和读值。截图和动作持续时间只作为证据。轨迹一致时也独立检查最终答案。
+
+在 WebWorld 根目录复跑。将 ChromeDriver 路径替换为与本机 Chrome 匹配的驱动，输出目录使用新名称。首次运行先按下文准备书店快照；普通回放无需安装浏览器驱动。
+
+```powershell
+python -m pip install playwright selenium pillow
+python examples/arena_lab/phase2_benchmark.py --driver C:/tools/chromedriver.exe --out runs/bookstore-phase2-new
+```
+
+输出包含 `results.json` 和去重的 `frames/`。本批[原始结果](../interview_portal/web-demo/benchmarks/interview/phase2/results.json)与截图随仓库发布。浏览器端从同目录读取数据并渲染对比图与回放。
+
 ## 查看和导出标准化轨迹
 
 在面试首页打开网页卡片的「轨迹检查器」。选择批次、任务、策略与步骤，切换操作前后快照，点击右侧调用选择框检查一次策略动作内部的多个 Playwright 调用。每条策略轨迹可以下载 JSON。

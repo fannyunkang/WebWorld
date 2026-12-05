@@ -1,0 +1,2487 @@
+{
+  "utc": "2026-12-05T13:28:20.836851+00:00",
+  "versions": {
+    "selenium": "4.54.0",
+    "playwright": "1.63.0"
+  },
+  "layoutHash": "85debf115a36b25a09d144fb1c91a3d729df21b6012fbcc1381120365d6abbc7",
+  "goldHash": "44f78be9789456eb1596103961f592eb0f78ae6182fad89f442a200e1cc8bcd9",
+  "tasks": [
+    {
+      "id": 9001,
+      "goal": "Read the first listed title on the Travel shelf.",
+      "shelf": "Travel",
+      "field": "title",
+      "page": 1
+    },
+    {
+      "id": 9002,
+      "goal": "Read the price of the first book on the detective stories shelf.",
+      "shelf": "detective stories",
+      "field": "price",
+      "page": 1
+    },
+    {
+      "id": 9003,
+      "goal": "Find the UPC of the first book in Poetry.",
+      "shelf": "Poetry",
+      "field": "UPC",
+      "page": 1
+    },
+    {
+      "id": 9004,
+      "goal": "On the second Romance listing page, read the first title.",
+      "shelf": "Romance",
+      "field": "title",
+      "page": 2
+    },
+    {
+      "id": 9005,
+      "goal": "Read the first listed title on the verse shelf.",
+      "shelf": "verse",
+      "field": "title",
+      "page": 1
+    },
+    {
+      "id": 9006,
+      "goal": "Find the cheapest listed price on the first Science Fiction page.",
+      "shelf": "Science Fiction",
+      "field": "min_price",
+      "page": 1
+    },
+    {
+      "id": 9007,
+      "goal": "Find the stock availability of the first book on the journeys shelf.",
+      "shelf": "journeys",
+      "field": "Availability",
+      "page": 1
+    },
+    {
+      "id": 9008,
+      "goal": "Read the price of the first book on the Mystery shelf, on the second page.",
+      "shelf": "Mystery",
+      "field": "price",
+      "page": 2
+    }
+  ],
+  "groups": [
+    {
+      "id": 9001,
+      "layout": "original",
+      "expected": "It's Only the Himalayas",
+      "runs": {
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 809,
+          "wallMs": 3516,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 238,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/989f41c4bd17d4d69998c509e18fb461.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 23,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/989f41c4bd17d4d69998c509e18fb461.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/1babfd2dee7cc054883b06ea1ad4f240.jpg",
+          "ms": 371,
+          "wallMs": 1290,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 107,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 21,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 327,
+          "wallMs": 662,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 77,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 19,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 322,
+          "wallMs": 623,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 81,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 18,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9001,
+      "layout": "updated",
+      "expected": "It's Only the Himalayas",
+      "runs": {
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 301,
+          "wallMs": 628,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 89,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 21,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 353,
+          "wallMs": 644,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 85,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 20,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 312,
+          "wallMs": 630,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 79,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 19,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "It's Only the Himalayas",
+          "error": "",
+          "initial": "frames/bb1938b57c4a195e137d87cf216b6add.jpg",
+          "ms": 518,
+          "wallMs": 4270,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 166,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/6e9df582d5a56d8d16c10b25f0c3228b.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "result": "It's Only the Himalayas",
+              "ms": 23,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/6e9df582d5a56d8d16c10b25f0c3228b.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9002,
+      "layout": "original",
+      "expected": "47.82",
+      "runs": {
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "47.82",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 317,
+          "wallMs": 677,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 99,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/7c2f006c8b1b02fa5c05bf29e56916c4.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "result": "47.82",
+              "ms": 19,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/7c2f006c8b1b02fa5c05bf29e56916c4.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "35.88",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 394,
+          "wallMs": 666,
+          "steps": [
+            {
+              "label": "打开分类 Short Stories",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 137,
+              "after": "/catalogue/category/books/short-stories_45/index.html",
+              "frame": "frames/48d48606c130009954c8bbace8a807d4.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/short-stories_45/index.html",
+              "ok": true,
+              "result": "35.88",
+              "ms": 19,
+              "after": "/catalogue/category/books/short-stories_45/index.html",
+              "frame": "frames/48d48606c130009954c8bbace8a807d4.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "提交值与标准答案不符"
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "47.82",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 418,
+          "wallMs": 746,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 74,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/f98f7ee47c30dd48f5aaabb5f1f7d796.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "result": "47.82",
+              "ms": 19,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/f98f7ee47c30dd48f5aaabb5f1f7d796.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Mystery",
+                "score": 1.29788
+              },
+              {
+                "document": "Romance",
+                "score": 0.76285
+              },
+              {
+                "document": "Science Fiction",
+                "score": 0.22994
+              }
+            ]
+          ],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "47.82",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 545,
+          "wallMs": 5865,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 169,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/0cba2cfa2f240a00f41eab4c4a1bd9e3.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "result": "47.82",
+              "ms": 43,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/0cba2cfa2f240a00f41eab4c4a1bd9e3.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": {
+        "step": 1,
+        "kind": "动作选择不同"
+      }
+    },
+    {
+      "id": 9002,
+      "layout": "updated",
+      "expected": "47.82",
+      "runs": {
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "35.88",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 341,
+          "wallMs": 608,
+          "steps": [
+            {
+              "label": "打开分类 Short Stories",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 97,
+              "after": "/catalogue/category/books/short-stories_45/index.html",
+              "frame": "frames/045a0d3f5807ccf68b0fc21611226cbf.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/short-stories_45/index.html",
+              "ok": true,
+              "result": "35.88",
+              "ms": 19,
+              "after": "/catalogue/category/books/short-stories_45/index.html",
+              "frame": "frames/045a0d3f5807ccf68b0fc21611226cbf.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "提交值与标准答案不符"
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "35.88",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 434,
+          "wallMs": 687,
+          "steps": [
+            {
+              "label": "打开分类 Short Stories",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 80,
+              "after": "/catalogue/category/books/short-stories_45/index.html",
+              "frame": "frames/045a0d3f5807ccf68b0fc21611226cbf.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/short-stories_45/index.html",
+              "ok": true,
+              "result": "35.88",
+              "ms": 16,
+              "after": "/catalogue/category/books/short-stories_45/index.html",
+              "frame": "frames/045a0d3f5807ccf68b0fc21611226cbf.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Mystery",
+                "score": 1.29788
+              },
+              {
+                "document": "Romance",
+                "score": 0.76285
+              },
+              {
+                "document": "Science Fiction",
+                "score": 0.22994
+              }
+            ]
+          ],
+          "passed": false,
+          "reason": "提交值与标准答案不符"
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "TimeoutException：打开分类 Mystery",
+          "initial": "frames/bb1938b57c4a195e137d87cf216b6add.jpg",
+          "ms": 2400,
+          "wallMs": 5710,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": false,
+              "ms": 2048,
+              "after": "/index.html",
+              "frame": "frames/bb1938b57c4a195e137d87cf216b6add.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "等待目标控件超时"
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "TimeoutError：打开分类 Mystery",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 2237,
+          "wallMs": 2418,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": false,
+              "ms": 2010,
+              "after": "/index.html",
+              "frame": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "等待目标控件超时"
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9003,
+      "layout": "original",
+      "expected": "a897fe39b1053632",
+      "runs": {
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 468,
+          "wallMs": 930,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 116,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/1031a1f8fbf35d31163a97ba118fe271.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 91,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 21,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 429,
+          "wallMs": 828,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 81,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/1031a1f8fbf35d31163a97ba118fe271.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 70,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 20,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 596,
+          "wallMs": 4157,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 158,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/485cbfadd986e636008fbe5c719b3ea1.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 110,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/90192a63aba099255e33d9856c01891c.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 26,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/90192a63aba099255e33d9856c01891c.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 430,
+          "wallMs": 859,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 98,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/1031a1f8fbf35d31163a97ba118fe271.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 101,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 18,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9003,
+      "layout": "updated",
+      "expected": "a897fe39b1053632",
+      "runs": {
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 473,
+          "wallMs": 880,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 87,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/f9e72c8e5d18ff617e566ec3d6bba9f9.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 92,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 19,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/bb1938b57c4a195e137d87cf216b6add.jpg",
+          "ms": 670,
+          "wallMs": 4199,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 147,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/32448db9e3fe057c7520a7df491fb78e.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 102,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/90192a63aba099255e33d9856c01891c.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 25,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/90192a63aba099255e33d9856c01891c.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 463,
+          "wallMs": 938,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 107,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/f9e72c8e5d18ff617e566ec3d6bba9f9.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 100,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 18,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "a897fe39b1053632",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 438,
+          "wallMs": 843,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 78,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/f9e72c8e5d18ff617e566ec3d6bba9f9.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "ms": 97,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            },
+            {
+              "label": "读取页面并提交 UPC",
+              "before": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "ok": true,
+              "result": "a897fe39b1053632",
+              "ms": 19,
+              "after": "/catalogue/a-light-in-the-attic_1000/index.html",
+              "frame": "frames/e6d39136f8f9172c6c42444b7789674a.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9004,
+      "layout": "original",
+      "expected": "A Walk to Remember",
+      "runs": {
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "A Walk to Remember",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 491,
+          "wallMs": 1013,
+          "steps": [
+            {
+              "label": "打开分类 Romance",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 128,
+              "after": "/catalogue/category/books/romance_8/index.html",
+              "frame": "frames/0702e9e82be7da0f60ce527f4d650137.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/romance_8/index.html",
+              "ok": true,
+              "ms": 82,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/89718d4dceb0aa3720980536939e16c3.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/romance_8/page-2.html",
+              "ok": true,
+              "result": "A Walk to Remember",
+              "ms": 18,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/89718d4dceb0aa3720980536939e16c3.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "A Walk to Remember",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 708,
+          "wallMs": 4193,
+          "steps": [
+            {
+              "label": "打开分类 Romance",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 166,
+              "after": "/catalogue/category/books/romance_8/index.html",
+              "frame": "frames/0bbc56b04b927723ffa8ca365f1a4d19.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/romance_8/index.html",
+              "ok": true,
+              "ms": 136,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/f13953304f5dbfd5a6e4cee172b5f907.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/romance_8/page-2.html",
+              "ok": true,
+              "result": "A Walk to Remember",
+              "ms": 21,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/f13953304f5dbfd5a6e4cee172b5f907.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "A Walk to Remember",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 386,
+          "wallMs": 865,
+          "steps": [
+            {
+              "label": "打开分类 Romance",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 89,
+              "after": "/catalogue/category/books/romance_8/index.html",
+              "frame": "frames/f0db71329f7c564f907e582889f2ab0d.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/romance_8/index.html",
+              "ok": true,
+              "ms": 93,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/9653dbdcec751d84387680099fde9a1d.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/romance_8/page-2.html",
+              "ok": true,
+              "result": "A Walk to Remember",
+              "ms": 19,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/9653dbdcec751d84387680099fde9a1d.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "A Walk to Remember",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 425,
+          "wallMs": 879,
+          "steps": [
+            {
+              "label": "打开分类 Romance",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 76,
+              "after": "/catalogue/category/books/romance_8/index.html",
+              "frame": "frames/17f2aa9b673240b82fdfdcc24fdf1047.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/romance_8/index.html",
+              "ok": true,
+              "ms": 95,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/2b74bb49dbd86114fc4ec63cb853d496.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/romance_8/page-2.html",
+              "ok": true,
+              "result": "A Walk to Remember",
+              "ms": 18,
+              "after": "/catalogue/category/books/romance_8/page-2.html",
+              "frame": "frames/2b74bb49dbd86114fc4ec63cb853d496.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9004,
+      "layout": "updated",
+      "expected": "A Walk to Remember",
+      "runs": {
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "TimeoutException：打开分类 Romance",
+          "initial": "frames/bb1938b57c4a195e137d87cf216b6add.jpg",
+          "ms": 2376,
+          "wallMs": 5672,
+          "steps": [
+            {
+              "label": "打开分类 Romance",
+              "before": "/index.html",
+              "ok": false,
+              "ms": 2071,
+              "after": "/index.html",
+              "frame": "frames/bb1938b57c4a195e137d87cf216b6add.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "等待目标控件超时"
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "TimeoutError：打开分类 Romance",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 2213,
+          "wallMs": 2377,
+          "steps": [
+            {
+              "label": "打开分类 Romance",
+              "before": "/index.html",
+              "ok": false,
+              "ms": 2016,
+              "after": "/index.html",
+              "frame": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "等待目标控件超时"
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "无法将请求中的「Romance」映射到可见入口",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 218,
+          "wallMs": 390,
+          "steps": [
+            {
+              "label": "结束任务 · 无法将请求中的「Romance」映射到可见入口",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 0,
+              "after": "/index.html",
+              "frame": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "没有匹配到可见入口"
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "无法将请求中的「Romance」映射到可见入口",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 321,
+          "wallMs": 488,
+          "steps": [
+            {
+              "label": "结束任务 · 无法将请求中的「Romance」映射到可见入口",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 0,
+              "after": "/index.html",
+              "frame": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Romance",
+                "score": 1.25437
+              },
+              {
+                "document": "Science Fiction",
+                "score": 0.24609
+              },
+              {
+                "document": "Mystery",
+                "score": 0.23395
+              }
+            ]
+          ],
+          "passed": false,
+          "reason": "没有匹配到可见入口"
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9005,
+      "layout": "original",
+      "expected": "A Light in the Attic",
+      "runs": {
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "A Light in the Attic",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 488,
+          "wallMs": 3974,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 165,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/a682be79e2f284f7070e35214bcf11e1.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "result": "A Light in the Attic",
+              "ms": 22,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/a682be79e2f284f7070e35214bcf11e1.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "A Light in the Attic",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 317,
+          "wallMs": 623,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 93,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/1031a1f8fbf35d31163a97ba118fe271.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "result": "A Light in the Attic",
+              "ms": 19,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/1031a1f8fbf35d31163a97ba118fe271.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "无法将请求中的「verse」映射到可见入口",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 223,
+          "wallMs": 405,
+          "steps": [
+            {
+              "label": "结束任务 · 无法将请求中的「verse」映射到可见入口",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 0,
+              "after": "/index.html",
+              "frame": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "没有匹配到可见入口"
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "A Light in the Attic",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 376,
+          "wallMs": 690,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 81,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/1031a1f8fbf35d31163a97ba118fe271.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "result": "A Light in the Attic",
+              "ms": 20,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/1031a1f8fbf35d31163a97ba118fe271.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Poetry",
+                "score": 0.84829
+              },
+              {
+                "document": "Science Fiction",
+                "score": 0.23732
+              },
+              {
+                "document": "Mystery",
+                "score": 0.23512
+              }
+            ]
+          ],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": {
+        "step": 1,
+        "kind": "动作选择不同"
+      }
+    },
+    {
+      "id": 9005,
+      "layout": "updated",
+      "expected": "A Light in the Attic",
+      "runs": {
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "A Light in the Attic",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 346,
+          "wallMs": 645,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 95,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/f9e72c8e5d18ff617e566ec3d6bba9f9.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "result": "A Light in the Attic",
+              "ms": 18,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/f9e72c8e5d18ff617e566ec3d6bba9f9.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "无法将请求中的「verse」映射到可见入口",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 256,
+          "wallMs": 430,
+          "steps": [
+            {
+              "label": "结束任务 · 无法将请求中的「verse」映射到可见入口",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 0,
+              "after": "/index.html",
+              "frame": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "没有匹配到可见入口"
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "A Light in the Attic",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 421,
+          "wallMs": 768,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 79,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/f9e72c8e5d18ff617e566ec3d6bba9f9.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "result": "A Light in the Attic",
+              "ms": 19,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/f9e72c8e5d18ff617e566ec3d6bba9f9.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Poetry",
+                "score": 0.84829
+              },
+              {
+                "document": "Science Fiction",
+                "score": 0.23732
+              },
+              {
+                "document": "Mystery",
+                "score": 0.23512
+              }
+            ]
+          ],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "A Light in the Attic",
+          "error": "",
+          "initial": "frames/b7027bf9f045da44736c1ed10701ad1c.jpg",
+          "ms": 454,
+          "wallMs": 3986,
+          "steps": [
+            {
+              "label": "打开分类 Poetry",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 159,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/32448db9e3fe057c7520a7df491fb78e.jpg"
+            },
+            {
+              "label": "读取页面并提交 title",
+              "before": "/catalogue/category/books/poetry_23/index.html",
+              "ok": true,
+              "result": "A Light in the Attic",
+              "ms": 23,
+              "after": "/catalogue/category/books/poetry_23/index.html",
+              "frame": "frames/32448db9e3fe057c7520a7df491fb78e.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": {
+        "step": 1,
+        "kind": "动作选择不同"
+      }
+    },
+    {
+      "id": 9006,
+      "layout": "original",
+      "expected": "10.65",
+      "runs": {
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 342,
+          "wallMs": 693,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 98,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/1e110d0b3ef83bd784c54beeb1014db6.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 22,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/1e110d0b3ef83bd784c54beeb1014db6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 364,
+          "wallMs": 696,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 77,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/1e110d0b3ef83bd784c54beeb1014db6.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 21,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/1e110d0b3ef83bd784c54beeb1014db6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 333,
+          "wallMs": 685,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 87,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/4aa88317ae3d40a556950ee2dd33f622.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 22,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/4aa88317ae3d40a556950ee2dd33f622.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 665,
+          "wallMs": 3390,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 155,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/a4d1f70c341a6cc273b1255548649891.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 119,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/a4d1f70c341a6cc273b1255548649891.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9006,
+      "layout": "updated",
+      "expected": "10.65",
+      "runs": {
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 347,
+          "wallMs": 653,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 73,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/07de0ca5689da0a03419b37e279660ff.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 20,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/07de0ca5689da0a03419b37e279660ff.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 345,
+          "wallMs": 643,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 79,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/92578122935992f3c326b5569a1b2777.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 22,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/92578122935992f3c326b5569a1b2777.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/bb1938b57c4a195e137d87cf216b6add.jpg",
+          "ms": 552,
+          "wallMs": 3323,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 153,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/a6560b193468561477ca4da2aa3eea7e.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 120,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/a6560b193468561477ca4da2aa3eea7e.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "10.65",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 351,
+          "wallMs": 694,
+          "steps": [
+            {
+              "label": "打开分类 Science Fiction",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 97,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/07de0ca5689da0a03419b37e279660ff.jpg"
+            },
+            {
+              "label": "读取页面并提交 min_price",
+              "before": "/catalogue/category/books/science-fiction_16/index.html",
+              "ok": true,
+              "result": "10.65",
+              "ms": 22,
+              "after": "/catalogue/category/books/science-fiction_16/index.html",
+              "frame": "frames/07de0ca5689da0a03419b37e279660ff.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9007,
+      "layout": "original",
+      "expected": "In stock (19 available)",
+      "runs": {
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "无法将请求中的「journeys」映射到可见入口",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 279,
+          "wallMs": 467,
+          "steps": [
+            {
+              "label": "结束任务 · 无法将请求中的「journeys」映射到可见入口",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 0,
+              "after": "/index.html",
+              "frame": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "没有匹配到可见入口"
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "In stock (19 available)",
+          "error": "",
+          "initial": "frames/d5259d89ef6ad737fa58517d9064c2b9.jpg",
+          "ms": 451,
+          "wallMs": 927,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 78,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "ms": 70,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            },
+            {
+              "label": "读取页面并提交 Availability",
+              "before": "/catalogue/its-only-the-himalayas_981/index.html",
+              "ok": true,
+              "result": "In stock (19 available)",
+              "ms": 19,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Travel",
+                "score": 0.87921
+              },
+              {
+                "document": "Music",
+                "score": 0.23853
+              },
+              {
+                "document": "Mystery",
+                "score": 0.22865
+              }
+            ]
+          ],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "In stock (19 available)",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 693,
+          "wallMs": 4516,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 214,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/989f41c4bd17d4d69998c509e18fb461.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "ms": 131,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/8a63ee6e95c81c585ac03a76bbb2b2e1.jpg"
+            },
+            {
+              "label": "读取页面并提交 Availability",
+              "before": "/catalogue/its-only-the-himalayas_981/index.html",
+              "ok": true,
+              "result": "In stock (19 available)",
+              "ms": 26,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/8a63ee6e95c81c585ac03a76bbb2b2e1.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "In stock (19 available)",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 424,
+          "wallMs": 884,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 98,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/3faeb79867dbb3e059d899eb9a58831c.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "ms": 89,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            },
+            {
+              "label": "读取页面并提交 Availability",
+              "before": "/catalogue/its-only-the-himalayas_981/index.html",
+              "ok": true,
+              "result": "In stock (19 available)",
+              "ms": 17,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": {
+        "step": 1,
+        "kind": "动作选择不同"
+      }
+    },
+    {
+      "id": 9007,
+      "layout": "updated",
+      "expected": "In stock (19 available)",
+      "runs": {
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "In stock (19 available)",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 490,
+          "wallMs": 1050,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 109,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "ms": 74,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            },
+            {
+              "label": "读取页面并提交 Availability",
+              "before": "/catalogue/its-only-the-himalayas_981/index.html",
+              "ok": true,
+              "result": "In stock (19 available)",
+              "ms": 25,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Travel",
+                "score": 0.87921
+              },
+              {
+                "document": "Music",
+                "score": 0.23853
+              },
+              {
+                "document": "Mystery",
+                "score": 0.22865
+              }
+            ]
+          ],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "In stock (19 available)",
+          "error": "",
+          "initial": "frames/bb1938b57c4a195e137d87cf216b6add.jpg",
+          "ms": 677,
+          "wallMs": 6397,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 159,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/6e9df582d5a56d8d16c10b25f0c3228b.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "ms": 151,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/8a63ee6e95c81c585ac03a76bbb2b2e1.jpg"
+            },
+            {
+              "label": "读取页面并提交 Availability",
+              "before": "/catalogue/its-only-the-himalayas_981/index.html",
+              "ok": true,
+              "result": "In stock (19 available)",
+              "ms": 26,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/8a63ee6e95c81c585ac03a76bbb2b2e1.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "In stock (19 available)",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 472,
+          "wallMs": 901,
+          "steps": [
+            {
+              "label": "打开分类 Travel",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 87,
+              "after": "/catalogue/category/books/travel_2/index.html",
+              "frame": "frames/bf6f9ec9bf058493d9138c6b690f936d.jpg"
+            },
+            {
+              "label": "打开首本书的商品详情",
+              "before": "/catalogue/category/books/travel_2/index.html",
+              "ok": true,
+              "ms": 102,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            },
+            {
+              "label": "读取页面并提交 Availability",
+              "before": "/catalogue/its-only-the-himalayas_981/index.html",
+              "ok": true,
+              "result": "In stock (19 available)",
+              "ms": 18,
+              "after": "/catalogue/its-only-the-himalayas_981/index.html",
+              "frame": "frames/0611dd9d8e6ab91b763548ada3f8f103.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "无法将请求中的「journeys」映射到可见入口",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 246,
+          "wallMs": 405,
+          "steps": [
+            {
+              "label": "结束任务 · 无法将请求中的「journeys」映射到可见入口",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 0,
+              "after": "/index.html",
+              "frame": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "没有匹配到可见入口"
+        }
+      },
+      "divergence": {
+        "step": 1,
+        "kind": "动作选择不同"
+      }
+    },
+    {
+      "id": 9008,
+      "layout": "original",
+      "expected": "24.80",
+      "runs": {
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "24.80",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 393,
+          "wallMs": 856,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 76,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/9f230770579d86d6074efe40d0c87189.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "ms": 94,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/31a7eee32c0d1c4acaa50684ff210597.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/page-2.html",
+              "ok": true,
+              "result": "24.80",
+              "ms": 18,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/31a7eee32c0d1c4acaa50684ff210597.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": "24.80",
+          "error": "",
+          "initial": "frames/8d6109865a531e78456c0d41fa53bfc7.jpg",
+          "ms": 682,
+          "wallMs": 4206,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 166,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/0cba2cfa2f240a00f41eab4c4a1bd9e3.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "ms": 118,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/a21d1ee3ceb4a59057e3e312bf009a56.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/page-2.html",
+              "ok": true,
+              "result": "24.80",
+              "ms": 25,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/a21d1ee3ceb4a59057e3e312bf009a56.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": "24.80",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 378,
+          "wallMs": 844,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 76,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/f98f7ee47c30dd48f5aaabb5f1f7d796.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "ms": 101,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/31a7eee32c0d1c4acaa50684ff210597.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/page-2.html",
+              "ok": true,
+              "result": "24.80",
+              "ms": 19,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/31a7eee32c0d1c4acaa50684ff210597.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "24.80",
+          "error": "",
+          "initial": "frames/56b521421b03ad8efc7254463bfa6ae1.jpg",
+          "ms": 503,
+          "wallMs": 978,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 114,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/f98f7ee47c30dd48f5aaabb5f1f7d796.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "ms": 83,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/31a7eee32c0d1c4acaa50684ff210597.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/page-2.html",
+              "ok": true,
+              "result": "24.80",
+              "ms": 19,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/31a7eee32c0d1c4acaa50684ff210597.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    },
+    {
+      "id": 9008,
+      "layout": "updated",
+      "expected": "24.80",
+      "runs": {
+        "selenium": {
+          "method": "selenium",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "TimeoutException：打开分类 Mystery",
+          "initial": "frames/bb1938b57c4a195e137d87cf216b6add.jpg",
+          "ms": 2462,
+          "wallMs": 5782,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": false,
+              "ms": 2106,
+              "after": "/index.html",
+              "frame": "frames/bb1938b57c4a195e137d87cf216b6add.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "等待目标控件超时"
+        },
+        "playwright": {
+          "method": "playwright",
+          "browser": "158.0.8127.89",
+          "answer": null,
+          "error": "TimeoutError：打开分类 Mystery",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 2230,
+          "wallMs": 2417,
+          "steps": [
+            {
+              "label": "打开分类 Mystery",
+              "before": "/index.html",
+              "ok": false,
+              "ms": 2010,
+              "after": "/index.html",
+              "frame": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": false,
+          "reason": "等待目标控件超时"
+        },
+        "direct": {
+          "method": "direct",
+          "browser": "158.0.8127.89",
+          "answer": "24.80",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 400,
+          "wallMs": 867,
+          "steps": [
+            {
+              "label": "打开分类 Crime & Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 71,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/a3435a5f2f73b0e25ffce459e5a91a82.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "ms": 91,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/c59175e4d1c7258e6eb074dc201bb466.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/page-2.html",
+              "ok": true,
+              "result": "24.80",
+              "ms": 20,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/c59175e4d1c7258e6eb074dc201bb466.jpg"
+            }
+          ],
+          "hits": [],
+          "passed": true,
+          "reason": ""
+        },
+        "retrieval": {
+          "method": "retrieval",
+          "browser": "158.0.8127.89",
+          "answer": "24.80",
+          "error": "",
+          "initial": "frames/413e738518a1c8fa97d94023d3eaa6e6.jpg",
+          "ms": 511,
+          "wallMs": 950,
+          "steps": [
+            {
+              "label": "打开分类 Crime & Mystery",
+              "before": "/index.html",
+              "ok": true,
+              "ms": 84,
+              "after": "/catalogue/category/books/mystery_3/index.html",
+              "frame": "frames/a3435a5f2f73b0e25ffce459e5a91a82.jpg"
+            },
+            {
+              "label": "打开下一页",
+              "before": "/catalogue/category/books/mystery_3/index.html",
+              "ok": true,
+              "ms": 101,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/c59175e4d1c7258e6eb074dc201bb466.jpg"
+            },
+            {
+              "label": "读取页面并提交 price",
+              "before": "/catalogue/category/books/mystery_3/page-2.html",
+              "ok": true,
+              "result": "24.80",
+              "ms": 18,
+              "after": "/catalogue/category/books/mystery_3/page-2.html",
+              "frame": "frames/c59175e4d1c7258e6eb074dc201bb466.jpg"
+            }
+          ],
+          "hits": [
+            [
+              {
+                "document": "Mystery",
+                "score": 0.86368
+              },
+              {
+                "document": "Science Fiction",
+                "score": 0.24702
+              },
+              {
+                "document": "Romance",
+                "score": 0.21174
+              }
+            ]
+          ],
+          "passed": true,
+          "reason": ""
+        }
+      },
+      "divergence": null
+    }
+  ],
+  "summary": [
+    {
+      "layout": "original",
+      "method": "selenium",
+      "total": 8,
+      "passed": 8,
+      "avgSteps": 2.5,
+      "avgMs": 648,
+      "failures": {}
+    },
+    {
+      "layout": "original",
+      "method": "playwright",
+      "total": 8,
+      "passed": 8,
+      "avgSteps": 2.5,
+      "avgMs": 371,
+      "failures": {}
+    },
+    {
+      "layout": "original",
+      "method": "direct",
+      "total": 8,
+      "passed": 5,
+      "avgSteps": 2.12,
+      "avgMs": 373,
+      "failures": {
+        "提交值与标准答案不符": 1,
+        "没有匹配到可见入口": 2
+      }
+    },
+    {
+      "layout": "original",
+      "method": "retrieval",
+      "total": 8,
+      "passed": 8,
+      "avgSteps": 2.5,
+      "avgMs": 402,
+      "failures": {}
+    },
+    {
+      "layout": "updated",
+      "method": "selenium",
+      "total": 8,
+      "passed": 5,
+      "avgSteps": 1.88,
+      "avgMs": 1264,
+      "failures": {
+        "等待目标控件超时": 3
+      }
+    },
+    {
+      "layout": "updated",
+      "method": "playwright",
+      "total": 8,
+      "passed": 5,
+      "avgSteps": 1.88,
+      "avgMs": 1077,
+      "failures": {
+        "等待目标控件超时": 3
+      }
+    },
+    {
+      "layout": "updated",
+      "method": "direct",
+      "total": 8,
+      "passed": 4,
+      "avgSteps": 1.88,
+      "avgMs": 325,
+      "failures": {
+        "提交值与标准答案不符": 1,
+        "没有匹配到可见入口": 3
+      }
+    },
+    {
+      "layout": "updated",
+      "method": "retrieval",
+      "total": 8,
+      "passed": 6,
+      "avgSteps": 2.25,
+      "avgMs": 413,
+      "failures": {
+        "提交值与标准答案不符": 1,
+        "没有匹配到可见入口": 1
+      }
+    }
+  ]
+}

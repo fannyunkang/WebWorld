@@ -36,6 +36,7 @@
     #hr-pair-form select,#hr-pair-form button {padding:7px 10px;border:1px solid #648276;border-radius:5px;font:inherit}
     #hr-pair-form button {background:#20523e;color:white;cursor:pointer}
     #hr-pair-form a {color:#275642}
+  .web-benchmark{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:16px 0}.web-benchmark label{display:grid;gap:4px;font-size:14px}.web-benchmark select,.web-benchmark button{font:inherit;padding:7px;border:1px solid #85a393;border-radius:5px}.web-benchmark button{background:#20523e;color:white;cursor:pointer}
   </style>
 </head>
 <body>
@@ -63,7 +64,12 @@
       <div class="body"><h2 id="web">WebWorld 网页操作 Agent</h2>
         <p>逐步检查网页元素、动作参数和执行反馈，对照操作前后截图；也可现场运行直接与检索辅助两种策略。</p>
         <div class="actions"><a class="primary" href="http://127.0.0.1:8766/live/web.html">打开轨迹检查器 <span class="arrow" aria-hidden="true">→</span></a>
-          <nav aria-label="网页项目辅助入口"><a href="http://127.0.0.1:8766/live/web.html#flow">现场对跑</a><a href="http://127.0.0.1:8766/live/web.html#visualization">测试可视化</a><a href="http://127.0.0.1:8766/live/web.html#comparison">操作模式比较</a><a href="web-demo/benchmarks/interview/index.html">历史配对实验</a><a href="面试讲稿.html#web">启动与讲稿</a></nav>
+          <form class="web-benchmark" action="http://127.0.0.1:8766/web-demo/benchmarks/interview/phase2/index.html#replay">
+            <label>策略评测任务 <select name="task"><option value="9001">9001 · 旅行书架首本书名</option><option value="9002" selected>9002 · 侦探小说首本价格</option><option value="9003">9003 · 诗集商品编码</option><option value="9004">9004 · 浪漫小说第二页书名</option><option value="9005">9005 · 用 verse 查询书名</option><option value="9006">9006 · 科幻书架最低价</option><option value="9007">9007 · 用 journeys 查询库存</option><option value="9008">9008 · 悬疑书架第二页价格</option></select></label>
+            <label>页面布局 <select name="layout"><option value="original">原布局</option><option value="updated">新布局</option></select></label>
+            <button>打开逐步对照</button>
+          </form>
+          <nav aria-label="网页项目辅助入口"><a href="http://127.0.0.1:8766/web-demo/benchmarks/interview/phase2/index.html">四组实测总览</a><a href="http://127.0.0.1:8766/live/web.html#flow">现场对跑</a><a href="http://127.0.0.1:8766/live/web.html#visualization">测试可视化</a><a href="http://127.0.0.1:8766/live/web.html#comparison">操作模式比较</a><a href="web-demo/benchmarks/interview/index.html">历史配对实验</a><a href="面试讲稿.html#web">启动与讲稿</a></nav>
         </div>
       </div>
     </article>

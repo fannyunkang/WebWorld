@@ -1,0 +1,28 @@
+<style>
+.side_categories.phase-two {padding:12px 16px;margin:0 0 14px;background:#eaf3ef;border-top:3px solid #285745}
+.phase-two nav {display:flex;flex-wrap:wrap;gap:3px 12px}
+.phase-two nav a {padding:3px;color:#244b40}
+</style>
+<script>
+(() => {
+  const menu = document.querySelector('.side_categories');
+  if (!menu) return;
+  const side = menu.closest('aside');
+  const catalog = side.nextElementSibling;
+  const links = Array.from(menu.querySelectorAll('a'));
+  const rename = {Mystery:'Crime & Mystery', Romance:'Romantic Fiction'};
+  for (const link of links) {
+    const label = link.textContent.trim();
+    link.textContent = rename[label] || label;
+  }
+  links.sort((a,b) => a.textContent.localeCompare(b.textContent,'en'));
+  const nav = document.createElement('nav');
+  nav.setAttribute('aria-label','Browse subjects');
+  nav.append(...links);
+  menu.replaceChildren(nav);
+  menu.classList.add('phase-two');
+  side.parentNode.insertBefore(menu,side);
+  side.remove();
+  catalog.className = 'col-xs-12';
+})();
+</script>
