@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9002 首屏截图对照 · WebWorld</title>
+<link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="../book-latency/book.css">
+<style>
+  main{max-width:1160px}.heading{margin-bottom:20px}.scroll table{min-width:460px}
+  td{font-variant-numeric:tabular-nums}.report th:not(:first-child),.report td{text-align:right}
+  .grid article{padding:17px}.grid img{max-height:none}.grid pre{max-height:24rem;overflow:auto}
+  figure{margin:10px 0}figcaption{font-size:14px;color:#52665b}.grid details{border-top:1px solid #dbe4dd}
+  #message:empty{display:none}.method p,.heading p{max-width:95ch}select{max-width:100%}
+</style></head><body>
+<header><a href="/">← 面试首页</a><a href="../order-gap/index.html">上期交替顺序评测</a></header>
+<main><section class="heading"><h1>9002 首屏截图对照</h1>
+<p>在 Mystery 书架读取首本书的价格，比较修复快照字体路径前后的真实截图和策略耗时。</p></section>
+<section class="method"><div class="sectionhead"><h2>优化前后实测</h2>
+<label>统计范围 <select id="cohort"><option value="both">两种策略合计</option><option value="direct">直接操作</option><option value="retrieval">检索辅助</option></select></label></div>
+<p id="finding" aria-live="polite"></p><div class="scroll"><table class="report"><thead><tr><th>统计指标</th><th>优化前</th><th>优化后</th><th>变化（后 − 前）</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<details><summary>展开首屏渲染、字体等待、截图调用和写盘的分项</summary><div class="scroll"><table class="report">
+<thead><tr><th>阶段（毫秒）</th><th>优化前 P50 / P95</th><th>优化后 P50 / P95</th><th>先跑开销（前 → 后）</th></tr></thead><tbody id="parts"></tbody></table></div>
+<p>FCP 是导航开始到首次内容绘制的浏览器时间，它与截图可能重叠。字体等待取自 Playwright 原生截图日志，属于截图调用。剩余调用时间还包含协议往返、合成、编码和传输。</p></details></section>
+<section><h2>同一轮的首屏证据</h2>
+<p>放大两张原图，比较书封下的评分星形和库存文字前的对勾。展开 HTTP 回执可核对对应轮次的字体请求。</p><div class="pickers">
+<label>回放策略 <select id="side"><option value="direct">直接操作</option><option value="retrieval">检索辅助</option></select></label>
+<label>配对轮次 <select id="round"></select></label></div><p id="message" role="status">正在读取实测报告…</p><div class="grid" id="cards" aria-live="polite"></div></section>
+<section class="method"><h2>运行条件与统计口径</h2><p id="host"></p>
+<p>优化前后各 20 轮，每轮启动新的 Chrome。两种策略使用独立上下文，交替先跑。首屏截图从调用开始到 JPEG 原子替换完成，写盘记录文件系统调用返回时间。策略总耗时包含上下文、动作和轨迹归档，浏览器启动与独立评分另计。</p>
+<p>先跑开销为先跑组平均值减去后跑组平均值。P50 取中位数，P95 取排序后第 ⌈0.95 × 样本数⌉ 项。每个版本合计 40 次，单策略 20 次。两批依次执行，结果包含当时的机器负载波动。</p>
+<a href="data.json" download>下载全部配对计时</a></section></main><script src="frame.js"></script></body></html>

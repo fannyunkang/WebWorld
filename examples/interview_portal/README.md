@@ -103,3 +103,28 @@ python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS
 ```text
 python examples/interview_portal/performance/build_order_gap.py --run-root RUNS
 ```
+
+### 9002 首屏截图
+
+面试首页 WebWorld 卡片中的「9002 首屏截图对照」提供合计与单策略分位数、先跑开销和评分，并排显示对应轮次的真实首图。放大书封下的评分星形与库存对勾，可看出字体成功加载后的画面变化。[展示页](web-demo/benchmarks/interview/first-frame/index.html) · [原始批次与两次主机记录](../arena_lab/performance/first-frame)
+
+同机优化前后各 20 轮，两个策略分别先跑 10 次。80 次均用两步提交 47.82，通过 WebArena-Verified 验收。
+
+| 合并两种策略，每版 40 次 | 优化前（毫秒） | 优化后（毫秒） |
+| --- | ---: | ---: |
+| 首屏截图 P50 / P95 | 118.41 / 241.36 | 71.99 / 92.82 |
+| 首屏截图先跑开销 | 162.20 | 23.83 |
+| 策略总耗时 P50 / P95 | 1104.03 / 1403.71 | 1094.53 / 1268.40 |
+| 策略先跑开销 | 367.29 | 223.37 |
+| 首次内容绘制 P50 / P95 | 176 / 260 | 202 / 260 |
+
+原生截图 Trace 中的字体等待先跑开销为 125.21 ms，修复后为 0.35 ms。CSS 请求的字体文件名含字面量 %3F，快照保留了该拼写，HTTP 文件服务却将此字符解码。修复仅将已冻结的字体文件映射到对应 URL，并提供正确的字体 MIME 类型。两个批次的 40 次首次字体请求分别全部返回 404 和 200。Playwright 保留默认字体就绪检查、1280 × 850 视口、JPEG 质量 62 与原子写入。FCP 来自浏览器 Paint Timing，与截图可能重叠。调用中的字体等待来自 trace.zip，落盘计时止于文件替换返回。先跑开销是先跑和后跑的平均耗时之差。
+
+在已生成书店快照的原环境，使用下列两条命令复测。将 LAB、RUNS 和 SCORER_PYTHON 换成具体路径。评分器和快照准备方式与上期相同。
+
+```text
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER_PYTHON --alternate --rounds 20 --original-font-paths --out control.json
+python examples/arena_lab/performance/order_control.py --lab LAB --run-root RUNS --scorer-python SCORER_PYTHON --alternate --rounds 20 --out optimized.json
+```
+
+用原始归档重建发布数据可执行 `python examples/interview_portal/performance/build_first_frame.py --run-root RUNS`。重建新批次时，以 `--source` 传入包含 control.json、optimized.json 和对应 control-host.json、optimized-host.json 的目录（主机记录由 host_metadata.py 生成）。仓库内可查逐次计时、标准化轨迹、截图、原生字体等待日志、字体请求及评分回执。本机原始 Trace 链接指向采样机器上对应的 ZIP。

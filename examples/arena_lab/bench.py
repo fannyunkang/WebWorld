@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 from threading import Thread
 from time import perf_counter
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 from policies import HERE, NoMatch, bookstore, memory_index, stock_task
@@ -31,7 +32,9 @@ def save(path, data):
 
 
 class Episode:
-    def __init__(self,page,folder):
+    def __init__(self,page,folder,profile_first_frame=False):
+        self.profile_first_frame = profile_first_frame
+        self.first_frame = {}
         self.page,self.folder=page,folder
         self.steps,self.hits,self.tool_calls=[],[],[]
         self.spans = []
@@ -55,9 +58,24 @@ class Episode:
         image=self.folder/f"{index:02}.jpg"
         pending=image.with_suffix(".part")
         with self.measure("archive", "screenshot"):
+            started = perf_counter()
             image_bytes = self.page.screenshot(type="jpeg", quality=62, timeout=8000)
+            captured = perf_counter()
             pending.write_bytes(image_bytes)
             pending.replace(image)
+            written = perf_counter()
+        if self.profile_first_frame and index == 0:
+            # Read Paint Timing only after the real frame is archived. It overlaps
+            # navigation and capture and must not be summed with host-side spans.
+            self.first_frame = {
+                "captureMs": (captured - started) * 1000,
+                "writeMs": (written - captured) * 1000,
+                "bytes": len(image_bytes),
+                "paint": self.page.evaluate("""() => { /* first-frame-paint-timing */
+                    const entry = performance.getEntriesByName("first-contentful-paint")[0];
+                    return {fcpMs: entry?.startTime ?? null, originMs: performance.timeOrigin};
+                }"""),
+            }
 
     def step(self,label,action):
         if len(self.steps)>=8:
@@ -89,7 +107,7 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None):
     ctx.set_default_timeout(6500)
     ctx.tracing.start(snapshots=True,screenshots=True)
     page=ctx.new_page()
-    ep=Episode(page,folder)
+    ep=Episode(page,folder,profile_first_frame=family=="bookstore" and task["id"]==9002)
     answer=None
     error=""
     ep.event("context","建立独立浏览器会话","done",browser.version)
@@ -132,6 +150,8 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None):
     task_type=task.get("type","RETRIEVE")
     save(folder/"agent_response.json",{"task_type":task_type,"status":"UNKNOWN_ERROR" if error else "SUCCESS",
          "retrieved_data":None if error or task_type=="NAVIGATE" else [answer],"error_details":error or None})
+    if ep.first_frame:
+        save(folder/"first-frame.json", ep.first_frame)
     save(folder/"strategy-spans.json", ep.spans)
     print(f"{family} {task['id']} {strategy}: {len(ep.steps)} steps, {error or 'submitted'}",flush=True)
 
@@ -147,6 +167,8 @@ def main():
                    default="scheduled", help="Control order for paired diagnostic runs")
     p.add_argument("--headed",action="store_true")
     p.add_argument("--book-snapshot",action="store_true",help="Use the frozen upstream bookstore HTML at localhost")
+    p.add_argument("--original-font-paths", action="store_true",
+                   help="Replay the historical snapshot font URL handling for paired measurements")
     args=p.parse_args()
     book_tasks=json.loads((HERE/"tasks.json").read_text(encoding="utf8"))
     magento_tasks=json.loads((HERE/"magento_tasks.json").read_text(encoding="utf8"))
@@ -161,6 +183,13 @@ def main():
         if (out/suite).exists(): p.error("批次目录已含该任务集，请使用新的 --out")
     snapshot = (HERE / "book-snapshot").resolve()
     local_script = args.book_snapshot and "bookstore" in args.suites and pinned(snapshot)
+    font_dir = snapshot / "static/oscar/fonts"
+    # The upstream CSS uses a literal encoded '?' in these filenames. freeze_pages
+    # preserves that spelling, while SimpleHTTPRequestHandler normally decodes it.
+    encoded_fonts = {
+        "/book-snapshot/static/oscar/fonts/" + f.name: f
+        for f in font_dir.glob("*%3F*") if f.is_file()
+    } if args.book_snapshot and not args.original_font_paths else {}
     class ShopHandler(SimpleHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         # Avoid initializing the Windows registry MIME database on the first
@@ -169,7 +198,16 @@ def main():
                           ".jpg": "image/jpeg", ".png": "image/png", ".woff": "font/woff"}
 
         def guess_type(self, path):
+            if "%3F" in Path(path).name:
+                extension = Path(Path(path).name.partition("%3F")[0]).suffix
+                font_type = {".woff": "font/woff", ".ttf": "font/ttf", ".eot": "application/vnd.ms-fontobject"}.get(extension)
+                if font_type:
+                    return font_type
             return self.snapshot_types.get(Path(path).suffix.lower()) or super().guess_type(path)
+
+        def translate_path(self, path):
+            font = encoded_fonts.get(urlsplit(path).path)
+            return str(font) if font else super().translate_path(path)
 
         def send_head(self):
             if local_script:

@@ -25,7 +25,8 @@ def run(args):
         ) as scorer:
             try:
                 subprocess.run([sys.executable, args.lab / "bench.py", "--out", folder, "--suites", "bookstore",
-                                "--task", "9002", "--book-snapshot", "--book-first", first],
+                                "--task", "9002", "--book-snapshot", "--book-first", first,
+                                *(["--original-font-paths"] if args.original_font_paths else [])],
                                env=env, check=True, timeout=180)
                 scorer.communicate(input=b"grade\n", timeout=180)
                 if scorer.returncode:
@@ -51,6 +52,8 @@ if __name__ == "__main__":
     p.add_argument("--lab", type=Path, default=LAB)
     p.add_argument("--rounds", type=int, default=3)
     p.add_argument("--alternate", action="store_true")
+    p.add_argument("--original-font-paths", action="store_true",
+                   help="Reproduce the pre-fix font-serving control on the same snapshot")
     args=p.parse_args()
     if args.rounds < 1 or (args.alternate and args.rounds % 2):
         p.error("Use a positive round count and an even count for counterbalanced runs")

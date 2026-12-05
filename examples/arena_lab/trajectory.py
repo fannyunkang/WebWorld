@@ -71,6 +71,8 @@ def trace_groups(path):
                     calls[snap["callId"]]["url_"+snap["phase"]]=snap.get("frameUrl")
             elif kind=="before":
                 method=event.get("method")
+                if method == "evaluateExpression" and "/* first-frame-paint-timing */" in event.get("params", {}).get("expression", ""):
+                    continue
                 if method=="screenshot":
                     groups.append(batch)
                     batch=[]
