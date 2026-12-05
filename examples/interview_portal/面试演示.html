@@ -31,6 +31,11 @@
     .preview:focus-visible { outline-offset:-4px; z-index:1 }
     @media(max-width:920px) { main { max-width:700px } .projects { grid-template-columns:1fr; gap:22px } .body { padding:20px } h2 { font-size:24px } }
     @media(prefers-reduced-motion:reduce) { .preview img { transition:none } }
+  #hr-pair-form {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+    #hr-pair-form label {width:100%;font-weight:650}
+    #hr-pair-form select,#hr-pair-form button {padding:7px 10px;border:1px solid #648276;border-radius:5px;font:inherit}
+    #hr-pair-form button {background:#20523e;color:white;cursor:pointer}
+    #hr-pair-form a {color:#275642}
   </style>
 </head>
 <body>
@@ -42,6 +47,13 @@
       <div class="body"><h2 id="hr">宏图人力知识 Agent</h2>
         <p>用演示员工账号查询年假余额，查看回答调用了哪个工具；再切换到评测台，对照不同角色能看到的薪酬制度。</p>
         <div class="actions"><a class="primary" href="http://127.0.0.1:8767/">打开员工工作台 <span class="arrow" aria-hidden="true">→</span></a>
+          <form id="hr-pair-form" action="http://127.0.0.1:8766/live/hr.html">
+            <label for="hr-suite">HR 同题对照</label>
+            <select id="hr-suite" name="suite"><option value="payroll">薪酬 · HR 与员工</option><option value="leave">年假 · 数值与改写</option><option value="memory">年假 · 多轮追问</option></select>
+            <button type="submit">现场运行</button>
+            <a id="hr-history" href="http://127.0.0.1:8766/live/hr.html?suite=payroll">查看该模块实测</a>
+            <span role="status" id="hr-status"></span>
+          </form>
           <nav aria-label="人力项目辅助入口"><a href="http://127.0.0.1:8766/live/hr.html">同题对照</a><a href="http://127.0.0.1:8765/">现场评测</a><a href="hr-upgrade/frontend/public/evaluation.html">评测报告</a><a href="面试讲稿.html#hr">启动与讲稿</a></nav>
         </div>
       </div>
@@ -66,5 +78,28 @@
     </article>
   </div>
 </main>
+<script>
+const form = document.getElementById('hr-pair-form');
+const suite = document.getElementById('hr-suite');
+suite.onchange = () => { document.getElementById('hr-history').href = form.action + '?suite=' + suite.value; };
+form.onsubmit = async event => {
+  if (location.protocol === 'file:') return;
+  event.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true;
+  const status = document.getElementById('hr-status');
+  status.textContent = '正在创建对照批次…';
+  try {
+    const response = await fetch('/api/hr/pairs', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({suite:suite.value, repeats:1})});
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || '创建批次失败');
+    location.assign('/live/hr.html?run=' + encodeURIComponent(payload.id));
+  } catch (error) {
+    status.textContent = error.message;
+    button.disabled = false;
+  }
+};
+</script>
 </body>
 </html>

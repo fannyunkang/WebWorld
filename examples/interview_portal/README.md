@@ -13,6 +13,10 @@ python WebWorld/examples/interview_portal/interview_portal.py
 
 在 Windows 上准备好 HR 仓库的 Java、Python 和前端依赖后，双击本目录的 `打开面试展示.cmd` 可以一起启动首页、员工工作台和评测控制台。
 
+## HR 同题对照
+
+在首页 HR 卡片选择薪酬、年假数值或多轮追问。点击“现场运行”会创建新批次，自动进入逐题结果页；“查看该模块实测”打开归档结果。现场运行使用同级 HR 仓库中的 Skill、角色和本机 Qwen 服务。回放直接读取已提交的批次。
+
 ## 网页现场运行
 
 在安装了 Chrome 的机器上，进入 WebWorld 根目录，安装浏览器与评分依赖并生成书店快照。若评分器使用独立的 Python 环境，将 `WEBARENA_PYTHON` 指向该环境的解释器。
