@@ -41,3 +41,5 @@ python examples/arena_lab/freeze_pages.py
 从首页点击“性能与回归总览”，查看三个项目的业务通过率、Locust 分档时延、HR SSE 逐次事件，以及网页作业提交至评分的时间。[复跑与基线比较](performance/README.md)
 
 首页的「持续失败修复对照」展示 Qwen 年假明细和网页 9002 的修复前后对照。任选一轮，展开服务端 Trace 节点或切换截图、页面元素、动作参数和评分回执。[打开归档目录](web-demo/benchmarks/interview/repairs) · [同机复跑记录](performance/README.md#两项持续失败修复)
+
+首页的「Qwen 年假耗时对照」并排列出首个有效输出、完整回答、通过率与每轮工具回执。在左侧可切换上次 8.33 秒基线和本次同机优化前复测，右侧展示优化后的真实 Qwen 回答。三个仓库按上面的目录结构检出后，运行 `python examples/interview_portal/performance/build_leave_latency.py` 可从 HR 原始记录重新生成对照数据。[对照页面](web-demo/benchmarks/interview/leave-latency/index.html)

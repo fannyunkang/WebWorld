@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen 年假明细耗时对照</title><link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="latency.css"></head>
+<body><header><a href="/">← 面试首页</a><a href="../repairs/index.html">查看上次正确率修复</a></header>
+<main><section class="heading"><h1>年假明细耗时对照</h1><p id="question">正在读取实测记录…</p></section>
+<p>原流程由 Qwen 先选择工具，再读取回执作答。优化后，首次会话中明确的本人余额查询由服务直接安排，仍由 Qwen 根据本次查询结果回答。</p>
+<div class="controls"><label>优化前对照 <select id="baseline"><option value="archive">上次修复后基线</option><option value="control">本次同机复测</option></select></label>
+<label>逐次证据 <select id="trial"><option value="0">第 1 轮</option><option value="1">第 2 轮</option><option value="2">第 3 轮</option></select></label></div>
+<div id="change" class="runline" aria-live="polite"></div><div id="cards" class="grid" aria-live="polite"></div>
+<section class="method"><h3>采样条件</h3><p id="environment"></p><p>首个有效输出取客户端收到的首个非空答案正文，完整回答取最终 answer。表中 P50 为 3 次正式请求的中位数，预热单列。每轮使用新会话，检验总额、已用、剩余三项数值及成功的余额工具回执。</p>
+<a href="data.json" download>下载三批配对证据</a></section></main><script src="latency.js"></script></body></html>
