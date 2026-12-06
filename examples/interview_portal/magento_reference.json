@@ -1,0 +1,46 @@
+{
+  "version": "webarena-verified 1.2.3",
+  "file": "webarena-verified.json",
+  "sha256": "d65275660814663375028e9017e1f929e3c38321041b125795e2713b52243d30",
+  "cases": {
+    "157": {
+      "AgentResponseEvaluator": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      },
+      "NetworkEventEvaluator": {
+        "url": "__SHOPPING_ADMIN__/customer/index/"
+      }
+    },
+    "344": {
+      "AgentResponseEvaluator": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          351
+        ]
+      }
+    },
+    "374": {
+      "AgentResponseEvaluator": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      },
+      "NetworkEventEvaluator": {
+        "url": "__SHOPPING_ADMIN__/admin/system_design_theme/edit/id/1"
+      }
+    },
+    "375": {
+      "AgentResponseEvaluator": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      },
+      "NetworkEventEvaluator": {
+        "url": "__SHOPPING_ADMIN__/admin/system_design_theme/edit/id/3"
+      }
+    }
+  }
+}

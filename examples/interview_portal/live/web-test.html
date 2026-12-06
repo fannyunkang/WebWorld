@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WebWorld · 网页策略测试工作台</title><link rel="stylesheet" href="web-test.css"></head>
+<body><header><nav><a href="/">面试首页</a>　/　WebWorld</nav><h1>网页策略测试工作台</h1></header>
+<main><section class="bar"><label>浏览器任务<select id="task"></select></label><label>执行记录<select id="batch"></select></label><button id="run" disabled>现场运行两种策略</button></section>
+<p id="status" role="status"></p><p id="error" role="alert"></p>
+<section class="case"><h2 id="title">读取任务…</h2><p id="goal"></p><dl id="fields"></dl><details><summary>用例字段与参考来源</summary><pre id="spec"></pre></details></section>
+<section class="replay"><div class="top"><div><h2>双策略逐步回放</h2><p id="delta"></p></div><button id="jump" disabled>定位首次分歧</button></div>
+<div class="controls"><button id="prev" disabled>上一步</button><select aria-label="对照步骤" id="step"></select><button id="next" disabled>下一步</button><label>截图<select id="side"><option value="after">操作后</option><option value="before">操作前</option></select></label></div>
+<div id="panes"></div></section><footer><a href="web.html#trajectory">打开详细轨迹检查器</a> · <a href="/web-demo/benchmarks/interview/phase2/index.html">新旧布局与固定脚本对照</a></footer></main>
+<script src="common.js"></script><script src="web-compare.js"></script><script src="web-test.js"></script></body></html>

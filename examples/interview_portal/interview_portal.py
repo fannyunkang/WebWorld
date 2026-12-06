@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 import re
 import live_workbench as live
+from web_case_catalog import case_catalog
 from project_paths import prepare_assets, hr_service, bank_service
 from urllib.parse import unquote, urlsplit
 
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 HOME = "面试演示.html"
 REPORTS = {
     HOME,
+    *(f"live/{file}" for file in ("web-test.html", "web-test.css", "web-test.js", "web-compare.js")),
     *(f"live/{file}" for file in ("web.html","bank.html","hr.html","workbench.css","common.js","web.js","bank.js","hr.js","fixed.json","inspector.js","inspector.css")),
     "面试讲稿.html",
     *(f"portal-assets/{project}.jpg" for project in ("hr", "web", "bank")),
@@ -23,7 +25,7 @@ ARCHIVES = [
     ROOT / "bank-demo/runs/20261130-132634-547766",
     ROOT / "web-demo/runs/20261130-132239-800848",
     *(ROOT / "web-demo/benchmarks" / batch for batch in
-      ("interview", "paired", "round-01")),
+      ("interview", "paired", "round-01", "workbench-check")),
 ]
 
 
@@ -46,6 +48,8 @@ class ReportHandler(SimpleHTTPRequestHandler):
         if path.startswith("/api/hr/pairs/"):
             try:return self.json_response(200,hr_service().status(path.rsplit("/",1)[-1]))
             except KeyError:return self.json_response(404,{"error":"未找到该批次"})
+        if path == "/api/web/cases":
+            return self.json_response(200, case_catalog(live.LAB, live.TASKS))
         if path == "/api/web/tasks":
             return self.json_response(200,list(live.TASKS.values()))
         if path == "/api/bank/companies":

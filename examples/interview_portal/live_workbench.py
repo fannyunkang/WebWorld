@@ -172,12 +172,14 @@ def status(run_id):
 
 
 def trajectory_catalog():
-    batches=[ROOT/"web-demo/benchmarks"/name for name in ("interview","paired","round-01")]
+    batches=[ROOT/"web-demo/benchmarks"/name for name in ("workbench-check","interview","paired","round-01")]
     batches.extend(sorted(RUNS.glob("*"),key=lambda p:p.stat().st_mtime,reverse=True))
     items=[]
     for batch in batches:
         for file in sorted(batch.glob("*/*/*/trajectory.json")):
             family,strategy,tid,_=file.relative_to(batch).parts
+            if not tid.isascii() or not tid.isdecimal():
+                continue  # Performance archives may contain run IDs at this depth.
             items.append(dict(batch=batch.name,family=family,strategy=strategy,task=int(tid),
                               url="/"+file.relative_to(ROOT).as_posix()))
     return items

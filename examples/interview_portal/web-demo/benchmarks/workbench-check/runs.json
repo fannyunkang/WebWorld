@@ -1,0 +1,64 @@
+[
+  {
+    "task": 9002,
+    "run": "90ef20773e0643428d071dc07a703247",
+    "gradedAt": "2026-12-06T14:43:08.834130+00:00",
+    "strategy": "direct",
+    "score": 1.0,
+    "steps": 2,
+    "answer": "47.82",
+    "screenshotsIncluded": true
+  },
+  {
+    "task": 9002,
+    "run": "90ef20773e0643428d071dc07a703247",
+    "gradedAt": "2026-12-06T14:43:08.834130+00:00",
+    "strategy": "retrieval",
+    "score": 1.0,
+    "steps": 2,
+    "answer": "47.82",
+    "screenshotsIncluded": true
+  },
+  {
+    "task": 9005,
+    "run": "4ccabf12be764ea9b96dc29f07a8bf2f",
+    "gradedAt": "2026-12-06T14:43:02.637602+00:00",
+    "strategy": "direct",
+    "score": 0.0,
+    "steps": 1,
+    "answer": null,
+    "screenshotsIncluded": true
+  },
+  {
+    "task": 9005,
+    "run": "4ccabf12be764ea9b96dc29f07a8bf2f",
+    "gradedAt": "2026-12-06T14:43:02.637602+00:00",
+    "strategy": "retrieval",
+    "score": 1.0,
+    "steps": 2,
+    "answer": "A Light in the Attic",
+    "screenshotsIncluded": true
+  },
+  {
+    "task": 344,
+    "run": "18f55465bc214fb095b7f72235c391ac",
+    "gradedAt": "2026-12-06T14:45:45.478750+00:00",
+    "strategy": "direct",
+    "score": 1.0,
+    "steps": 6,
+    "answer": 351,
+    "firstAction": "查看菜单 SALES",
+    "screenshotsIncluded": false
+  },
+  {
+    "task": 344,
+    "run": "18f55465bc214fb095b7f72235c391ac",
+    "gradedAt": "2026-12-06T14:45:45.478750+00:00",
+    "strategy": "retrieval",
+    "score": 1.0,
+    "steps": 3,
+    "answer": 351,
+    "firstAction": "查看菜单 MARKETING",
+    "screenshotsIncluded": false
+  }
+]
