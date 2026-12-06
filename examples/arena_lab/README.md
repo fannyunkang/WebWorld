@@ -79,3 +79,20 @@ python examples/arena_lab/performance/order_control.py --run-root runs/cold-max 
     python examples/arena_lab/performance/order_control.py --run-root runs/p95 --out runs/p95/shared-css.json --rounds 40 --alternate --reuse-scorer --cold-comparison capture --control viewport --candidate shared-css
 
 本次同机前后 P95 为 1074.02 / 971.24 ms，FCP P95 为 180 / 172 ms，每版 40 次均两步答对 47.82。候选三张逐步截图全部与参考 SHA-256 一致（120/120），对照组为 119/120，原始差异图随报告保留。门槛是策略 P95 ≤ 1123.28 ms、FCP P95 ≤ 200 ms，以及完整通过评分和截图校验。
+
+## 9002 首屏截图核验
+
+面试首页的「9002 首屏截图核验」并排展示旧对照的异常实拍、同轮参考图和二值像素差异图。切换完整首屏或局部放大，可对照封面请求失败与截图调用区间，下载原始 Trace，查看两次独立批次的性能、截图哈希与评分回执。
+
+每批原用例 A/B 共 40 轮。A 显式指定 viewport，B 省略浏览器配置参数，运行后核实实际采用 shared-css。两批分别判定门槛。准备原有 Chrome、Playwright、冻结书店和评分器，在仓库根目录复跑：
+
+    python examples/arena_lab/performance/order_control.py --run-root runs/frame-audit --out runs/frame-audit/first.json --rounds 40 --alternate --reuse-scorer --cold-comparison capture --control viewport --candidate default
+    python examples/arena_lab/performance/order_control.py --run-root runs/frame-audit --out runs/frame-audit/second.json --rounds 40 --alternate --reuse-scorer --cold-comparison capture --control viewport --candidate default
+
+单资源诊断从归档的成功 Trace 读取页面和封面，补用同一份冻结脚本，分别交付和阻断一张 JPEG。两次截图在真实浏览器中完成，不参与性能统计：
+
+    python examples/arena_lab/performance/replay_cover.py --trace examples/interview_portal/web-demo/benchmarks/interview/cold-max/traces/498508b305df47acbf5019f0b054ff14-retrieval.zip --out runs/frame-audit
+
+发布页的汇总脚本为 examples/interview_portal/performance/build_frame_audit.py。重建完整历史报告需要原始 498508b305df47acbf5019f0b054ff14 运行目录和新批次的原始运行目录。浏览归档报告只需启动面试首页服务。
+
+本次两批新默认的策略 P95 为 1991.24 / 1043.50 ms，FCP P95 为 180 / 184 ms。80 次均两步提交 47.82 并通过评分，240 张截图全部匹配。第一批决定 P95 的执行在一次截图写文件上花了 939.3 ms。因此分批性能门槛通过 1/2。历史缺图则由单张封面请求报 net::ERR_NO_BUFFER_SPACE 导致，单资源回放复现了两张完整 JPEG 的哈希。

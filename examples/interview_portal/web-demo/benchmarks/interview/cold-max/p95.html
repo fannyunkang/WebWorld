@@ -5,7 +5,7 @@
 <body><header><a href="/">← 面试首页</a><a href="index.html">上期冷热最慢轮</a></header>
 <main><section class="heading"><h1>9002 策略 P95 验收</h1><p>在书店页打开 Mystery 分类，读取首本书的价格。直接操作和检索辅助共用原用例与独立评分器。</p></section>
 <section class="method"><h2>同机交错实测</h2><div class="pickers"><label>验证批次<select id="batch"></select></label></div><div class="scroll"><table><thead><tr><th>指标</th><th>优化前 · 视口加载</th><th>优化后</th><th>后 − 前</th></tr></thead><tbody id="metrics"></tbody></table></div>
-<p class="gate" id="gate"></p><details><summary>查看截图差异与原始证据</summary><div id="anomalies"></div></details><details><summary>验收门槛与采样口径</summary><p>每版各 20 轮，直接和检索各先跑 10 轮。A、B 逐轮交替，评分器每 5 轮重启，每版承担 4 轮冷启动。每轮新开 Chrome，两种策略使用独立上下文。策略从创建上下文计到轨迹归档，40 次执行的 P95 取从小到大第 38 个值。FCP 从导航开始计，两项分别验收。</p>
+<p class="gate" id="gate"></p><details><summary>查看截图差异与原始证据</summary><div id="anomalies"></div><a href="frame-audit.html">查看封面请求、像素差异与复跑结果</a></details><details><summary>验收门槛与采样口径</summary><p>每版各 20 轮，直接和检索各先跑 10 轮。A、B 逐轮交替，评分器每 5 轮重启，每版承担 4 轮冷启动。每轮新开 Chrome，两种策略使用独立上下文。策略从创建上下文计到轨迹归档，40 次执行的 P95 取从小到大第 38 个值。FCP 从导航开始计，两项分别验收。</p>
 <p>策略 P95 ≤ 1123.28 ms，FCP P95 ≤ 200 ms，40 次均独立验收通过、两步提交 47.82。逐次核对三个视口截图的 SHA-256 和原生网络记录。</p></details></section>
 <section><h2>慢轮轨迹对照</h2><div class="pickers"><label>比较样本<select id="mode"><option value="historical">上期 1173.65 ms 与匹配热轮</option><option value="before">本批优化前 P95 与匹配热轮</option><option value="after">本批优化后 P95 与匹配热轮</option><option value="p95">两版各自的 P95</option><option value="max">两版各自的最大值</option></select></label></div>
 <p id="scope"></p><div class="steps" id="steps" aria-label="逐步回放"></div><div class="grid" id="replays" aria-live="polite"></div>

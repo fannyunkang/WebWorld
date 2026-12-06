@@ -1,0 +1,46 @@
+[
+  {
+    "coverDelivered": true,
+    "element": {
+      "alt": "Tipping the Velvet",
+      "src": "media/cache/26/0c/260c6ae16bce31c8f8c95daddd9f4a1c.jpg",
+      "complete": true,
+      "naturalWidth": 99,
+      "image": {
+        "x": 636.1875,
+        "y": 417.109375,
+        "width": 102.609375,
+        "height": 155
+      },
+      "container": {
+        "x": 590,
+        "y": 417.109375,
+        "width": 195,
+        "height": 165
+      }
+    },
+    "sha256": "f9eeb579b7d3bd9a7e93d82205710106c01b7183f073816437add479b976bc05"
+  },
+  {
+    "coverDelivered": false,
+    "element": {
+      "alt": "Tipping the Velvet",
+      "src": "media/cache/26/0c/260c6ae16bce31c8f8c95daddd9f4a1c.jpg",
+      "complete": true,
+      "naturalWidth": 0,
+      "image": {
+        "x": 590,
+        "y": 417.109375,
+        "width": 195,
+        "height": 30
+      },
+      "container": {
+        "x": 590,
+        "y": 417.109375,
+        "width": 195,
+        "height": 165
+      }
+    },
+    "sha256": "0f750867dcd688afeaaf3c54d88c2bd99eaf75cc867f0e5ac0a421e068296c84"
+  }
+]

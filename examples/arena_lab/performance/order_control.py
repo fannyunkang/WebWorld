@@ -54,7 +54,7 @@ def run(args):
             subprocess.run([sys.executable, args.lab / "bench.py", "--out", folder, "--suites", "bookstore",
                             "--task", "9002", "--book-snapshot", "--book-first", first,
                             *(["--original-action-capture"] if args.original_action_capture or args.cold_comparison == "frames" else []),
-                            "--capture-profile", profile,
+                            *(["--capture-profile", profile] if profile != "default" else []),
                             *(["--default-frame-pipeline"] if default_frames else []),
                             *(["--original-font-paths"] if original_fonts else []),
                             *(["--trace-at-navigation"] if args.trace_at_navigation else [])],
@@ -99,7 +99,8 @@ if __name__ == "__main__":
     p.add_argument("--original-action-capture", action="store_true")
     p.add_argument("--cold-comparison", choices=("frames","capture"))
     p.add_argument("--control", choices=("classic","viewport"), default="classic")
-    p.add_argument("--candidate", choices=("continuous","steps","network","bundled","viewport","shared-css"), default="viewport")
+    p.add_argument("--candidate", choices=("continuous","steps","network","bundled","viewport","shared-css","default"), default="viewport",
+                   help="Use default to exercise the browser runner without a profile override")
     args=p.parse_args()
     if args.cold_comparison and (not args.alternate or not args.reuse_scorer or args.rounds % 20
                                 or args.frame_crossover or args.font_crossover or args.default_frame_pipeline
