@@ -21,7 +21,7 @@ async function replayCard(row, title, stepIndex) {
   if(frame) {
     const img=node("img"); img.src=row.base+ev.images[frame]; img.alt=step.label+"的浏览器实拍"; box.append(img);
     const part=row.frames[Number(frame.slice(0,2))];
-    const breakdown=part.captureMs!=null ? "捕获 "+ms(part.captureMs)+" / 写入 "+ms(part.writeMs)+" / 替换 "+ms(part.replaceMs) : "原生调用 "+ms(part.nativeMs)+" / 返回至保存 "+ms(part.afterNativeMs);
+    const breakdown=part.captureMs!=null ? "捕获 "+ms(part.captureMs)+" / "+(part.mode==="link"?"链接暂存 ":"写入 ")+ms(part.writeMs)+" / 替换 "+ms(part.replaceMs) : "原生调用 "+ms(part.nativeMs)+" / 返回至保存 "+ms(part.afterNativeMs);
     box.append(node("p","截图 "+ms(part.hostMs)+" ms · "+breakdown+" ms"));
   }
   const details=node("details"); details.append(node("summary","任务状态、页面元素、动作参数与执行反馈"),node("pre",JSON.stringify({任务状态:step.task_state,页面元素:step.page_elements,动作参数:step.action,执行反馈:step.execution_feedback},null,2))); box.append(details);

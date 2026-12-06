@@ -96,3 +96,16 @@ python examples/arena_lab/performance/order_control.py --run-root runs/cold-max 
 发布页的汇总脚本为 examples/interview_portal/performance/build_frame_audit.py。重建完整历史报告需要原始 498508b305df47acbf5019f0b054ff14 运行目录和新批次的原始运行目录。浏览归档报告只需启动面试首页服务。
 
 本次两批新默认的策略 P95 为 1991.24 / 1043.50 ms，FCP P95 为 180 / 184 ms。80 次均两步提交 47.82 并通过评分，240 张截图全部匹配。第一批决定 P95 的执行在一次截图写文件上花了 939.3 ms。因此分批性能门槛通过 1/2。历史缺图则由单张封面请求报 net::ERR_NO_BUFFER_SPACE 导致，单资源回放复现了两张完整 JPEG 的哈希。
+
+## 9002 截图写入对照
+
+面试首页的「9002 截图写入对照」可以回放历史第 3 轮与同条件第 13 轮，也可以分别选择两批的 P95、最大值和暂存最慢的执行。策略总计时包含真实截图和同步原子发布。在本轮中，只有新捕获 JPEG 的字节与已发布的不可变帧完全一致时才创建硬链接。文件系统不支持硬链接时会退回完整写入。不同运行之间不共享索引。
+
+准备冻结书店、Playwright 和独立评分器，在仓库根目录执行两次交错实验，使用新的清单文件名。每个批次中每种配置各跑 20 轮。
+
+    python examples/arena_lab/performance/order_control.py --run-root runs/write --out runs/write/first.json --rounds 40 --alternate --reuse-scorer --cold-comparison capture --control shared-css --candidate linked-frames
+    python examples/arena_lab/performance/order_control.py --run-root runs/write --out runs/write/second.json --rounds 40 --alternate --reuse-scorer --cold-comparison capture --control shared-css --candidate linked-frames
+
+writeMs 包括写临时文件或建立硬链接的全过程；openMs、payloadMs、closeMs、linkMs 是新增的主机调用计时，replaceMs 单独记录。它们均为墙钟耗时，不测量设备持久化延迟。原始历史报告没有打开、写入、关闭的独立探针。批次清单见 performance/frame-write，逐轮数据和可下载 Trace 见展示页。
+
+两批优化后策略 P95 分别为 1013.20 / 1058.92 ms，两批 FCP P95 均为 176 ms。同期优化前策略 P95 为 1046.19 / 1031.18 ms。候选 80 次均两步答对 47.82，240/240 张截图完全一致。每批 80 次以硬链接发布，40 次写入新文件。完成双批验收后，冻结书店 9002 的默认配置切换为 linked-frames。

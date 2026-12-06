@@ -41,6 +41,7 @@ class Episode:
         self.frame_timings = []
         self.capture_profile = "classic"
         self.cdp = None
+        self.saved_frames = None
         self.page,self.folder=page,folder
         self.steps,self.hits,self.tool_calls=[],[],[]
         self.spans = []
@@ -59,6 +60,35 @@ class Episode:
                  time=datetime.now(timezone.utc).isoformat())
         with (self.folder/"events.jsonl").open("a",encoding="utf8") as log:
             log.write(json.dumps(row,ensure_ascii=False)+"\n")
+
+    def stage_frame(self, pending, image_bytes):
+        # Only finalized immutable frames from this task pair enter the index.
+        parts = dict(openMs=0., payloadMs=0., closeMs=0., linkMs=0., mode="write")
+        source = self.saved_frames.get(image_bytes) if self.saved_frames is not None else None
+        if source is not None:
+            started = perf_counter()
+            try:
+                os.link(source, pending)
+            except FileExistsError:
+                # Never truncate a pre-existing link on the fallback path.
+                raise
+            except OSError as error:
+                parts.update(mode="fallback", linkError=error.errno)
+            else:
+                parts["mode"] = "link"
+            parts["linkMs"] = (perf_counter()-started)*1000
+            if parts["mode"] == "link":
+                return parts
+        started = perf_counter()
+        with pending.open("wb") as stream:
+            opened = perf_counter()
+            if stream.write(image_bytes) != len(image_bytes):
+                raise OSError("Incomplete frame write")
+            copied = perf_counter()
+        closed = perf_counter()
+        parts.update(openMs=(opened-started)*1000, payloadMs=(copied-opened)*1000,
+                     closeMs=(closed-copied)*1000)
+        return parts
 
     def photo(self, index):
         image=self.folder/f"{index:02}.jpg"
@@ -80,14 +110,23 @@ class Episode:
             else:
                 image_bytes = self.page.screenshot(type="jpeg", quality=62, timeout=8000)
             captured = perf_counter()
-            pending.write_bytes(image_bytes)
+            if self.profile_first_frame:
+                parts = self.stage_frame(pending, image_bytes)
+            else:
+                pending.write_bytes(image_bytes)
             flushed = perf_counter()
-            pending.replace(image)
+            try:
+                pending.replace(image)
+            except OSError:
+                pending.unlink(missing_ok=True)
+                raise
             written = perf_counter()
+        if self.saved_frames is not None:
+            self.saved_frames.setdefault(image_bytes, image)
         if self.profile_first_frame:
             self.frame_timings.append(dict(index=index, captureMs=(captured-started)*1000,
                                            writeMs=(flushed-captured)*1000, replaceMs=(written-flushed)*1000,
-                                           bytes=len(image_bytes)))
+                                           bytes=len(image_bytes), **parts))
         if self.profile_first_frame and index == 0:
             # Read Paint Timing only after the real frame is archived. It overlaps
             # navigation and capture and must not be summed with host-side spans.
@@ -146,7 +185,7 @@ def export_trace_har(trace, target, browser_version):
         ensure_ascii=False, separators=(",", ":")), encoding="utf8")
 
 
-def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_navigation=False,capture_profile="classic"):
+def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_navigation=False,capture_profile="classic",saved_frames=None):
     folder=root/family/strategy/str(task["id"])
     folder.mkdir(parents=True)
     ep = Episode(None, folder, profile_first_frame=family=="bookstore" and task["id"]==9002)
@@ -169,6 +208,7 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_
         start_trace()
     ep.page = page
     ep.capture_profile = capture_profile
+    ep.saved_frames = saved_frames
     answer=None
     error=""
     ep.event("context","建立独立浏览器会话","done",browser.version)
@@ -243,8 +283,8 @@ def main():
     p.add_argument("--default-frame-pipeline", action="store_true",
                    help="Replay the original headless 9002 frame scheduling")
     p.add_argument("--original-action-capture", action="store_true", help="Replay the previous 9002 capture and delivery settings")
-    p.add_argument("--capture-profile", choices=("classic","continuous","steps","network","bundled","viewport","shared-css"),
-                   default="shared-css", help="Task 9002 evidence capture / snapshot delivery configuration")
+    p.add_argument("--capture-profile", choices=("classic","continuous","steps","network","bundled","viewport","shared-css","linked-frames"),
+                   default="linked-frames", help="Task 9002 evidence capture / snapshot delivery configuration")
     args=p.parse_args()
     book_tasks=json.loads((HERE/"tasks.json").read_text(encoding="utf8"))
     magento_tasks=json.loads((HERE/"magento_tasks.json").read_text(encoding="utf8"))
@@ -270,8 +310,9 @@ def main():
                     and args.suites == ["bookstore"] and not args.original_action_capture
                     and not args.default_frame_pipeline and not args.original_font_paths and args.capture_profile != "classic")
     profile = args.capture_profile if fast_capture else "classic"
-    native_har = profile in ("network", "bundled", "viewport", "shared-css")
-    bundle = profile in ("bundled", "viewport", "shared-css")
+    render_profile = "shared-css" if profile == "linked-frames" else profile
+    native_har = render_profile in ("network", "bundled", "viewport", "shared-css")
+    bundle = render_profile in ("bundled", "viewport", "shared-css")
     font_url = "/book-snapshot/static/oscar/fonts/fontawesome-webfont.woff%3Fv=3.2.1"
     class ShopHandler(SimpleHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -299,7 +340,7 @@ def main():
             super().end_headers()
 
         def send_head(self):
-            if profile == "shared-css" and self.path == catalog_bundle.STYLESHEET:
+            if render_profile == "shared-css" and self.path == catalog_bundle.STYLESHEET:
                 content = catalog_bundle.styles(snapshot)
                 self.send_response(200)
                 self.send_header("Content-Type", "text/css")
@@ -318,12 +359,12 @@ def main():
                 if path.suffix == ".html" and path.resolve().is_relative_to(snapshot) and path.is_file():
                     body = path.read_bytes().replace(ORIGINAL_SRC, LOCAL_SRC)
                     if bundle:
-                        body = catalog_bundle.package(snapshot, body, shared_css=profile=="shared-css")
-                        if profile in ("viewport","shared-css"):
+                        body = catalog_bundle.package(snapshot, body, shared_css=render_profile=="shared-css")
+                        if render_profile in ("viewport","shared-css"):
                             body = catalog_bundle.defer_offscreen_covers(body)
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html")
-                    if profile == "shared-css":
+                    if render_profile == "shared-css":
                         self.send_header("Link", f'<{catalog_bundle.STYLESHEET}>; rel=preload; as=style')
                     if fast_capture and font_url in encoded_fonts:
                         self.send_header("Link", f'<{font_url}>; rel=preload; as=font; type="font/woff"; crossorigin')
@@ -365,11 +406,12 @@ def main():
                 for i,task in enumerate(book_tasks):
                     if args.task is not None and task["id"]!=args.task: continue
                     direct_first = args.book_first == "direct" or (args.book_first == "scheduled" and i % 2 == 0)
+                    saved_frames = {} if profile == "linked-frames" else None
                     for strategy in (("direct","retrieval") if direct_first else ("retrieval","direct")):
                         with phase_trace.span(out, "browser", strategy):
                             run_episode(browser,out,task,strategy,"bookstore",book_url,lambda ep:bookstore(ep,task,memory if strategy=="retrieval" else None),
                                         trace_at_navigation=args.book_snapshot and task["id"]==9002 and args.trace_at_navigation,
-                                        capture_profile=profile)
+                                        capture_profile=render_profile, saved_frames=saved_frames)
             if "webmcp" in args.suites:
                 url=f"http://127.0.0.1:{server.server_port}/shop.html"
                 for i,task in enumerate(STOCK):

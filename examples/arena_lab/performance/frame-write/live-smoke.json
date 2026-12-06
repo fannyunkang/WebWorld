@@ -1,0 +1,49 @@
+{
+  "started": "2026-12-06T13:44:49.863972+00:00",
+  "rounds": 1,
+  "pollSeconds": 0.2,
+  "samples": [
+    {
+      "task": 9002,
+      "trial": 1,
+      "start": "2026-12-06T13:44:49.863972+00:00",
+      "id": "ff540f213c654f2daa4f500e4601026b",
+      "submitMs": 14.26,
+      "scoreCompleteMs": 3632.79,
+      "observedMs": 3881.16,
+      "stages": [
+        {
+          "phase": "running",
+          "seenMs": 25.31
+        },
+        {
+          "phase": "scoring",
+          "seenMs": 3642.73
+        },
+        {
+          "phase": "done",
+          "seenMs": 3881.14
+        }
+      ],
+      "strategies": {
+        "direct": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        },
+        "retrieval": {
+          "score": 1.0,
+          "answer": "47.82",
+          "expected": "47.82",
+          "steps": 2,
+          "reason": "",
+          "trajectory": true
+        }
+      },
+      "error": ""
+    }
+  ]
+}

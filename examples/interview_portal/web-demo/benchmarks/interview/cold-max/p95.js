@@ -21,7 +21,7 @@ async function render(){
     }
     p.append(link(r.evidence,"评分与轨迹"));el("anomalies").append(p);
   }
-  el("gate").textContent=batch.passed?"策略 P95、FCP、截图与业务验收全部通过。现场 9002 默认使用共享样式表。":"该批次未达到全部验收门槛。";
+  el("gate").textContent=batch.passed?"策略 P95、FCP、截图与业务验收全部通过。该批次验收后采用了共享样式表。":"该批次未达到全部验收门槛。";
   const choice=el("mode").value;
   let pair,titles;
   if(choice==="max" || choice==="p95"){

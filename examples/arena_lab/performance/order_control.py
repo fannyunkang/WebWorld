@@ -98,8 +98,8 @@ if __name__ == "__main__":
                    help="Test default/modified/modified/default frame scheduling in four-round blocks")
     p.add_argument("--original-action-capture", action="store_true")
     p.add_argument("--cold-comparison", choices=("frames","capture"))
-    p.add_argument("--control", choices=("classic","viewport"), default="classic")
-    p.add_argument("--candidate", choices=("continuous","steps","network","bundled","viewport","shared-css","default"), default="viewport",
+    p.add_argument("--control", choices=("classic","viewport","shared-css"), default="classic")
+    p.add_argument("--candidate", choices=("continuous","steps","network","bundled","viewport","shared-css","linked-frames","default"), default="viewport",
                    help="Use default to exercise the browser runner without a profile override")
     args=p.parse_args()
     if args.cold_comparison and (not args.alternate or not args.reuse_scorer or args.rounds % 20
