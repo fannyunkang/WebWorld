@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9002 策略 P95 验收 · WebWorld</title><link rel="stylesheet" href="../performance/performance.css"><link rel="stylesheet" href="../book-latency/book.css">
+<style>h1{margin-bottom:.3em}.pickers label{display:grid;gap:4px}.grid article{overflow-wrap:anywhere}.grid pre{max-height:22rem;overflow:auto}.grid img{max-height:320px}.step{background:white;border:1px solid #91ab9d;border-radius:99px;padding:6px 12px;color:#194737;font:inherit;cursor:pointer}.step[aria-pressed=true]{background:#245e49;color:white}.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}td{font-variant-numeric:tabular-nums}.fact{min-width:99px}.gate{border-left:4px solid #396f53;padding-left:12px}.grid article h3{margin-top:8px}</style></head>
+<body><header><a href="/">← 面试首页</a><a href="index.html">上期冷热最慢轮</a></header>
+<main><section class="heading"><h1>9002 策略 P95 验收</h1><p>在书店页打开 Mystery 分类，读取首本书的价格。直接操作和检索辅助共用原用例与独立评分器。</p></section>
+<section class="method"><h2>同机交错实测</h2><div class="pickers"><label>验证批次<select id="batch"></select></label></div><div class="scroll"><table><thead><tr><th>指标</th><th>优化前 · 视口加载</th><th>优化后</th><th>后 − 前</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="gate" id="gate"></p><details><summary>查看截图差异与原始证据</summary><div id="anomalies"></div></details><details><summary>验收门槛与采样口径</summary><p>每版各 20 轮，直接和检索各先跑 10 轮。A、B 逐轮交替，评分器每 5 轮重启，每版承担 4 轮冷启动。每轮新开 Chrome，两种策略使用独立上下文。策略从创建上下文计到轨迹归档，40 次执行的 P95 取从小到大第 38 个值。FCP 从导航开始计，两项分别验收。</p>
+<p>策略 P95 ≤ 1123.28 ms，FCP P95 ≤ 200 ms，40 次均独立验收通过、两步提交 47.82。逐次核对三个视口截图的 SHA-256 和原生网络记录。</p></details></section>
+<section><h2>慢轮轨迹对照</h2><div class="pickers"><label>比较样本<select id="mode"><option value="historical">上期 1173.65 ms 与匹配热轮</option><option value="before">本批优化前 P95 与匹配热轮</option><option value="after">本批优化后 P95 与匹配热轮</option><option value="p95">两版各自的 P95</option><option value="max">两版各自的最大值</option></select></label></div>
+<p id="scope"></p><div class="steps" id="steps" aria-label="逐步回放"></div><div class="grid" id="replays" aria-live="polite"></div>
+<div class="method"><h3>阶段耗时差</h3><div class="scroll"><table><thead><tr><th>策略阶段（ms）</th><th>左侧执行</th><th>右侧执行</th><th>左 − 右</th></tr></thead><tbody id="stages"></tbody></table></div></div></section>
+<section class="method"><h2>为何优先改样式交付？</h2><p>上期 P95 与匹配热轮相差 163.93 ms，其中后续截图与归档相差 49.04 ms，导航与菜单相差 46.77 ms。两页分别把同一份约 228 KB 的样式写进 HTML，原生 DOM 快照也再次记录它。候选把这份样式作为可缓存资源提前请求，保留浏览器的逐步截图、动作、DOM 与 HAR。两轮的时间差包含运行波动，无法把超出门槛的 50.37 ms 精确分摊给一个调用。</p><p id="bytes"></p><a href="p95.json" download>下载逐轮计时与评分索引</a></section><p role="status" id="status">正在读取实测归档…</p></main>
+<script defer src="replay-card.js"></script><script defer src="p95.js"></script></body></html>

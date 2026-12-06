@@ -5,6 +5,7 @@ import re
 from urllib.parse import urljoin
 
 BUNDLE = "/book-snapshot/vendor/catalog-widgets.js"
+STYLESHEET = "/book-snapshot/vendor/catalog.css"
 WIDGETS = ("static/oscar/js/bootstrap3/bootstrap.min.js", "static/oscar/js/oscar/ui.js",
            "static/oscar/js/bootstrap-datetimepicker/bootstrap-datetimepicker.js",
            "static/oscar/js/bootstrap-datetimepicker/locales/bootstrap-datetimepicker.all.js")
@@ -26,10 +27,10 @@ def styles(root):
             resource = match[1].strip("\"'")
             return "url('" + urljoin("/book-snapshot/"+path, resource) + "')"
         blocks.append(re.sub(r"url\(([^)]+)\)", absolute_url, css))
-    return ("<style>" + "\n".join(blocks) + "</style>").encode("utf8")
+    return "\n".join(blocks).encode("utf8")
 
 
-def package(root: Path, body: bytes):
+def package(root: Path, body: bytes, *, shared_css=False):
     # Restrict rewriting to the known, complete asset lists. Unknown templates
     # keep the original delivery order. Preparation runs inside the HTTP request.
     links = re.findall(rb'<link\b[^>]*rel="stylesheet"[^>]*>', body)
@@ -39,8 +40,10 @@ def package(root: Path, body: bytes):
             or not all(path.encode() in tag for path,tag in zip(STYLES,links))
             or not all(path.encode() in tag for path,tag in zip(WIDGETS,scripts))):
         return body
+    sheet = (f'<link rel="stylesheet" href="{STYLESHEET}">'.encode() if shared_css
+             else b"<style>" + styles(root) + b"</style>")
     for index, tag in enumerate(links):
-        body = body.replace(tag, styles(root) if index==0 else b"", 1)
+        body = body.replace(tag, sheet if index==0 else b"", 1)
     for index, tag in enumerate(scripts):
         body = body.replace(tag, f'<script src="{BUNDLE}"></script>'.encode() if index==0 else b"", 1)
     return body

@@ -35,40 +35,10 @@ function summary(group, cohort) {
   const finalPair=report.stats.formal.map(arm=>arm.all);
   const prev=report.stats.history[1].all;
   const pass=finalPair[1].total.p95<=prev.total.p95 && finalPair[1].fcp.p95<=prev.fcp.p95 && finalPair[1].passed===finalPair[1].n && finalPair[1].total.max<finalPair[0].total.max;
-  el("release").textContent=pass ? "现场工作台已采用通过本次验收的视口加载配置。" : "现场工作台沿用上期配置。本次候选可通过复跑命令显式启用，页面保留实测结果。";
+  el("release").textContent=pass ? "现场工作台已采用通过本次验收的视口加载配置。" : "该批次结束时保留了原默认配置。最新配置与门槛见 P95 验收页。";
   const observed = report.stats[group][1].all;
   el("gate").textContent = "配置 B 全批次相对上期门槛　策略 P95 ≤ 1123.28 ms："+(observed.total.p95<=1123.28?"达到":"超出")+"　·　FCP P95 ≤ 216 ms："+(observed.fcp.p95<=216?"达到":"超出");
   el("method").textContent = group==="history" ? "历史两批分别连续运行，各自仅第一轮冷启评分器。" : "A、B 逐轮交错，每 5 轮重启评分器，两个配置轮流承担冷启动。配置内直接与检索交替先跑。每 20 轮每版有 4 轮评分器冷启动，两个先跑方向各占 2 轮。";
-}
-function link(href, label) { const a=node("a",label); a.href=href; return a; }
-async function card(row, title) {
-  const ev=await get(row.evidence), step=ev.trajectory.steps[stepIndex];
-  const box=node("article");
-  box.append(node("h3",title),node("p","第 "+row.trial+" 轮 · "+(row.cold?"评分器冷启动":"评分器热启动")+" · "+(row.side==="direct"?"直接策略":"检索辅助")+" · "+(row.first?"先跑":"后跑")));
-  const facts=node("div"); facts.className="facts";
-  for (const [label,value] of [["策略总耗时",ms(row.metrics.total)+" ms"],["FCP",ms(row.metrics.fcp)+" ms"],["验收",row.steps+" 步 · "+row.answer+" · "+(row.score===1?"通过":"失败")]]) {
-    const f=node("div"); f.className="fact"; f.append(node("small",label),node("b",value)); facts.append(f);
-  }
-  box.append(facts);
-  const budget=node("details");
-  budget.append(node("summary","展开策略阶段耗时"),node("small","策略总耗时同时包括未单列的其余开销。"));
-  for(const [key,label] of [["setup","上下文与开页"],["nav","导航与等菜单"],["firstFrame","首屏截图"],["operate","页面与检索"],["archive","后续截图归档"]]) {
-    const val=row.metrics[key], line=node("div"); line.className="band";
-    const rail=node("div"); rail.className="rail"; const fill=node("i"); fill.className="segment";
-    fill.style.width=(100*val/row.metrics.total)+"%"; rail.append(fill);
-    line.append(node("span",label),rail,node("span",ms(val)+" ms")); budget.append(line);
-  }
-  box.append(budget,node("h3",step.label));
-  const frame=step.frames.after || step.frames.before;
-  if(frame) {
-    const img=node("img"); img.src=row.base+ev.images[frame]; img.alt=step.label+"的浏览器实拍"; box.append(img);
-    const part=row.frames[Number(frame.slice(0,2))];
-    const breakdown=part.captureMs!=null ? "捕获 "+ms(part.captureMs)+" / 写入 "+ms(part.writeMs)+" / 替换 "+ms(part.replaceMs) : "原生调用 "+ms(part.nativeMs)+" / 返回至保存 "+ms(part.afterNativeMs);
-    box.append(node("p","截图 "+ms(part.hostMs)+" ms · "+breakdown+" ms"));
-  }
-  const details=node("details"); details.append(node("summary","任务状态、页面元素、动作参数与执行反馈"),node("pre",JSON.stringify({任务状态:step.task_state,页面元素:step.page_elements,动作参数:step.action,执行反馈:step.execution_feedback},null,2))); box.append(details);
-  const links=node("div"); links.className="links"; links.append(link(row.trace,"下载原始 Trace"),link(row.evidence,"查看逐步证据与评分回执")); box.append(links);
-  return box;
 }
 async function render() {
   const current=++revision, group=el("group").value, cohort=el("cohort").value, mode=el("mode").value;
@@ -86,7 +56,7 @@ async function render() {
     el("scope").textContent="固定同一配置、策略和先后位置，比较最慢冷轮与条件匹配的最慢热轮。上方统计范围仅影响指标表。";
   }
   for(const [i,button] of [...el("steps").children].entries()) button.setAttribute("aria-pressed",String(i===stepIndex));
-  const cards=await Promise.all(pair.map((r,i)=>card(r,titles[i])));
+  const cards=await Promise.all(pair.map((r,i)=>replayCard(r,titles[i],stepIndex)));
   if(current===revision) { el("replays").replaceChildren(...cards); el("status").textContent=""; }
 }
 function refresh(){render().catch(e=>el("status").textContent=e.message);}

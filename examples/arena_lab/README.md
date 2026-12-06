@@ -69,3 +69,13 @@ python examples/arena_lab/performance/order_control.py --run-root runs/cold-max 
 配置 A 复现上期设置。配置 B 可选 `continuous`（动作后直接截图并保留连续录屏）、`steps`（逐步真实截图和原生 DOM、动作 Trace）、`network`（从原生 Trace 导出 HAR）、`bundled`（额外合并固定站点的 CSS 与脚本）或 `viewport`（首屏菜单就绪检查与封面按视口加载）。复核历史两种合成调度时使用 `--cold-comparison frames`。每轮运行 ID 对应输出目录中的评分回执、三张截图、Trace、HAR 和阶段计时。发布页所用清单位于 `performance/cold-max/`。
 
 最终交错验证中，上期配置与视口加载候选的策略最大值为 1371.99 / 1239.62 ms，策略 P95 为 1272.20 / 1173.65 ms，FCP P95 为 244 / 200 ms。每版 40/40 次独立评分通过，全部两步提交 47.82，三张截图与历史像素归档的 SHA-256 一致。上期策略 P95 门槛为 1123.28 ms，因此现场工作台继续默认使用上期配置。
+
+## 9002 策略 P95 验收
+
+从面试首页选择「9002 策略 P95 验收」。上期第 7 轮的 1173.65 ms 是 40 次执行的第 38 个顺序统计量。与其位置、策略相同的其他热轮共 7 次，真实中位轮为第 19 轮。回放可查看这对 Trace、本批两版各自的 P95 与正常热轮，以及两版最大值。
+
+新配置将两页反复内嵌的样式移到同一份可预加载、可缓存的 CSS 中。策略计时仍覆盖独立上下文、两步实际操作及完整归档。原配置保留为 viewport，新默认 shared-css 仅用于 Windows 本机无头 Chrome 的冻结书店 9002。复跑时使用不同的输出文件名。
+
+    python examples/arena_lab/performance/order_control.py --run-root runs/p95 --out runs/p95/shared-css.json --rounds 40 --alternate --reuse-scorer --cold-comparison capture --control viewport --candidate shared-css
+
+本次同机前后 P95 为 1074.02 / 971.24 ms，FCP P95 为 180 / 172 ms，每版 40 次均两步答对 47.82。候选三张逐步截图全部与参考 SHA-256 一致（120/120），对照组为 119/120，原始差异图随报告保留。门槛是策略 P95 ≤ 1123.28 ms、FCP P95 ≤ 200 ms，以及完整通过评分和截图校验。

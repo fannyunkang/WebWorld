@@ -38,14 +38,19 @@ def frame_table(folder, ev):
     return frames
 
 
-def validate_final(folder, evidence, optimized):
+def validate_final(folder, evidence, optimized, *, require_exact=True):
     # Compare every step with the historical, accepted viewport image.
     expected = ["f9eeb579b7d3bd9a7e93d82205710106c01b7183f073816437add479b976bc05",
                 "0b9e72333802f132711850494bc66b433a0bdd5e1e97b9dfb619e2196cdcaaea"]
+    differences = []
     for index in range(3):
         image = (folder / f"{index:02}.jpg").read_bytes()
-        if sha256(image).hexdigest() != expected[min(index, 1)]:
-            raise ValueError(f"Viewport changed at step {index}: {folder}")
+        actual = sha256(image).hexdigest()
+        reference = expected[min(index, 1)]
+        if actual != reference:
+            differences.append(dict(index=index, expected=reference, actual=actual))
+            if require_exact:
+                raise ValueError(f"Viewport changed at step {index}: {folder}")
     if optimized:
         with ZipFile(folder/"trace.zip") as archive:
             requests = [json.loads(line)["snapshot"] for line in archive.read("trace.network").splitlines()]
@@ -57,9 +62,10 @@ def validate_final(folder, evidence, optimized):
             raise ValueError(f"Network archive differs from native Trace: {folder}")
     if not all(evidence["trajectory"]["steps"][i]["action"]["calls"] for i in range(3)):
         raise ValueError(f"Missing native action evidence: {folder}")
+    return differences
 
 
-def run_group(jobs, root, out, group):
+def run_group(jobs, root, out, group, profiles=None):
     diagnostic = group == "diagnostic"
     rows = []
     sessions = []
@@ -81,7 +87,9 @@ def run_group(jobs, root, out, group):
                 or (group == "formal" and env["capture_profile"] != ("viewport" if arm else "classic"))
                 or (group in ("bundled","formal") and env["bundled_catalog"] != bool(arm))
                 or (group in ("nativeNetwork","bundled","formal") and env["har_from_native_trace"] != bool(arm))
-                or bool(env.get("direct_capture")) != (bool(arm) and not diagnostic)):
+                or (profiles and (env["capture_profile"] != profiles[arm] or env["continuous_filmstrip"]
+                                  or not env["har_from_native_trace"] or not env["bundled_catalog"]))
+                or bool(env.get("direct_capture")) != (profiles is not None or (bool(arm) and not diagnostic))):
             raise ValueError(f"Protocol mismatch {folder}")
         timing = job_timing(folder,j)
         for side in SIDES:
@@ -93,13 +101,17 @@ def run_group(jobs, root, out, group):
                     or len(ev["trajectory"]["steps"][1]["action"]["calls"]) == 0
                     or len(ev["trajectory"]["steps"][2]["action"]["calls"]) == 0):
                 raise ValueError(f"Missing action evidence in {folder}/{side}")
-            if group in ("nativeNetwork","bundled","formal"):
-                validate_final(folder/"bookstore"/side/"9002", ev, bool(arm))
+            differences = []
+            if profiles or group in ("nativeNetwork","bundled","formal"):
+                differences = validate_final(folder/"bookstore"/side/"9002", ev,
+                                             profiles is not None or bool(arm), require_exact=not profiles)
             tab = frame_table(folder/"bookstore"/side/"9002", ev)
             rows.append(dict(trial=j["withinArm"], sequence=j["trial"], id=j["id"], arm=arm,
                              first=j["first"]==side, cold=cold, side=side, block=j["block"],
                              frames=tab, evidence=r["evidence"], base="", metrics=r["metrics"],
                              answer=r["answer"],steps=r["steps"],score=r["score"],pairMs=timing["observedMs"]))
+            if profiles:
+                rows[-1]["frameDifferences"] = differences
     if len(set(sessions))!=len(sessions):
         raise ValueError("Reused scorer import in a declared cold block")
     return rows

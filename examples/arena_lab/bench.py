@@ -75,7 +75,7 @@ class Episode:
                 if self.cdp is None:
                     self.cdp = self.page.context.new_cdp_session(self.page)
                 packet = self.cdp.send("Page.captureScreenshot", {"format":"jpeg", "quality":62,
-                                       "optimizeForSpeed":self.capture_profile in ("network", "bundled", "viewport"), "fromSurface":True, "captureBeyondViewport":False})
+                                       "optimizeForSpeed":self.capture_profile in ("network", "bundled", "viewport", "shared-css"), "fromSurface":True, "captureBeyondViewport":False})
                 image_bytes = b64decode(packet["data"], validate=True)
             else:
                 image_bytes = self.page.screenshot(type="jpeg", quality=62, timeout=8000)
@@ -150,7 +150,7 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_
     folder=root/family/strategy/str(task["id"])
     folder.mkdir(parents=True)
     ep = Episode(None, folder, profile_first_frame=family=="bookstore" and task["id"]==9002)
-    native_har = capture_profile in ("network", "bundled", "viewport")
+    native_har = capture_profile in ("network", "bundled", "viewport", "shared-css")
     with ep.measure("setup", "new_context"):
         har_options = {} if native_har else {"record_har_path": folder/"network.har", "record_har_content": "omit"}
         ctx = browser.new_context(viewport={"width":1280,"height":850}, storage_state=storage,
@@ -178,7 +178,7 @@ def run_episode(browser,root,task,strategy,family,url,act,storage=None,trace_at_
             page.goto(url,wait_until="domcontentloaded",timeout=30000)
         if family=="bookstore":
             with ep.measure("page", "wait_menu"):
-                if capture_profile != "viewport" or not page.evaluate("""() => {
+                if capture_profile not in ("viewport","shared-css") or not page.evaluate("""() => {
                     const menu = document.querySelector('.side_categories');
                     return menu && menu.getClientRects().length > 0 &&
                            getComputedStyle(menu).visibility === 'visible';
@@ -243,8 +243,8 @@ def main():
     p.add_argument("--default-frame-pipeline", action="store_true",
                    help="Replay the original headless 9002 frame scheduling")
     p.add_argument("--original-action-capture", action="store_true", help="Replay the previous 9002 capture and delivery settings")
-    p.add_argument("--capture-profile", choices=("classic","continuous","steps","network","bundled","viewport"),
-                   default="classic", help="Task 9002 evidence capture / snapshot delivery configuration")
+    p.add_argument("--capture-profile", choices=("classic","continuous","steps","network","bundled","viewport","shared-css"),
+                   default="shared-css", help="Task 9002 evidence capture / snapshot delivery configuration")
     args=p.parse_args()
     book_tasks=json.loads((HERE/"tasks.json").read_text(encoding="utf8"))
     magento_tasks=json.loads((HERE/"magento_tasks.json").read_text(encoding="utf8"))
@@ -270,8 +270,8 @@ def main():
                     and args.suites == ["bookstore"] and not args.original_action_capture
                     and not args.default_frame_pipeline and not args.original_font_paths and args.capture_profile != "classic")
     profile = args.capture_profile if fast_capture else "classic"
-    native_har = profile in ("network", "bundled", "viewport")
-    bundle = profile in ("bundled", "viewport")
+    native_har = profile in ("network", "bundled", "viewport", "shared-css")
+    bundle = profile in ("bundled", "viewport", "shared-css")
     font_url = "/book-snapshot/static/oscar/fonts/fontawesome-webfont.woff%3Fv=3.2.1"
     class ShopHandler(SimpleHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -299,6 +299,13 @@ def main():
             super().end_headers()
 
         def send_head(self):
+            if profile == "shared-css" and self.path == catalog_bundle.STYLESHEET:
+                content = catalog_bundle.styles(snapshot)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/css")
+                self.send_header("Content-Length", str(len(content)))
+                self.end_headers()
+                return BytesIO(content)
             if bundle and self.path == catalog_bundle.BUNDLE:
                 content = catalog_bundle.widgets(snapshot)
                 self.send_response(200)
@@ -311,11 +318,13 @@ def main():
                 if path.suffix == ".html" and path.resolve().is_relative_to(snapshot) and path.is_file():
                     body = path.read_bytes().replace(ORIGINAL_SRC, LOCAL_SRC)
                     if bundle:
-                        body = catalog_bundle.package(snapshot, body)
-                        if profile == "viewport":
+                        body = catalog_bundle.package(snapshot, body, shared_css=profile=="shared-css")
+                        if profile in ("viewport","shared-css"):
                             body = catalog_bundle.defer_offscreen_covers(body)
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html")
+                    if profile == "shared-css":
+                        self.send_header("Link", f'<{catalog_bundle.STYLESHEET}>; rel=preload; as=style')
                     if fast_capture and font_url in encoded_fonts:
                         self.send_header("Link", f'<{font_url}>; rel=preload; as=font; type="font/woff"; crossorigin')
                     self.send_header("Content-Length", str(len(body)))
