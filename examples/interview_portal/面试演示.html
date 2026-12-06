@@ -39,11 +39,13 @@
   .web-benchmark{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:16px 0}.web-benchmark label{display:grid;gap:4px;font-size:14px}.web-benchmark select,.web-benchmark button{font:inherit;padding:7px;border:1px solid #85a393;border-radius:5px}.web-benchmark button{background:#20523e;color:white;cursor:pointer}
   .bank-launch{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bank-launch label{width:100%;font-weight:650}.bank-launch select{max-width:100%;border:1px solid #85a393;border-radius:5px;padding:8px;font:inherit}.bank-launch button{border:0;cursor:pointer}
   .homehead{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  </style>
+  .smoke-launch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 22px;margin:14px 0;background:#e6efe9;border:1px solid #c1d2c7;border-radius:10px}.smoke-launch h2,.smoke-launch p{margin:0}.smoke-launch p{color:#456251}.smoke-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <main>
   <header class="homehead"><div><h1>项目面试演示</h1><p>樊昀康 · AI 应用与后端开发</p></div><nav aria-label="回归报告"><a class="primary" href="http://127.0.0.1:8766/web-demo/benchmarks/interview/performance/index.html">性能与回归总览 →</a> <a class="primary" href="http://127.0.0.1:8766/web-demo/benchmarks/interview/repairs/index.html">持续失败修复对照 →</a> <a class="primary" href="http://127.0.0.1:8766/web-demo/benchmarks/interview/leave-latency/index.html">Qwen 年假耗时对照 →</a> <a class="primary" href="http://127.0.0.1:8766/web-demo/benchmarks/interview/book-latency/index.html">9002 网页耗时对照 →</a> <a class="primary" href="http://127.0.0.1:8766/web-demo/benchmarks/interview/retrieval-latency/index.html">检索辅助性能剖析 →</a></nav></header>
+  <section class="smoke-launch" aria-label="跨项目冒烟回归"><div><h2>冒烟回归</h2><p>HR 角色与年假 · 网页双策略 · 银行材料验收</p></div><div class="smoke-links"><a class="primary" href="http://127.0.0.1:8766/live/smoke.html#start">一键运行三项冒烟</a><a href="http://127.0.0.1:8766/live/smoke.html">面试测试总览</a></div></section>
   <div class="projects">
     <article aria-labelledby="hr">
       <a class="preview" href="http://127.0.0.1:8767/" aria-label="进入宏图人力知识 Agent"><img src="portal-assets/hr.jpg" width="1140" height="610" alt="员工年假余额问答，附工具调用记录"></a>
@@ -57,7 +59,7 @@
             <a id="hr-history" href="http://127.0.0.1:8766/live/hr.html?suite=payroll">查看该模块实测</a>
             <span role="status" id="hr-status"></span>
           </form>
-          <nav aria-label="人力项目辅助入口"><a href="http://127.0.0.1:8766/live/hr.html">同题对照</a><a href="http://127.0.0.1:8765/">现场评测</a><a href="hr-upgrade/frontend/public/evaluation.html">评测报告</a><a href="面试讲稿.html#hr">启动与讲稿</a></nav>
+          <nav aria-label="人力项目辅助入口"><a href="http://127.0.0.1:8766/live/test-process.html">测试用例与执行过程</a><a href="http://127.0.0.1:8766/live/leave-repair.html">年假修复前后对照</a><a href="http://127.0.0.1:8766/live/hr.html">同题对照</a><a href="http://127.0.0.1:8765/">现场评测</a><a href="hr-upgrade/frontend/public/evaluation.html">评测报告</a><a href="面试讲稿.html#hr">启动与讲稿</a></nav>
         </div>
       </div>
     </article>
@@ -80,10 +82,16 @@
       <a class="preview" href="http://127.0.0.1:8766/live/bank.html" aria-label="进入银行客户经理 Agent"><img src="portal-assets/bank.jpg" width="1140" height="610" alt="银行补件后的双产品材料核对结果"></a>
       <div class="body"><h2 id="bank">银行客户经理 Agent</h2>
         <p>选择演示企业，编辑并补交一份业务材料。对照两款产品的材料清单，观察新增覆盖项和仍需补交的资料。</p>
-        <div class="actions"><form class="bank-launch" action="http://127.0.0.1:8766/live/bank.html">
-            <label for="bank-company">演示企业</label>
-            <select name="company" id="bank-company"><option value="CUST-1001">杭州星河精密制造有限公司</option><option value="CUST-1002">宁波海联供应链有限公司</option><option value="CUST-1003">成都启明电子科技有限公司</option><option value="CUST-1004">苏州绿能环保工程有限公司</option></select>
-            <button class="primary">进入现场补件</button></form>
+        <div class="actions"><form class="bank-launch" action="http://127.0.0.1:8766/live/bank.html#testing">
+            <label for="bank-company">演示企业</label><select name="company" id="bank-company"><option value="CUST-1001">杭州星河精密制造有限公司</option><option value="CUST-1002">宁波海联供应链有限公司</option><option value="CUST-1003">成都启明电子科技有限公司</option><option value="CUST-1004">苏州绿能环保工程有限公司</option></select>
+            <label for="bank-case">材料用例</label><select name="case" id="bank-case"><option data-company="CUST-1001" value="A01">A01 · 回款流水</option><option data-company="CUST-1001" value="A02">A02 · 质押登记查询回执</option><option data-company="CUST-1002" value="B01">B01 · 保证金来源说明</option><option data-company="CUST-1002" value="B02">B02 · 物流／验收单据</option><option data-company="CUST-1003" value="C01">C01 · 销售／采购合同</option><option data-company="CUST-1003" value="C02">C02 · 交易发票</option><option data-company="CUST-1004" value="D01">D01 · 保证责任条款</option><option data-company="CUST-1004" value="D02">D02 · 采购订单</option><option data-company="CUST-1004" value="D03">D03 · 保证金来源说明</option><option data-company="CUST-1002" value="B03">B03 · 采购订单</option></select>
+            <button class="primary">进入材料验收测试工作台</button>
+            <script>(()=>{
+              const company=document.getElementById('bank-company'), cases=document.getElementById('bank-case');
+              const all=Array.from(cases.options);
+              const refresh=()=>cases.replaceChildren(...all.filter(o=>o.dataset.company===company.value));
+              company.addEventListener('change',refresh);refresh();
+            })();</script></form>
           <nav aria-label="银行项目辅助入口"><a href="http://127.0.0.1:8766/live/bank.html#acceptance">材料验收实测与错误率</a><a href="bank-demo/runs/20261130-132634-547766/index.html">授信调查案例</a><a href="面试讲稿.html#bank">启动与讲稿</a></nav>
         </div>
       </div>

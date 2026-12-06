@@ -131,7 +131,11 @@ async function openBatch(id) {
   $('status').textContent='读取批次 '+id;
   try {
     if(/^[0-9a-f]{32}$/.test(id))await poll(id,token);
-    else {
+    else if(/^smoke-[a-f0-9]{32}$/.test(id)){
+      const base='/smoke-runs/'+id.slice(6)+'/web/'+$('task').value+'/';
+      await replay(Object.fromEntries(strategies.map(k=>[k,base+k+'/trajectory.json'])),token);
+      if(token===serial)$('status').textContent='已加载本次冒烟轨迹 · '+id.slice(6);
+    }else {
       await replay(groups(Number($('task').value)).get(id),token);
       if(token===serial)$('status').textContent='已加载归档 · '+id;
     }

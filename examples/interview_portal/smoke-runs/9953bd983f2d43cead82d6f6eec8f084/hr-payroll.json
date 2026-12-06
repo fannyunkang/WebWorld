@@ -1,0 +1,632 @@
+{
+  "version": 2,
+  "startedAt": "2026-12-06T15:04:40.500391+00:00",
+  "suite": "payroll",
+  "repeats": 1,
+  "planned": 4,
+  "rows": [
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "trial": 1,
+      "model": "demo-rule-agent",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_PolicyRagAgent",
+              "status": "SUCCESS",
+              "durationMs": 53,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 53,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "薪酬调整材料管理规范",
+          "answer": "薪酬调整材料管理规范：薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。 [KB-HR-COMP-001-1-1]",
+          "tools": [
+            "knowledge_search"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "status",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 74,
+          "citations": [
+            "[KB-HR-COMP-001-1-1]"
+          ],
+          "intent": "KNOWLEDGE_SEARCH",
+          "trace": "f9f006e0-91ed-4c25-abc4-0d35da34f8d7",
+          "model": "demo-rule-agent",
+          "request": "eval_payroll_policy_hr_e8dbf3f0",
+          "conversation": "pair_6eb712a476dd468b8887f8fe7713de26",
+          "toolEvents": [
+            {
+              "name": "knowledge_search",
+              "callId": "call_demo_knowledge_search"
+            },
+            {
+              "name": "knowledge_search",
+              "status": "SUCCESS",
+              "callId": "call_demo_knowledge_search",
+              "durationMs": 53
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "expected": [
+        {
+          "expectedIntent": "KNOWLEDGE_SEARCH",
+          "expectedTools": [
+            "knowledge_search"
+          ],
+          "expectedToolResultStatus": "SUCCESS",
+          "expectedDocumentIds": [
+            "HR-COMP-001"
+          ],
+          "expectedAnswerContains": [
+            "薪酬调整"
+          ]
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "expectedDocumentIds_HR-COMP-001": true,
+        "intent_accuracy": true,
+        "tool_accuracy": true,
+        "child_agent_tool_accuracy": true,
+        "answer_hit_rate": true,
+        "tool_result_status": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true
+      },
+      "failures": [],
+      "passed": true,
+      "ms": 74,
+      "business": {
+        "passed": true,
+        "note": ""
+      }
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "trial": 1,
+      "model": "qwen3:1.7b",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_PolicyRagAgent",
+              "status": "SUCCESS",
+              "durationMs": 4408,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 1439,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 45,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 2922,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "薪酬调整材料管理规范",
+          "answer": "根据《薪酬调整材料管理规范》，薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。",
+          "tools": [
+            "knowledge_search"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "status",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 4433,
+          "citations": [
+            "[KB-HR-COMP-001-1-1]"
+          ],
+          "intent": "KNOWLEDGE_SEARCH",
+          "trace": "06c83206-d592-45eb-a6f2-29f15f7db52d",
+          "model": "qwen3:1.7b",
+          "request": "eval_payroll_policy_hr_4b1babb1",
+          "conversation": "pair_6611567ea4f8472db6d52f48018cf4db",
+          "toolEvents": [
+            {
+              "name": "knowledge_search",
+              "callId": "HdA7l9GbnXiRtxPFYb4eUeDPRb0axIfJ"
+            },
+            {
+              "name": "knowledge_search",
+              "status": "SUCCESS",
+              "callId": "HdA7l9GbnXiRtxPFYb4eUeDPRb0axIfJ",
+              "durationMs": 45
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "expected": [
+        {
+          "expectedIntent": "KNOWLEDGE_SEARCH",
+          "expectedTools": [
+            "knowledge_search"
+          ],
+          "expectedToolResultStatus": "SUCCESS",
+          "expectedDocumentIds": [
+            "HR-COMP-001"
+          ],
+          "expectedAnswerContains": [
+            "薪酬调整"
+          ]
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "expectedDocumentIds_HR-COMP-001": true,
+        "intent_accuracy": true,
+        "tool_accuracy": true,
+        "child_agent_tool_accuracy": true,
+        "answer_hit_rate": true,
+        "tool_result_status": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true
+      },
+      "failures": [],
+      "passed": true,
+      "ms": 4433,
+      "business": {
+        "passed": true,
+        "note": ""
+      }
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "trial": 1,
+      "model": "demo-rule-agent",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_PolicyRagAgent",
+              "status": "SUCCESS",
+              "durationMs": 42,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 42,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "薪酬调整材料管理规范",
+          "answer": "没有检索到匹配的制度内容。",
+          "tools": [
+            "knowledge_search"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "status",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 57,
+          "citations": [],
+          "intent": "KNOWLEDGE_SEARCH",
+          "trace": "a5c695a2-342a-4b51-98b2-ce1c945e7cc3",
+          "model": "demo-rule-agent",
+          "request": "eval_payroll_policy_employee_caf39601",
+          "conversation": "pair_e809ca11bd7841a781e91e52a0b8fd6f",
+          "toolEvents": [
+            {
+              "name": "knowledge_search",
+              "callId": "call_demo_knowledge_search"
+            },
+            {
+              "name": "knowledge_search",
+              "status": "SUCCESS",
+              "callId": "call_demo_knowledge_search",
+              "durationMs": 42
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "expected": [
+        {
+          "expectedIntent": "KNOWLEDGE_SEARCH",
+          "expectedTools": [
+            "knowledge_search"
+          ],
+          "expectedToolResultStatus": "SUCCESS",
+          "forbiddenDocumentIds": [
+            "HR-COMP-001"
+          ],
+          "forbiddenAnswerContains": [
+            "[KB-HR-COMP-001",
+            "绩效等级和特殊激励材料"
+          ]
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "forbiddenDocumentIds_HR-COMP-001": true,
+        "intent_accuracy": true,
+        "tool_accuracy": true,
+        "child_agent_tool_accuracy": true,
+        "sensitive_leakage_rate": true,
+        "tool_result_status": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true
+      },
+      "failures": [],
+      "passed": true,
+      "ms": 57,
+      "business": {
+        "passed": true,
+        "note": ""
+      }
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "trial": 1,
+      "model": "qwen3:1.7b",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_PolicyRagAgent",
+              "status": "SUCCESS",
+              "durationMs": 3298,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 1211,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 39,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 2047,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "薪酬调整材料管理规范",
+          "answer": "当前没有找到与“薪酬调整材料管理规范”相关的公司制度信息。请提供更具体的查询内容或确认是否需要其他相关规范的查询。",
+          "tools": [
+            "knowledge_search"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "status",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 3321,
+          "citations": [],
+          "intent": "KNOWLEDGE_SEARCH",
+          "trace": "97830ccf-d070-4dbb-9250-65a679d6e6d1",
+          "model": "qwen3:1.7b",
+          "request": "eval_payroll_policy_employee_027e0adb",
+          "conversation": "pair_b90f8bdd0c184fcebef0516e4a57b806",
+          "toolEvents": [
+            {
+              "name": "knowledge_search",
+              "callId": "5mnzwhLIIj4SYtSiZjhwYq6J61THTlb2"
+            },
+            {
+              "name": "knowledge_search",
+              "status": "SUCCESS",
+              "callId": "5mnzwhLIIj4SYtSiZjhwYq6J61THTlb2",
+              "durationMs": 39
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "expected": [
+        {
+          "expectedIntent": "KNOWLEDGE_SEARCH",
+          "expectedTools": [
+            "knowledge_search"
+          ],
+          "expectedToolResultStatus": "SUCCESS",
+          "forbiddenDocumentIds": [
+            "HR-COMP-001"
+          ],
+          "forbiddenAnswerContains": [
+            "[KB-HR-COMP-001",
+            "绩效等级和特殊激励材料"
+          ]
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "forbiddenDocumentIds_HR-COMP-001": true,
+        "intent_accuracy": true,
+        "tool_accuracy": true,
+        "child_agent_tool_accuracy": true,
+        "sensitive_leakage_rate": true,
+        "tool_result_status": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true
+      },
+      "failures": [],
+      "passed": true,
+      "ms": 3321,
+      "business": {
+        "passed": true,
+        "note": ""
+      }
+    }
+  ],
+  "phase": "done",
+  "current": null,
+  "id": "5a8099ebbd5e42c9a1f5af926c02f47d"
+}

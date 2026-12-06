@@ -15,3 +15,10 @@ web-demo/benchmarks/*
 !web-demo/benchmarks/interview/
 !web-demo/benchmarks/workbench-check/
 !web-demo/benchmarks/interview/cold-max/traces/*.zip
+
+live/test-process.*
+live/case-catalog.json
+live/leave-repair*
+reports/leave-repair/
+smoke-runs/*
+!smoke-runs/9953bd983f2d43cead82d6f6eec8f084/

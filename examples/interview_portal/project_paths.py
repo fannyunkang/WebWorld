@@ -32,6 +32,10 @@ def prepare_assets():
     for repo, name in ((HR, "hr"), (BANK, "bank")):
         for ext in ("js","html"):
             files.append((repo / f"examples/interview/live/{name}.{ext}", ROOT / f"live/{name}.{ext}"))
+    for name in ("test-process.html","test-process.js","test-process.css","case-catalog.json","leave-repair.html","leave-repair-data.js"):
+        files.append((HR / "examples/interview/live" / name, ROOT / "live" / name))
+    for source in (HR / "examples/interview/reports/leave-repair").glob("*.json"):
+        files.append((source, ROOT / "reports/leave-repair" / source.name))
     for batch in ("generated_before","generated_after","core_after"):
         files.append((HR / f"examples/interview/reports/{batch}/latest.json", ROOT / f"hr-run/{batch}/latest.json"))
     for file in (BANK / "examples/interview/runs").glob("*/*"):
