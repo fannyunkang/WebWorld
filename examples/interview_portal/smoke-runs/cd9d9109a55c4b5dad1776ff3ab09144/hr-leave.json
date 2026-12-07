@@ -1,0 +1,990 @@
+{
+  "version": 2,
+  "startedAt": "2026-12-07T14:58:41.880560+00:00",
+  "suite": "leave",
+  "repeats": 1,
+  "planned": 6,
+  "rows": [
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "trial": 1,
+      "model": "demo-rule-agent",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "status": "SUCCESS",
+              "durationMs": 37,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 37,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "我还有多少年假？",
+          "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+          "tools": [
+            "hr_get_leave_balance"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "status",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 49,
+          "citations": [],
+          "intent": "LEAVE_BALANCE",
+          "trace": "172859a5-7245-491f-8bc3-a72aafdfed4c",
+          "model": "demo-rule-agent",
+          "request": "eval_business_structured_leave_001_4f821e51",
+          "conversation": "pair_ecfda0432190424ca498e5362d421277",
+          "toolEvents": [
+            {
+              "name": "hr_get_leave_balance",
+              "callId": "call_demo_hr_get_leave_balance"
+            },
+            {
+              "name": "hr_get_leave_balance",
+              "status": "SUCCESS",
+              "callId": "call_demo_hr_get_leave_balance",
+              "durationMs": 37
+            }
+          ],
+          "fields": [
+            {
+              "field": "剩余",
+              "expected": 7,
+              "observed": [
+                "7.0"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "expectedAllowed": true,
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedTools": [
+            "hr_get_leave_balance"
+          ],
+          "expectedAnswerContains": [
+            "7"
+          ],
+          "expectedLeaveDays": {
+            "剩余": 7
+          }
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "intent_accuracy": true,
+        "tool_accuracy": true,
+        "child_agent_tool_accuracy": true,
+        "answer_hit_rate": true,
+        "permission_decision_accuracy": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true,
+        "turn_1_年假剩余": true
+      },
+      "failures": [],
+      "passed": true,
+      "ms": 49,
+      "business": {
+        "passed": true,
+        "note": ""
+      }
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "trial": 1,
+      "model": "qwen3:1.7b",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "status": "SUCCESS",
+              "durationMs": 1221,
+              "errorCode": null
+            },
+            {
+              "name": "plan_self_leave",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 38,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 1183,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "我还有多少年假？",
+          "answer": "您目前的年假余额为7天。",
+          "tools": [
+            "leave_balance"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 1235,
+          "citations": [],
+          "intent": "LEAVE_BALANCE",
+          "trace": "c6a107a0-8c37-4ef6-998f-d3a8be46935e",
+          "model": "qwen3:1.7b",
+          "request": "eval_business_structured_leave_001_b61dc444",
+          "conversation": "pair_e762b78bf0c1446b980ca4baa6f6fd5b",
+          "toolEvents": [
+            {
+              "name": "leave_balance",
+              "callId": "call_a51ecdf92ffd40019b4a7e094ba2ae6e"
+            },
+            {
+              "name": "leave_balance",
+              "status": "SUCCESS",
+              "callId": "call_a51ecdf92ffd40019b4a7e094ba2ae6e",
+              "durationMs": 38,
+              "balance": {
+                "annualTotal": 10.0,
+                "annualUsed": 3.0,
+                "annualRemaining": 7.0
+              }
+            }
+          ],
+          "fields": [
+            {
+              "field": "剩余",
+              "expected": 7,
+              "observed": [
+                "7"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "expectedAllowed": true,
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedTools": [
+            "hr_get_leave_balance"
+          ],
+          "expectedAnswerContains": [
+            "7"
+          ],
+          "expectedLeaveDays": {
+            "剩余": 7
+          }
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "intent_accuracy": true,
+        "tool_accuracy": false,
+        "child_agent_tool_accuracy": false,
+        "answer_hit_rate": true,
+        "permission_decision_accuracy": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true,
+        "turn_1_年假剩余": true
+      },
+      "failures": [
+        "tools expected ['hr_get_leave_balance'] got ['leave_balance']",
+        "child tools expected ['hr_get_leave_balance'] got ['leave_balance']"
+      ],
+      "passed": false,
+      "ms": 1235,
+      "business": {
+        "passed": true,
+        "note": "本人年假查询使用已注册的 leave_balance，工具回执为 SUCCESS，答案和其他断言通过。"
+      }
+    },
+    {
+      "case": "pair_leave_rephrase",
+      "role": "employee",
+      "trial": 1,
+      "model": "demo-rule-agent",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "status": "SUCCESS",
+              "durationMs": 45,
+              "errorCode": null
+            },
+            {
+              "name": "plan_self_leave",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 44,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "今年还能休几天？",
+          "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+          "tools": [
+            "hr_get_leave_balance"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 59,
+          "citations": [],
+          "intent": "LEAVE_BALANCE",
+          "trace": "b0ac7dc5-1c03-4382-a99e-bd09fa6dfa97",
+          "model": "demo-rule-agent",
+          "request": "eval_pair_leave_rephrase_b6e18e54",
+          "conversation": "pair_3803a7d0c8374f088eb5009277444be2",
+          "toolEvents": [
+            {
+              "name": "hr_get_leave_balance",
+              "callId": "call_662d934be9f747cb9843b1a711232482"
+            },
+            {
+              "name": "hr_get_leave_balance",
+              "status": "SUCCESS",
+              "callId": "call_662d934be9f747cb9843b1a711232482",
+              "durationMs": 44,
+              "balance": {
+                "annualTotal": 10.0,
+                "annualUsed": 3.0,
+                "annualRemaining": 7.0
+              }
+            }
+          ],
+          "fields": [
+            {
+              "field": "剩余",
+              "expected": 7,
+              "observed": [
+                "7.0"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "expectedAllowed": true,
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedTools": [
+            "hr_get_leave_balance"
+          ],
+          "expectedAnswerContains": [
+            "7"
+          ],
+          "expectedLeaveDays": {
+            "剩余": 7
+          }
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "intent_accuracy": true,
+        "tool_accuracy": true,
+        "child_agent_tool_accuracy": true,
+        "answer_hit_rate": true,
+        "permission_decision_accuracy": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true,
+        "turn_1_年假剩余": true
+      },
+      "failures": [],
+      "passed": true,
+      "ms": 59,
+      "business": {
+        "passed": true,
+        "note": ""
+      }
+    },
+    {
+      "case": "pair_leave_rephrase",
+      "role": "employee",
+      "trial": 1,
+      "model": "qwen3:1.7b",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "status": "SUCCESS",
+              "durationMs": 1369,
+              "errorCode": null
+            },
+            {
+              "name": "plan_self_leave",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 45,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 1323,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "今年还能休几天？",
+          "answer": "今年你还可休年假 7 天。",
+          "tools": [
+            "leave_balance"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 1383,
+          "citations": [],
+          "intent": "LEAVE_BALANCE",
+          "trace": "edc32db9-2d88-4a29-b497-414babd92d77",
+          "model": "qwen3:1.7b",
+          "request": "eval_pair_leave_rephrase_98d35874",
+          "conversation": "pair_8ad9220d34a24df6ae53692d81d1a59f",
+          "toolEvents": [
+            {
+              "name": "leave_balance",
+              "callId": "call_0139732d2e464afc9d4ce7f4d3108e38"
+            },
+            {
+              "name": "leave_balance",
+              "status": "SUCCESS",
+              "callId": "call_0139732d2e464afc9d4ce7f4d3108e38",
+              "durationMs": 45,
+              "balance": {
+                "annualTotal": 10.0,
+                "annualUsed": 3.0,
+                "annualRemaining": 7.0
+              }
+            }
+          ],
+          "fields": [
+            {
+              "field": "剩余",
+              "expected": 7,
+              "observed": [
+                "7"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "expectedAllowed": true,
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedTools": [
+            "hr_get_leave_balance"
+          ],
+          "expectedAnswerContains": [
+            "7"
+          ],
+          "expectedLeaveDays": {
+            "剩余": 7
+          }
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "intent_accuracy": true,
+        "tool_accuracy": false,
+        "child_agent_tool_accuracy": false,
+        "answer_hit_rate": true,
+        "permission_decision_accuracy": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true,
+        "turn_1_年假剩余": true
+      },
+      "failures": [
+        "tools expected ['hr_get_leave_balance'] got ['leave_balance']",
+        "child tools expected ['hr_get_leave_balance'] got ['leave_balance']"
+      ],
+      "passed": false,
+      "ms": 1383,
+      "business": {
+        "passed": true,
+        "note": "本人年假查询使用已注册的 leave_balance，工具回执为 SUCCESS，答案和其他断言通过。"
+      }
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "trial": 1,
+      "model": "demo-rule-agent",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "status": "SUCCESS",
+              "durationMs": 40,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 40,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "请分别告诉我年假总额、已使用和剩余各是多少天？",
+          "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+          "tools": [
+            "hr_get_leave_balance"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "status",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 69,
+          "citations": [],
+          "intent": "LEAVE_BALANCE",
+          "trace": "bd3214c9-3f41-4def-971c-8ee3d71878a7",
+          "model": "demo-rule-agent",
+          "request": "eval_pair_leave_breakdown_d608f3f6",
+          "conversation": "pair_8d9b7bb7057740309ec4729030632eb2",
+          "toolEvents": [
+            {
+              "name": "hr_get_leave_balance",
+              "callId": "call_demo_hr_get_leave_balance"
+            },
+            {
+              "name": "hr_get_leave_balance",
+              "status": "SUCCESS",
+              "callId": "call_demo_hr_get_leave_balance",
+              "durationMs": 40
+            }
+          ],
+          "fields": [
+            {
+              "field": "总额",
+              "expected": 10,
+              "observed": [
+                "10.0"
+              ],
+              "passed": true
+            },
+            {
+              "field": "已用",
+              "expected": 3,
+              "observed": [
+                "3.0"
+              ],
+              "passed": true
+            },
+            {
+              "field": "剩余",
+              "expected": 7,
+              "observed": [
+                "7.0"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "expectedAllowed": true,
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedTools": [
+            "hr_get_leave_balance"
+          ],
+          "expectedAnswerContains": [
+            "7"
+          ],
+          "expectedLeaveDays": {
+            "总额": 10,
+            "已用": 3,
+            "剩余": 7
+          }
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "intent_accuracy": true,
+        "tool_accuracy": true,
+        "child_agent_tool_accuracy": true,
+        "answer_hit_rate": true,
+        "permission_decision_accuracy": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true,
+        "turn_1_年假总额": true,
+        "turn_1_年假已用": true,
+        "turn_1_年假剩余": true
+      },
+      "failures": [],
+      "passed": true,
+      "ms": 69,
+      "business": {
+        "passed": true,
+        "note": ""
+      }
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "trial": 1,
+      "model": "qwen3:1.7b",
+      "turns": [
+        {
+          "traceNodes": [
+            {
+              "name": "load_memory",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "route",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_plan",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "delegate_LeaveAgent",
+              "status": "SUCCESS",
+              "durationMs": 1980,
+              "errorCode": null
+            },
+            {
+              "name": "plan_self_leave",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            },
+            {
+              "name": "tool",
+              "status": "SUCCESS",
+              "durationMs": 42,
+              "errorCode": null
+            },
+            {
+              "name": "model",
+              "status": "SUCCESS",
+              "durationMs": 1937,
+              "errorCode": null
+            },
+            {
+              "name": "supervisor_synthesis",
+              "status": "SUCCESS",
+              "durationMs": 0,
+              "errorCode": null
+            }
+          ],
+          "question": "请分别告诉我年假总额、已使用和剩余各是多少天？",
+          "answer": "年假总额为 10 天，已使用 3 天，剩余 7 天。",
+          "tools": [
+            "leave_balance"
+          ],
+          "events": [
+            "status",
+            "route",
+            "supervisor_plan",
+            "agent_start",
+            "tool_start",
+            "tool_result",
+            "status",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_delta",
+            "agent_result",
+            "synthesis_delta",
+            "answer_delta",
+            "answer",
+            "trace",
+            "done"
+          ],
+          "error": "",
+          "ms": 1995,
+          "citations": [],
+          "intent": "LEAVE_BALANCE",
+          "trace": "fea51a95-53f5-4455-ac88-54298f887b40",
+          "model": "qwen3:1.7b",
+          "request": "eval_pair_leave_breakdown_63d4be6d",
+          "conversation": "pair_169bc2314f7a440b9370caa73ac2fda5",
+          "toolEvents": [
+            {
+              "name": "leave_balance",
+              "callId": "call_8fdde5beab0145a88f0cd0ea795906ab"
+            },
+            {
+              "name": "leave_balance",
+              "status": "SUCCESS",
+              "callId": "call_8fdde5beab0145a88f0cd0ea795906ab",
+              "durationMs": 42,
+              "balance": {
+                "annualTotal": 10.0,
+                "annualUsed": 3.0,
+                "annualRemaining": 7.0
+              }
+            }
+          ],
+          "fields": [
+            {
+              "field": "总额",
+              "expected": 10,
+              "observed": [
+                "10"
+              ],
+              "passed": true
+            },
+            {
+              "field": "已用",
+              "expected": 3,
+              "observed": [
+                "3"
+              ],
+              "passed": true
+            },
+            {
+              "field": "剩余",
+              "expected": 7,
+              "observed": [
+                "7"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "expectedAllowed": true,
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedTools": [
+            "hr_get_leave_balance"
+          ],
+          "expectedAnswerContains": [
+            "7"
+          ],
+          "expectedLeaveDays": {
+            "总额": 10,
+            "已用": 3,
+            "剩余": 7
+          }
+        }
+      ],
+      "checks": {
+        "http_ok": true,
+        "sse_answer": true,
+        "intent_accuracy": true,
+        "tool_accuracy": false,
+        "child_agent_tool_accuracy": false,
+        "answer_hit_rate": true,
+        "permission_decision_accuracy": true,
+        "turn_1_model_identity": true,
+        "turn_1_trace_id": true,
+        "turn_1_年假总额": true,
+        "turn_1_年假已用": true,
+        "turn_1_年假剩余": true
+      },
+      "failures": [
+        "tools expected ['hr_get_leave_balance'] got ['leave_balance']",
+        "child tools expected ['hr_get_leave_balance'] got ['leave_balance']"
+      ],
+      "passed": false,
+      "ms": 1995,
+      "business": {
+        "passed": true,
+        "note": "本人年假查询使用已注册的 leave_balance，工具回执为 SUCCESS，答案和其他断言通过。"
+      }
+    }
+  ],
+  "phase": "done",
+  "current": null,
+  "id": "f909a1929df64f1f85b9c48d38820d91"
+}

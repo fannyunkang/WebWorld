@@ -22,3 +22,4 @@ live/leave-repair*
 reports/leave-repair/
 smoke-runs/*
 !smoke-runs/9953bd983f2d43cead82d6f6eec8f084/
+!smoke-runs/cd9d9109a55c4b5dad1776ff3ab09144/

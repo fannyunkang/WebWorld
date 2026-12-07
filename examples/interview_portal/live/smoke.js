@@ -7,6 +7,67 @@ const empty={
   bank:{planned:24,scope:'4 家企业、10 条材料补交与修正序列。'}
 };
 let timer;
+let repairKey;
+
+function passRate(rows){
+  const passed=rows.filter(r=>r.passed).length;
+  return rows.length ? passed+' / '+rows.length+'（'+(100*passed/rows.length).toFixed(1)+'%）' : '暂无判定';
+}
+
+async function repairColumn(report,title){
+  const keys=['direct','retrieval'], labels=['直接操作','检索辅助'];
+  const root='/smoke-runs/'+report.id+'/web/9005/';
+  const docs=await Promise.all(keys.map(key=>api(root+key+'/trajectory.json')));
+  if(!docs.every((doc,i)=>doc.task.id===9005 && doc.task.strategy===keys[i]))
+    throw Error('9005 轨迹与策略不匹配');
+  const divergence=alignTrajectory(...docs).find(row=>difference(row));
+  const column=node('article'), heading=node('div',null,'heading');
+  heading.append(node('h3',title),node('small',new Date(report.started).toLocaleString('zh-CN')));
+  const all=Object.values(report.projects).flatMap(project=>project.rows);
+  column.append(heading,node('small','批次 '+report.id),
+    node('p','三项目通过率　'+passRate(all)),node('p','网页通过率　'+passRate(report.projects.web.rows)),
+    node('p',divergence?'首次业务分歧 · '+divergence.label+'，'+difference(divergence):'首次业务分歧 · 无，两种策略的页面操作与评分一致','verdict'));
+  for(const [i,doc] of docs.entries()){
+    const actions=doc.steps.filter(s=>s.task_state.phase==='action');
+    const grade=doc.steps.find(s=>s.task_state.phase==='evaluation')?.execution_feedback;
+    const step=divergence ? divergence[keys[i]] : actions[0];
+    const block=node('div',null,'repair-action');
+    block.append(node('h4',labels[i]+' · '+actions.length+' 步 · 评分 '+(grade?.result?.score??'未评分')),
+      node('p',step?.label||'此侧没有对应步骤'),node('small','最终提交　'+(grade?.result?.submitted??'未提交')));
+    if(grade?.error)block.append(node('p',grade.error,'reason'));
+    if(Array.isArray(doc.retrieval_hits)){
+      const rounds=doc.retrieval_hits, hits=rounds[0]||[];
+      block.append(node('small','手册检索 '+rounds.length+' 次'+(hits.length?' · 首位 '+hits[0].document+'（'+hits[0].score+'）':'')));
+    }
+    if(step?.frames.after){
+      const fig=node('figure'), image=node('img');
+      image.alt=title+' · '+labels[i]+' · '+step.label;
+      image.src=root+keys[i]+'/'+encodeURIComponent(step.frames.after);
+      fig.append(image,node('figcaption',(divergence?divergence.label:'操作 1')+' 后实拍'));
+      block.append(fig);
+    }
+    column.append(block);
+  }
+  const link=node('a','逐步对照两种策略 →');
+  link.href='/live/web-test.html?task=9005&run=smoke-'+report.id;column.append(link);
+  return column;
+}
+
+async function drawRepair(current){
+  const {before,verified}=$('verse').dataset;
+  const key=current.state==='done' ? current.id : verified;
+  if(repairKey===key)return;
+  repairKey=key;
+  const target=$('verse-pair');
+  target.textContent='读取前后两批的轨迹与独立评分…';
+  try{
+    const get=id=>current.id===id?current:api('/smoke-runs/'+id+'/status.json');
+    const [baseline,sample]=await Promise.all([get(before),get(verified)]);
+    const after=current.state==='done' && current.started>=sample.started ? current : sample;
+    const columns=await Promise.all([repairColumn(baseline,'修复前'),repairColumn(after,'修复后')]);
+    if(key===repairKey)target.replaceChildren(...columns);
+  }catch(err){if(key===repairKey)target.textContent='无法读取对照证据 · '+err.message;}
+}
 function entry(key,r){
   const div=node('div',null,'row');
   div.append(node('b',(r.passed?'✓ ':'× ')+r.case),node('small',r.mode),node('p',r.label));
@@ -50,6 +111,7 @@ async function show(id){
   const report=await api('/smoke-runs/'+id+'/status.json');
   if(report.id!==id)throw Error('批次编号与报告不一致');
   draw(report);
+  drawRepair(report);
   if(report.state==='running')timer=setTimeout(()=>show(id).catch(fail),850);
 }
 function fail(err){$('error').textContent='加载失败 · '+err.message;$('start').disabled=false;}

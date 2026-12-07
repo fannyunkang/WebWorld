@@ -15,3 +15,13 @@ class DirectShelfTest(unittest.TestCase):
             labels = ["Short Stories", "History"] if query == "detective" else self.labels
             with self.assertRaises(NoMatch):
                 choose_visible(query, labels, None, [])
+
+    def test_poetic_forms_require_a_unique_menu_target(self):
+        for query in ("verse", "poems", "Poem shelf"):
+            hits = []
+            self.assertEqual(choose_visible(query, ["Music", "Poetry"], None, hits), "Poetry")
+            self.assertEqual(hits, [])
+        for labels in (["Poetry Criticism", "Poetry Collections"], ["Music", "History"]):
+            with self.assertRaises(NoMatch):
+                choose_visible("verse", labels, None, [])
+        self.assertEqual(choose_visible("verse", ["Verse", "Poetry"], None, []), "Verse")

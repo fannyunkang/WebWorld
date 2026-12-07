@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "trajectory_id": "b532a21713014c4089a3a17ef7abf401/bookstore/direct/9002",
+  "task": {
+    "id": 9002,
+    "goal": "Read the price of the first book on the detective stories shelf.",
+    "family": "bookstore",
+    "strategy": "direct"
+  },
+  "status": "passed",
+  "browser": "158.0.8127.89",
+  "playwright_version": "1.63.0",
+  "source": [
+    "episode.json",
+    "trace.zip",
+    "eval_result.json"
+  ],
+  "converted_at": "2026-12-07T14:59:01.166233+00:00",
+  "steps": [
+    {
+      "index": 0,
+      "label": "观察初始页面",
+      "task_state": {
+        "phase": "observe",
+        "status": "succeeded",
+        "url_before": "about:blank",
+        "url_after": "http://127.0.0.1:59409/book-snapshot/index.html"
+      },
+      "page_elements": [],
+      "action": {
+        "type": "goto",
+        "primary_call_id": "call@44",
+        "parameters": {
+          "url": "http://127.0.0.1:59409/book-snapshot/index.html",
+          "waitUntil": "domcontentloaded",
+          "timeout": 30000
+        },
+        "calls": [
+          {
+            "id": "call@44",
+            "method": "goto",
+            "parameters": {
+              "url": "http://127.0.0.1:59409/book-snapshot/index.html",
+              "waitUntil": "domcontentloaded",
+              "timeout": 30000
+            },
+            "start_ms": 2236.757,
+            "end_ms": 2348.947,
+            "result": {
+              "response": "<Response>"
+            },
+            "error": null,
+            "timestamp": "2026-12-07T14:59:00.156938+00:00",
+            "url_before": "about:blank",
+            "url_after": "http://127.0.0.1:59409/book-snapshot/index.html"
+          },
+          {
+            "id": "call@46",
+            "method": "evaluateExpression",
+            "parameters": {
+              "expression": "() => {\n                    const menu = document.querySelector('.side_categories');\n                    return menu && menu.getClientRects().length > 0 &&\n                           getComputedStyle(menu).visibility === 'visible';\n                }",
+              "arg": null
+            },
+            "start_ms": 2368.987,
+            "end_ms": 2375.842,
+            "result": true,
+            "error": null,
+            "timestamp": "2026-12-07T14:59:00.289168+00:00",
+            "url_before": "http://127.0.0.1:59409/book-snapshot/index.html",
+            "url_after": "http://127.0.0.1:59409/book-snapshot/index.html"
+          }
+        ]
+      },
+      "execution_feedback": {
+        "status": "succeeded",
+        "duration_ms": 139,
+        "result": null,
+        "error": null
+      },
+      "frames": {
+        "before": null,
+        "after": "00.jpg"
+      }
+    },
+    {
+      "index": 1,
+      "label": "打开分类 Mystery",
+      "task_state": {
+        "phase": "action",
+        "status": "succeeded",
+        "url_before": "http://127.0.0.1:59409/book-snapshot/index.html",
+        "url_after": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html"
+      },
+      "page_elements": [
+        {
+          "call_id": "call@52",
+          "selector": ".side_categories a"
+        },
+        {
+          "call_id": "call@54",
+          "selector": ".side_categories >> internal:role=link[name=\"Mystery\"s]",
+          "tag": "a",
+          "attributes": {
+            "href": "catalogue/category/books/mystery_3/index.html"
+          },
+          "text": "↵ ↵ …"
+        }
+      ],
+      "action": {
+        "type": "click",
+        "primary_call_id": "call@54",
+        "parameters": {
+          "selector": ".side_categories >> internal:role=link[name=\"Mystery\"s]",
+          "strict": true,
+          "timeout": 6500
+        },
+        "calls": [
+          {
+            "id": "call@52",
+            "method": "evalOnSelectorAll",
+            "parameters": {
+              "selector": ".side_categories a",
+              "expression": "ee => ee.map(e => e.innerText)",
+              "arg": null
+            },
+            "start_ms": 2467.827,
+            "end_ms": 2489.053,
+            "result": [
+              "Books",
+              "Travel",
+              "Mystery",
+              "Historical Fiction",
+              "Sequential Art",
+              "Classics",
+              "Philosophy",
+              "Romance",
+              "Womens Fiction",
+              "Fiction",
+              "Childrens",
+              "Religion"
+            ],
+            "error": null,
+            "timestamp": "2026-12-07T14:59:00.388008+00:00",
+            "url_before": "http://127.0.0.1:59409/book-snapshot/index.html",
+            "url_after": "http://127.0.0.1:59409/book-snapshot/index.html"
+          },
+          {
+            "id": "call@54",
+            "method": "click",
+            "parameters": {
+              "selector": ".side_categories >> internal:role=link[name=\"Mystery\"s]",
+              "strict": true,
+              "timeout": 6500
+            },
+            "start_ms": 2494.079,
+            "end_ms": 2599.205,
+            "result": null,
+            "error": null,
+            "timestamp": "2026-12-07T14:59:00.414260+00:00",
+            "url_before": "http://127.0.0.1:59409/book-snapshot/index.html",
+            "matched": {
+              "tag": "a",
+              "attributes": {
+                "href": "catalogue/category/books/mystery_3/index.html"
+              },
+              "text": "↵ ↵ …"
+            },
+            "url_action": "http://127.0.0.1:59409/book-snapshot/index.html",
+            "url_after": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html"
+          }
+        ]
+      },
+      "execution_feedback": {
+        "status": "succeeded",
+        "duration_ms": 131,
+        "result": null,
+        "error": null
+      },
+      "frames": {
+        "before": "00.jpg",
+        "after": "01.jpg"
+      }
+    },
+    {
+      "index": 2,
+      "label": "读取页面并提交 price",
+      "task_state": {
+        "phase": "action",
+        "status": "succeeded",
+        "url_before": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html",
+        "url_after": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html"
+      },
+      "page_elements": [
+        {
+          "call_id": "call@62",
+          "selector": "article.product_pod >> nth=0 >> .price_color",
+          "tag": "p",
+          "attributes": {
+            "class": "price_color"
+          },
+          "text": "£47.82"
+        }
+      ],
+      "action": {
+        "type": "innerText",
+        "primary_call_id": "call@62",
+        "parameters": {
+          "selector": "article.product_pod >> nth=0 >> .price_color",
+          "strict": true,
+          "timeout": 6500
+        },
+        "calls": [
+          {
+            "id": "call@62",
+            "method": "innerText",
+            "parameters": {
+              "selector": "article.product_pod >> nth=0 >> .price_color",
+              "strict": true,
+              "timeout": 6500
+            },
+            "start_ms": 2707.344,
+            "end_ms": 2725.328,
+            "result": "£47.82",
+            "error": null,
+            "timestamp": "2026-12-07T14:59:00.627525+00:00",
+            "url_before": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html",
+            "matched": {
+              "tag": "p",
+              "attributes": {
+                "class": "price_color"
+              },
+              "text": "£47.82"
+            },
+            "url_after": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html"
+          }
+        ]
+      },
+      "execution_feedback": {
+        "status": "succeeded",
+        "duration_ms": 24,
+        "result": "47.82",
+        "error": null
+      },
+      "frames": {
+        "before": "01.jpg",
+        "after": "02.jpg"
+      }
+    },
+    {
+      "index": 3,
+      "label": "独立任务验收",
+      "task_state": {
+        "phase": "evaluation",
+        "status": "passed",
+        "url_before": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html",
+        "url_after": "http://127.0.0.1:59409/book-snapshot/catalogue/category/books/mystery_3/index.html"
+      },
+      "page_elements": [],
+      "action": {
+        "type": "evaluate",
+        "primary_call_id": null,
+        "parameters": {
+          "task_id": 9002
+        },
+        "calls": []
+      },
+      "execution_feedback": {
+        "status": "passed",
+        "duration_ms": null,
+        "result": {
+          "submitted": "47.82",
+          "expected": "47.82",
+          "score": 1.0
+        },
+        "error": null
+      },
+      "frames": {
+        "before": "02.jpg",
+        "after": "02.jpg"
+      }
+    }
+  ]
+}

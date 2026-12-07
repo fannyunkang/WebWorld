@@ -1,0 +1,437 @@
+{
+  "id": "cd9d9109a55c4b5dad1776ff3ab09144",
+  "started": "2026-12-07T14:58:28.469060+00:00",
+  "state": "done",
+  "projects": {
+    "hr": {
+      "planned": 12,
+      "scope": "薪酬双角色、年假三种问法、同会话追问；规则和 Qwen 各运行一次。",
+      "current": "",
+      "state": "done",
+      "rows": [
+        {
+          "case": "payroll_policy_hr",
+          "label": "薪酬调整材料管理规范",
+          "mode": "hr · demo-rule-agent",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=892c2dba43c14208adb2278a84357c55&case=payroll_policy_hr&model=demo-rule-agent"
+        },
+        {
+          "case": "payroll_policy_hr",
+          "label": "薪酬调整材料管理规范",
+          "mode": "hr · qwen3:1.7b",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=892c2dba43c14208adb2278a84357c55&case=payroll_policy_hr&model=qwen3%3A1.7b"
+        },
+        {
+          "case": "payroll_policy_employee",
+          "label": "薪酬调整材料管理规范",
+          "mode": "employee · demo-rule-agent",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=892c2dba43c14208adb2278a84357c55&case=payroll_policy_employee&model=demo-rule-agent"
+        },
+        {
+          "case": "payroll_policy_employee",
+          "label": "薪酬调整材料管理规范",
+          "mode": "employee · qwen3:1.7b",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=892c2dba43c14208adb2278a84357c55&case=payroll_policy_employee&model=qwen3%3A1.7b"
+        },
+        {
+          "case": "business_structured_leave_001",
+          "label": "我还有多少年假？",
+          "mode": "employee · demo-rule-agent",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=f909a1929df64f1f85b9c48d38820d91&case=business_structured_leave_001&model=demo-rule-agent"
+        },
+        {
+          "case": "business_structured_leave_001",
+          "label": "我还有多少年假？",
+          "mode": "employee · qwen3:1.7b",
+          "passed": true,
+          "reasons": [],
+          "strict": false,
+          "strictReasons": [
+            "tools expected ['hr_get_leave_balance'] got ['leave_balance']",
+            "child tools expected ['hr_get_leave_balance'] got ['leave_balance']"
+          ],
+          "note": "本人年假查询使用已注册的 leave_balance，工具回执为 SUCCESS，答案和其他断言通过。",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=f909a1929df64f1f85b9c48d38820d91&case=business_structured_leave_001&model=qwen3%3A1.7b"
+        },
+        {
+          "case": "pair_leave_rephrase",
+          "label": "今年还能休几天？",
+          "mode": "employee · demo-rule-agent",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=f909a1929df64f1f85b9c48d38820d91&case=pair_leave_rephrase&model=demo-rule-agent"
+        },
+        {
+          "case": "pair_leave_rephrase",
+          "label": "今年还能休几天？",
+          "mode": "employee · qwen3:1.7b",
+          "passed": true,
+          "reasons": [],
+          "strict": false,
+          "strictReasons": [
+            "tools expected ['hr_get_leave_balance'] got ['leave_balance']",
+            "child tools expected ['hr_get_leave_balance'] got ['leave_balance']"
+          ],
+          "note": "本人年假查询使用已注册的 leave_balance，工具回执为 SUCCESS，答案和其他断言通过。",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=f909a1929df64f1f85b9c48d38820d91&case=pair_leave_rephrase&model=qwen3%3A1.7b"
+        },
+        {
+          "case": "pair_leave_breakdown",
+          "label": "请分别告诉我年假总额、已使用和剩余各是多少天？",
+          "mode": "employee · demo-rule-agent",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=f909a1929df64f1f85b9c48d38820d91&case=pair_leave_breakdown&model=demo-rule-agent"
+        },
+        {
+          "case": "pair_leave_breakdown",
+          "label": "请分别告诉我年假总额、已使用和剩余各是多少天？",
+          "mode": "employee · qwen3:1.7b",
+          "passed": true,
+          "reasons": [],
+          "strict": false,
+          "strictReasons": [
+            "tools expected ['hr_get_leave_balance'] got ['leave_balance']",
+            "child tools expected ['hr_get_leave_balance'] got ['leave_balance']"
+          ],
+          "note": "本人年假查询使用已注册的 leave_balance，工具回执为 SUCCESS，答案和其他断言通过。",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=f909a1929df64f1f85b9c48d38820d91&case=pair_leave_breakdown&model=qwen3%3A1.7b"
+        },
+        {
+          "case": "business_memory_leave_001",
+          "label": "我还有多少年假？ → 那我已经用了多少？",
+          "mode": "employee · demo-rule-agent",
+          "passed": true,
+          "reasons": [],
+          "strict": true,
+          "strictReasons": [],
+          "note": "",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=26b6ef2055874da2a2b917276b8f27c4&case=business_memory_leave_001&model=demo-rule-agent"
+        },
+        {
+          "case": "business_memory_leave_001",
+          "label": "我还有多少年假？ → 那我已经用了多少？",
+          "mode": "employee · qwen3:1.7b",
+          "passed": true,
+          "reasons": [],
+          "strict": false,
+          "strictReasons": [
+            "turn_1_tools expected ['hr_get_leave_balance'] got ['leave_balance']",
+            "turn_1_child tools expected ['hr_get_leave_balance'] got ['leave_balance']"
+          ],
+          "note": "本人年假查询使用已注册的 leave_balance，工具回执为 SUCCESS，答案和其他断言通过。",
+          "link": "/live/test-process.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&run=26b6ef2055874da2a2b917276b8f27c4&case=business_memory_leave_001&model=qwen3%3A1.7b"
+        }
+      ],
+      "errors": []
+    },
+    "web": {
+      "planned": 6,
+      "scope": "9001 书名、9002 价格、9005 书架别名；直接操作与检索辅助各运行一次。",
+      "current": "",
+      "state": "done",
+      "rows": [
+        {
+          "case": "9001",
+          "label": "Read the first listed title on the Travel shelf.",
+          "mode": "直接操作",
+          "passed": true,
+          "reasons": [],
+          "steps": 2,
+          "answer": "It's Only the Himalayas",
+          "sourceRun": "56c3e20f84c943c9b4f35ee2181f42f7",
+          "link": "/live/web-test.html?task=9001&run=smoke-cd9d9109a55c4b5dad1776ff3ab09144"
+        },
+        {
+          "case": "9001",
+          "label": "Read the first listed title on the Travel shelf.",
+          "mode": "检索辅助",
+          "passed": true,
+          "reasons": [],
+          "steps": 2,
+          "answer": "It's Only the Himalayas",
+          "sourceRun": "56c3e20f84c943c9b4f35ee2181f42f7",
+          "link": "/live/web-test.html?task=9001&run=smoke-cd9d9109a55c4b5dad1776ff3ab09144"
+        },
+        {
+          "case": "9002",
+          "label": "Read the price of the first book on the detective stories shelf.",
+          "mode": "直接操作",
+          "passed": true,
+          "reasons": [],
+          "steps": 2,
+          "answer": "47.82",
+          "sourceRun": "b532a21713014c4089a3a17ef7abf401",
+          "link": "/live/web-test.html?task=9002&run=smoke-cd9d9109a55c4b5dad1776ff3ab09144"
+        },
+        {
+          "case": "9002",
+          "label": "Read the price of the first book on the detective stories shelf.",
+          "mode": "检索辅助",
+          "passed": true,
+          "reasons": [],
+          "steps": 2,
+          "answer": "47.82",
+          "sourceRun": "b532a21713014c4089a3a17ef7abf401",
+          "link": "/live/web-test.html?task=9002&run=smoke-cd9d9109a55c4b5dad1776ff3ab09144"
+        },
+        {
+          "case": "9005",
+          "label": "Read the first listed title on the verse shelf.",
+          "mode": "直接操作",
+          "passed": true,
+          "reasons": [],
+          "steps": 2,
+          "answer": "A Light in the Attic",
+          "sourceRun": "077c6590f57246f6be6b06f0a9d0794b",
+          "link": "/live/web-test.html?task=9005&run=smoke-cd9d9109a55c4b5dad1776ff3ab09144"
+        },
+        {
+          "case": "9005",
+          "label": "Read the first listed title on the verse shelf.",
+          "mode": "检索辅助",
+          "passed": true,
+          "reasons": [],
+          "steps": 2,
+          "answer": "A Light in the Attic",
+          "sourceRun": "077c6590f57246f6be6b06f0a9d0794b",
+          "link": "/live/web-test.html?task=9005&run=smoke-cd9d9109a55c4b5dad1776ff3ab09144"
+        }
+      ],
+      "errors": []
+    },
+    "bank": {
+      "planned": 24,
+      "scope": "4 家企业的 10 条补件序列，核对收退、原因、双产品变化和条款。",
+      "current": "",
+      "state": "done",
+      "rows": [
+        {
+          "case": "A01 / 1",
+          "label": "主体不符 · 回款流水",
+          "mode": "杭州星河精密制造有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=A01&step=1#acceptance"
+        },
+        {
+          "case": "A01 / 2",
+          "label": "缺签章 · 回款流水",
+          "mode": "杭州星河精密制造有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=A01&step=2#acceptance"
+        },
+        {
+          "case": "A01 / 3",
+          "label": "修正补交 · 回款流水",
+          "mode": "杭州星河精密制造有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=A01&step=3#acceptance"
+        },
+        {
+          "case": "A01 / 4",
+          "label": "有效材料重复补交 · 回款流水",
+          "mode": "杭州星河精密制造有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=A01&step=4#acceptance"
+        },
+        {
+          "case": "A01 / 5",
+          "label": "已接收后提交错主体 · 回款流水",
+          "mode": "杭州星河精密制造有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=A01&step=5#acceptance"
+        },
+        {
+          "case": "A02 / 1",
+          "label": "字段无效 · 质押登记查询回执",
+          "mode": "杭州星河精密制造有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=A02&step=1#acceptance"
+        },
+        {
+          "case": "A02 / 2",
+          "label": "修正补交 · 质押登记查询回执",
+          "mode": "杭州星河精密制造有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=A02&step=2#acceptance"
+        },
+        {
+          "case": "B01 / 1",
+          "label": "字段无效 · 保证金来源说明",
+          "mode": "宁波海联供应链有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=B01&step=1#acceptance"
+        },
+        {
+          "case": "B01 / 2",
+          "label": "字段无效 · 保证金来源说明",
+          "mode": "宁波海联供应链有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=B01&step=2#acceptance"
+        },
+        {
+          "case": "B01 / 3",
+          "label": "修正补交 · 保证金来源说明",
+          "mode": "宁波海联供应链有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=B01&step=3#acceptance"
+        },
+        {
+          "case": "B02 / 1",
+          "label": "复合缺陷 · 物流／验收单据",
+          "mode": "宁波海联供应链有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=B02&step=1#acceptance"
+        },
+        {
+          "case": "B02 / 2",
+          "label": "仍待修正 · 物流／验收单据",
+          "mode": "宁波海联供应链有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=B02&step=2#acceptance"
+        },
+        {
+          "case": "B02 / 3",
+          "label": "修正补交 · 物流／验收单据",
+          "mode": "宁波海联供应链有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=B02&step=3#acceptance"
+        },
+        {
+          "case": "C01 / 1",
+          "label": "缺签章 · 销售／采购合同",
+          "mode": "成都启明电子科技有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=C01&step=1#acceptance"
+        },
+        {
+          "case": "C01 / 2",
+          "label": "修正补交 · 销售／采购合同",
+          "mode": "成都启明电子科技有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=C01&step=2#acceptance"
+        },
+        {
+          "case": "C02 / 1",
+          "label": "字段无效 · 交易发票",
+          "mode": "成都启明电子科技有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=C02&step=1#acceptance"
+        },
+        {
+          "case": "C02 / 2",
+          "label": "字段无效 · 交易发票",
+          "mode": "成都启明电子科技有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=C02&step=2#acceptance"
+        },
+        {
+          "case": "C02 / 3",
+          "label": "修正补交 · 交易发票",
+          "mode": "成都启明电子科技有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=C02&step=3#acceptance"
+        },
+        {
+          "case": "D01 / 1",
+          "label": "字段无效 · 保证责任条款",
+          "mode": "苏州绿能环保工程有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=D01&step=1#acceptance"
+        },
+        {
+          "case": "D01 / 2",
+          "label": "修正补交 · 保证责任条款",
+          "mode": "苏州绿能环保工程有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=D01&step=2#acceptance"
+        },
+        {
+          "case": "D02 / 1",
+          "label": "字段无效 · 采购订单",
+          "mode": "苏州绿能环保工程有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=D02&step=1#acceptance"
+        },
+        {
+          "case": "D02 / 2",
+          "label": "修正补交 · 采购订单",
+          "mode": "苏州绿能环保工程有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=D02&step=2#acceptance"
+        },
+        {
+          "case": "D03 / 1",
+          "label": "首次有效提交 · 保证金来源说明",
+          "mode": "苏州绿能环保工程有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=D03&step=1#acceptance"
+        },
+        {
+          "case": "B03 / 1",
+          "label": "首次有效提交 · 采购订单",
+          "mode": "宁波海联供应链有限公司",
+          "passed": true,
+          "reasons": [],
+          "link": "/live/bank.html?smoke=cd9d9109a55c4b5dad1776ff3ab09144&case=B03&step=1#acceptance"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "finished": "2026-12-07T14:59:06.304568+00:00"
+}

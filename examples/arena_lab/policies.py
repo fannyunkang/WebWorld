@@ -36,6 +36,9 @@ def choose_visible(query, labels, index, log, measure=None):
     # Normalize subject vocabulary, then require an unambiguous visible label.
     subjects = {"detective": "mystery", "whodunit": "mystery", "whodunits": "mystery",
                 "mysteries": "mystery"}
+    if index is None:
+        # Direct navigation grounds genre vocabulary in the current menu only.
+        subjects.update(dict.fromkeys(("verse", "poem", "poems"), "poetry"))
     def genre_tokens(tokens):
         return {subjects.get(word, word) for word in tokens
                 if word not in {"book", "books", "story", "stories", "shelf"}}

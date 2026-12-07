@@ -1,0 +1,2093 @@
+{
+  "utc": "2026-12-07T14:59:06.271264+00:00",
+  "version": "bank-intake-v1",
+  "labelHash": "881c030a86326b635482950dfa7f62ea822a18161145f63e29f6823bf160389c",
+  "mode": "HTTP",
+  "cases": 10,
+  "summary": {
+    "TP": 11,
+    "TN": 13,
+    "FP": 0,
+    "FN": 0,
+    "invalid": 13,
+    "valid": 11,
+    "FAR": 0.0,
+    "FRR": 0.0,
+    "passed": 24,
+    "total": 24
+  },
+  "rows": [
+    {
+      "case": "A01",
+      "step": 1,
+      "company": "CUST-1001",
+      "companyName": "杭州星河精密制造有限公司",
+      "scenario": "主体不符",
+      "receipt": {
+        "type": "collection",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "source": "现场补交",
+        "issues": [
+          "材料主体与当前企业不一致"
+        ]
+      },
+      "document": {
+        "type": "collection",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "signed": true
+      },
+      "docName": "回款流水",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "主体"
+      ],
+      "issues": [
+        "材料主体与当前企业不一致"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-SCF-001 状态": true,
+        "PROD-SCF-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract",
+            "aging"
+          ],
+          "after": [
+            "contract",
+            "aging"
+          ],
+          "expectedBefore": [
+            "aging",
+            "contract"
+          ],
+          "expectedAfter": [
+            "aging",
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-SCF-001",
+          "title": "应收账款质押/保理融资",
+          "before": [
+            "aging"
+          ],
+          "after": [
+            "aging"
+          ],
+          "expectedBefore": [
+            "aging"
+          ],
+          "expectedAfter": [
+            "aging"
+          ],
+          "source": "供应链金融产品手册",
+          "clause": "适用于客户向优质核心企业销售形成稳定应收账款的场景。重点关注应收账款真实性、确权情况、账龄结构、核心买方信用、历史回款表现、是否存在争议或重复质押。可用于缓解账期拉长导致的现金流压力。",
+          "expectedQuote": "确权情况、账龄结构、核心买方信用、历史回款表现"
+        }
+      ]
+    },
+    {
+      "case": "A01",
+      "step": 2,
+      "company": "CUST-1001",
+      "companyName": "杭州星河精密制造有限公司",
+      "scenario": "缺签章",
+      "receipt": {
+        "type": "collection",
+        "signed": false,
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "source": "现场补交",
+        "issues": [
+          "缺少签章或确认记录"
+        ]
+      },
+      "document": {
+        "type": "collection",
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "signed": false
+      },
+      "docName": "回款流水",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "签章"
+      ],
+      "issues": [
+        "缺少签章或确认记录"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-SCF-001 状态": true,
+        "PROD-SCF-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract",
+            "aging"
+          ],
+          "after": [
+            "contract",
+            "aging"
+          ],
+          "expectedBefore": [
+            "aging",
+            "contract"
+          ],
+          "expectedAfter": [
+            "aging",
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-SCF-001",
+          "title": "应收账款质押/保理融资",
+          "before": [
+            "aging"
+          ],
+          "after": [
+            "aging"
+          ],
+          "expectedBefore": [
+            "aging"
+          ],
+          "expectedAfter": [
+            "aging"
+          ],
+          "source": "供应链金融产品手册",
+          "clause": "适用于客户向优质核心企业销售形成稳定应收账款的场景。重点关注应收账款真实性、确权情况、账龄结构、核心买方信用、历史回款表现、是否存在争议或重复质押。可用于缓解账期拉长导致的现金流压力。",
+          "expectedQuote": "确权情况、账龄结构、核心买方信用、历史回款表现"
+        }
+      ]
+    },
+    {
+      "case": "A01",
+      "step": 3,
+      "company": "CUST-1001",
+      "companyName": "杭州星河精密制造有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "collection",
+        "signed": true,
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "collection",
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "signed": true
+      },
+      "docName": "回款流水",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-SCF-001 状态": true,
+        "PROD-SCF-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract",
+            "aging"
+          ],
+          "after": [
+            "contract",
+            "aging",
+            "collection"
+          ],
+          "expectedBefore": [
+            "aging",
+            "contract"
+          ],
+          "expectedAfter": [
+            "aging",
+            "collection",
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-SCF-001",
+          "title": "应收账款质押/保理融资",
+          "before": [
+            "aging"
+          ],
+          "after": [
+            "aging",
+            "collection"
+          ],
+          "expectedBefore": [
+            "aging"
+          ],
+          "expectedAfter": [
+            "aging",
+            "collection"
+          ],
+          "source": "供应链金融产品手册",
+          "clause": "适用于客户向优质核心企业销售形成稳定应收账款的场景。重点关注应收账款真实性、确权情况、账龄结构、核心买方信用、历史回款表现、是否存在争议或重复质押。可用于缓解账期拉长导致的现金流压力。",
+          "expectedQuote": "确权情况、账龄结构、核心买方信用、历史回款表现"
+        }
+      ]
+    },
+    {
+      "case": "A01",
+      "step": 4,
+      "company": "CUST-1001",
+      "companyName": "杭州星河精密制造有限公司",
+      "scenario": "有效材料重复补交",
+      "receipt": {
+        "type": "collection",
+        "signed": true,
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "collection",
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "signed": true
+      },
+      "docName": "回款流水",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-SCF-001 状态": true,
+        "PROD-SCF-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract",
+            "aging",
+            "collection"
+          ],
+          "after": [
+            "contract",
+            "aging",
+            "collection"
+          ],
+          "expectedBefore": [
+            "aging",
+            "collection",
+            "contract"
+          ],
+          "expectedAfter": [
+            "aging",
+            "collection",
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-SCF-001",
+          "title": "应收账款质押/保理融资",
+          "before": [
+            "aging",
+            "collection"
+          ],
+          "after": [
+            "aging",
+            "collection"
+          ],
+          "expectedBefore": [
+            "aging",
+            "collection"
+          ],
+          "expectedAfter": [
+            "aging",
+            "collection"
+          ],
+          "source": "供应链金融产品手册",
+          "clause": "适用于客户向优质核心企业销售形成稳定应收账款的场景。重点关注应收账款真实性、确权情况、账龄结构、核心买方信用、历史回款表现、是否存在争议或重复质押。可用于缓解账期拉长导致的现金流压力。",
+          "expectedQuote": "确权情况、账龄结构、核心买方信用、历史回款表现"
+        }
+      ]
+    },
+    {
+      "case": "A01",
+      "step": 5,
+      "company": "CUST-1001",
+      "companyName": "杭州星河精密制造有限公司",
+      "scenario": "已接收后提交错主体",
+      "receipt": {
+        "type": "collection",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "source": "现场补交",
+        "issues": [
+          "材料主体与当前企业不一致"
+        ]
+      },
+      "document": {
+        "type": "collection",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-A01",
+        "value": "48",
+        "signed": true
+      },
+      "docName": "回款流水",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "主体"
+      ],
+      "issues": [
+        "材料主体与当前企业不一致"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-SCF-001 状态": true,
+        "PROD-SCF-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract",
+            "aging",
+            "collection"
+          ],
+          "after": [
+            "contract",
+            "aging",
+            "collection"
+          ],
+          "expectedBefore": [
+            "aging",
+            "collection",
+            "contract"
+          ],
+          "expectedAfter": [
+            "aging",
+            "collection",
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-SCF-001",
+          "title": "应收账款质押/保理融资",
+          "before": [
+            "aging",
+            "collection"
+          ],
+          "after": [
+            "aging",
+            "collection"
+          ],
+          "expectedBefore": [
+            "aging",
+            "collection"
+          ],
+          "expectedAfter": [
+            "aging",
+            "collection"
+          ],
+          "source": "供应链金融产品手册",
+          "clause": "适用于客户向优质核心企业销售形成稳定应收账款的场景。重点关注应收账款真实性、确权情况、账龄结构、核心买方信用、历史回款表现、是否存在争议或重复质押。可用于缓解账期拉长导致的现金流压力。",
+          "expectedQuote": "确权情况、账龄结构、核心买方信用、历史回款表现"
+        }
+      ]
+    },
+    {
+      "case": "A02",
+      "step": 1,
+      "company": "CUST-1001",
+      "companyName": "杭州星河精密制造有限公司",
+      "scenario": "字段无效",
+      "receipt": {
+        "type": "pledge",
+        "signed": true,
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A02",
+        "value": "!",
+        "source": "现场补交",
+        "issues": [
+          "请核对查询登记编号的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "pledge",
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A02",
+        "value": "!",
+        "signed": true
+      },
+      "docName": "质押登记查询回执",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "字段"
+      ],
+      "issues": [
+        "请核对查询登记编号的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-SCF-001 状态": true,
+        "PROD-SCF-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract",
+            "aging"
+          ],
+          "after": [
+            "contract",
+            "aging"
+          ],
+          "expectedBefore": [
+            "aging",
+            "contract"
+          ],
+          "expectedAfter": [
+            "aging",
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-SCF-001",
+          "title": "应收账款质押/保理融资",
+          "before": [
+            "aging"
+          ],
+          "after": [
+            "aging"
+          ],
+          "expectedBefore": [
+            "aging"
+          ],
+          "expectedAfter": [
+            "aging"
+          ],
+          "source": "供应链金融产品手册",
+          "clause": "适用于客户向优质核心企业销售形成稳定应收账款的场景。重点关注应收账款真实性、确权情况、账龄结构、核心买方信用、历史回款表现、是否存在争议或重复质押。可用于缓解账期拉长导致的现金流压力。",
+          "expectedQuote": "确权情况、账龄结构、核心买方信用、历史回款表现"
+        }
+      ]
+    },
+    {
+      "case": "A02",
+      "step": 2,
+      "company": "CUST-1001",
+      "companyName": "杭州星河精密制造有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "pledge",
+        "signed": true,
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A02",
+        "value": "REG-2026-014",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "pledge",
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-A02",
+        "value": "REG-2026-014",
+        "signed": true
+      },
+      "docName": "质押登记查询回执",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-SCF-001 状态": true,
+        "PROD-SCF-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract",
+            "aging"
+          ],
+          "after": [
+            "contract",
+            "aging"
+          ],
+          "expectedBefore": [
+            "aging",
+            "contract"
+          ],
+          "expectedAfter": [
+            "aging",
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-SCF-001",
+          "title": "应收账款质押/保理融资",
+          "before": [
+            "aging"
+          ],
+          "after": [
+            "aging",
+            "pledge"
+          ],
+          "expectedBefore": [
+            "aging"
+          ],
+          "expectedAfter": [
+            "aging",
+            "pledge"
+          ],
+          "source": "供应链金融产品手册",
+          "clause": "适用于客户向优质核心企业销售形成稳定应收账款的场景。重点关注应收账款真实性、确权情况、账龄结构、核心买方信用、历史回款表现、是否存在争议或重复质押。可用于缓解账期拉长导致的现金流压力。",
+          "expectedQuote": "确权情况、账龄结构、核心买方信用、历史回款表现"
+        }
+      ]
+    },
+    {
+      "case": "B01",
+      "step": 1,
+      "company": "CUST-1002",
+      "companyName": "宁波海联供应链有限公司",
+      "scenario": "字段无效",
+      "receipt": {
+        "type": "deposit",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B01",
+        "value": "101",
+        "source": "现场补交",
+        "issues": [
+          "请核对保证金比例（%）的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "deposit",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B01",
+        "value": "101",
+        "signed": true
+      },
+      "docName": "保证金来源说明",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "字段"
+      ],
+      "issues": [
+        "请核对保证金比例（%）的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "contract",
+            "invoice"
+          ],
+          "after": [
+            "contract",
+            "invoice"
+          ],
+          "expectedBefore": [
+            "contract",
+            "invoice"
+          ],
+          "expectedAfter": [
+            "contract",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "B01",
+      "step": 2,
+      "company": "CUST-1002",
+      "companyName": "宁波海联供应链有限公司",
+      "scenario": "字段无效",
+      "receipt": {
+        "type": "deposit",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B01",
+        "value": "0",
+        "source": "现场补交",
+        "issues": [
+          "请核对保证金比例（%）的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "deposit",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B01",
+        "value": "0",
+        "signed": true
+      },
+      "docName": "保证金来源说明",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "字段"
+      ],
+      "issues": [
+        "请核对保证金比例（%）的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "contract",
+            "invoice"
+          ],
+          "after": [
+            "contract",
+            "invoice"
+          ],
+          "expectedBefore": [
+            "contract",
+            "invoice"
+          ],
+          "expectedAfter": [
+            "contract",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "B01",
+      "step": 3,
+      "company": "CUST-1002",
+      "companyName": "宁波海联供应链有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "deposit",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B01",
+        "value": "100",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "deposit",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B01",
+        "value": "100",
+        "signed": true
+      },
+      "docName": "保证金来源说明",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "contract",
+            "invoice"
+          ],
+          "after": [
+            "contract",
+            "invoice",
+            "deposit"
+          ],
+          "expectedBefore": [
+            "contract",
+            "invoice"
+          ],
+          "expectedAfter": [
+            "contract",
+            "deposit",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "B02",
+      "step": 1,
+      "company": "CUST-1002",
+      "companyName": "宁波海联供应链有限公司",
+      "scenario": "复合缺陷",
+      "receipt": {
+        "type": "delivery",
+        "signed": false,
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-B02",
+        "value": "1.5",
+        "source": "现场补交",
+        "issues": [
+          "材料主体与当前企业不一致",
+          "缺少签章或确认记录",
+          "请核对签收批次数的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "delivery",
+        "owner": "杭州星河精密制造有限公司",
+        "number": "TEST-B02",
+        "value": "1.5",
+        "signed": false
+      },
+      "docName": "物流／验收单据",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "主体",
+        "签章",
+        "字段"
+      ],
+      "issues": [
+        "材料主体与当前企业不一致",
+        "缺少签章或确认记录",
+        "请核对签收批次数的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "contract",
+            "invoice"
+          ],
+          "after": [
+            "contract",
+            "invoice"
+          ],
+          "expectedBefore": [
+            "contract",
+            "invoice"
+          ],
+          "expectedAfter": [
+            "contract",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "B02",
+      "step": 2,
+      "company": "CUST-1002",
+      "companyName": "宁波海联供应链有限公司",
+      "scenario": "仍待修正",
+      "receipt": {
+        "type": "delivery",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B02",
+        "value": "1.5",
+        "source": "现场补交",
+        "issues": [
+          "请核对签收批次数的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "delivery",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B02",
+        "value": "1.5",
+        "signed": true
+      },
+      "docName": "物流／验收单据",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "字段"
+      ],
+      "issues": [
+        "请核对签收批次数的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "contract",
+            "invoice"
+          ],
+          "after": [
+            "contract",
+            "invoice"
+          ],
+          "expectedBefore": [
+            "contract",
+            "invoice"
+          ],
+          "expectedAfter": [
+            "contract",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "B02",
+      "step": 3,
+      "company": "CUST-1002",
+      "companyName": "宁波海联供应链有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "delivery",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B02",
+        "value": "2",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "delivery",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B02",
+        "value": "2",
+        "signed": true
+      },
+      "docName": "物流／验收单据",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "contract",
+            "invoice"
+          ],
+          "after": [
+            "contract",
+            "invoice",
+            "delivery"
+          ],
+          "expectedBefore": [
+            "contract",
+            "invoice"
+          ],
+          "expectedAfter": [
+            "contract",
+            "delivery",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "C01",
+      "step": 1,
+      "company": "CUST-1003",
+      "companyName": "成都启明电子科技有限公司",
+      "scenario": "缺签章",
+      "receipt": {
+        "type": "contract",
+        "signed": false,
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C01",
+        "value": "120",
+        "source": "现场补交",
+        "issues": [
+          "缺少签章或确认记录"
+        ]
+      },
+      "document": {
+        "type": "contract",
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C01",
+        "value": "120",
+        "signed": false
+      },
+      "docName": "销售／采购合同",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "签章"
+      ],
+      "issues": [
+        "缺少签章或确认记录"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "order"
+          ],
+          "after": [
+            "order"
+          ],
+          "expectedBefore": [
+            "order"
+          ],
+          "expectedAfter": [
+            "order"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "delivery"
+          ],
+          "after": [
+            "delivery"
+          ],
+          "expectedBefore": [
+            "delivery"
+          ],
+          "expectedAfter": [
+            "delivery"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        }
+      ]
+    },
+    {
+      "case": "C01",
+      "step": 2,
+      "company": "CUST-1003",
+      "companyName": "成都启明电子科技有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "contract",
+        "signed": true,
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C01",
+        "value": "120",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "contract",
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C01",
+        "value": "120",
+        "signed": true
+      },
+      "docName": "销售／采购合同",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "order"
+          ],
+          "after": [
+            "order",
+            "contract"
+          ],
+          "expectedBefore": [
+            "order"
+          ],
+          "expectedAfter": [
+            "contract",
+            "order"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "delivery"
+          ],
+          "after": [
+            "contract",
+            "delivery"
+          ],
+          "expectedBefore": [
+            "delivery"
+          ],
+          "expectedAfter": [
+            "contract",
+            "delivery"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        }
+      ]
+    },
+    {
+      "case": "C02",
+      "step": 1,
+      "company": "CUST-1003",
+      "companyName": "成都启明电子科技有限公司",
+      "scenario": "字段无效",
+      "receipt": {
+        "type": "invoice",
+        "signed": true,
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C02",
+        "value": "非金额",
+        "source": "现场补交",
+        "issues": [
+          "请核对开票金额（万元）的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "invoice",
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C02",
+        "value": "非金额",
+        "signed": true
+      },
+      "docName": "交易发票",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "字段"
+      ],
+      "issues": [
+        "请核对开票金额（万元）的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "order"
+          ],
+          "after": [
+            "order"
+          ],
+          "expectedBefore": [
+            "order"
+          ],
+          "expectedAfter": [
+            "order"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "delivery"
+          ],
+          "after": [
+            "delivery"
+          ],
+          "expectedBefore": [
+            "delivery"
+          ],
+          "expectedAfter": [
+            "delivery"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        }
+      ]
+    },
+    {
+      "case": "C02",
+      "step": 2,
+      "company": "CUST-1003",
+      "companyName": "成都启明电子科技有限公司",
+      "scenario": "字段无效",
+      "receipt": {
+        "type": "invoice",
+        "signed": true,
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C02",
+        "value": "-0.01",
+        "source": "现场补交",
+        "issues": [
+          "请核对开票金额（万元）的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "invoice",
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C02",
+        "value": "-0.01",
+        "signed": true
+      },
+      "docName": "交易发票",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "字段"
+      ],
+      "issues": [
+        "请核对开票金额（万元）的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "order"
+          ],
+          "after": [
+            "order"
+          ],
+          "expectedBefore": [
+            "order"
+          ],
+          "expectedAfter": [
+            "order"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "delivery"
+          ],
+          "after": [
+            "delivery"
+          ],
+          "expectedBefore": [
+            "delivery"
+          ],
+          "expectedAfter": [
+            "delivery"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        }
+      ]
+    },
+    {
+      "case": "C02",
+      "step": 3,
+      "company": "CUST-1003",
+      "companyName": "成都启明电子科技有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "invoice",
+        "signed": true,
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C02",
+        "value": "0.01",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "invoice",
+        "owner": "成都启明电子科技有限公司",
+        "number": "TEST-C02",
+        "value": "0.01",
+        "signed": true
+      },
+      "docName": "交易发票",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "order"
+          ],
+          "after": [
+            "order"
+          ],
+          "expectedBefore": [
+            "order"
+          ],
+          "expectedAfter": [
+            "order"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        },
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "delivery"
+          ],
+          "after": [
+            "invoice",
+            "delivery"
+          ],
+          "expectedBefore": [
+            "delivery"
+          ],
+          "expectedAfter": [
+            "delivery",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        }
+      ]
+    },
+    {
+      "case": "D01",
+      "step": 1,
+      "company": "CUST-1004",
+      "companyName": "苏州绿能环保工程有限公司",
+      "scenario": "字段无效",
+      "receipt": {
+        "type": "guarantee",
+        "signed": true,
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D01",
+        "value": "3.5",
+        "source": "现场补交",
+        "issues": [
+          "请核对保证期限（天）的格式或取值"
+        ]
+      },
+      "document": {
+        "type": "guarantee",
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D01",
+        "value": "3.5",
+        "signed": true
+      },
+      "docName": "保证责任条款",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "字段"
+      ],
+      "issues": [
+        "请核对保证期限（天）的格式或取值"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-LG-001 状态": true,
+        "PROD-LG-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-LG-001",
+          "title": "非融资性保函",
+          "before": [
+            "contract",
+            "schedule"
+          ],
+          "after": [
+            "contract",
+            "schedule"
+          ],
+          "expectedBefore": [
+            "contract",
+            "schedule"
+          ],
+          "expectedAfter": [
+            "contract",
+            "schedule"
+          ],
+          "source": "交易银行产品手册",
+          "clause": "适用于投标、履约、预付款、质量保证等非融资性担保场景。应核验基础合同、项目进度、保证责任边界、保证金比例、反担保措施和被保证人履约能力。",
+          "expectedQuote": "基础合同、项目进度、保证责任边界、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "D01",
+      "step": 2,
+      "company": "CUST-1004",
+      "companyName": "苏州绿能环保工程有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "guarantee",
+        "signed": true,
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D01",
+        "value": "180",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "guarantee",
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D01",
+        "value": "180",
+        "signed": true
+      },
+      "docName": "保证责任条款",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-LG-001 状态": true,
+        "PROD-LG-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-LG-001",
+          "title": "非融资性保函",
+          "before": [
+            "contract",
+            "schedule"
+          ],
+          "after": [
+            "contract",
+            "schedule",
+            "guarantee"
+          ],
+          "expectedBefore": [
+            "contract",
+            "schedule"
+          ],
+          "expectedAfter": [
+            "contract",
+            "guarantee",
+            "schedule"
+          ],
+          "source": "交易银行产品手册",
+          "clause": "适用于投标、履约、预付款、质量保证等非融资性担保场景。应核验基础合同、项目进度、保证责任边界、保证金比例、反担保措施和被保证人履约能力。",
+          "expectedQuote": "基础合同、项目进度、保证责任边界、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "D02",
+      "step": 1,
+      "company": "CUST-1004",
+      "companyName": "苏州绿能环保工程有限公司",
+      "scenario": "字段无效",
+      "receipt": {
+        "type": "order",
+        "signed": true,
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "?",
+        "value": "80",
+        "source": "现场补交",
+        "issues": [
+          "材料编号需为 3 至 64 个字母、数字、汉字或编号分隔符"
+        ]
+      },
+      "document": {
+        "type": "order",
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "?",
+        "value": "80",
+        "signed": true
+      },
+      "docName": "采购订单",
+      "valid": false,
+      "accepted": false,
+      "expectedReasons": [
+        "编号"
+      ],
+      "issues": [
+        "材料编号需为 3 至 64 个字母、数字、汉字或编号分隔符"
+      ],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-LG-001 状态": true,
+        "PROD-LG-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-LG-001",
+          "title": "非融资性保函",
+          "before": [
+            "contract",
+            "schedule"
+          ],
+          "after": [
+            "contract",
+            "schedule"
+          ],
+          "expectedBefore": [
+            "contract",
+            "schedule"
+          ],
+          "expectedAfter": [
+            "contract",
+            "schedule"
+          ],
+          "source": "交易银行产品手册",
+          "clause": "适用于投标、履约、预付款、质量保证等非融资性担保场景。应核验基础合同、项目进度、保证责任边界、保证金比例、反担保措施和被保证人履约能力。",
+          "expectedQuote": "基础合同、项目进度、保证责任边界、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "D02",
+      "step": 2,
+      "company": "CUST-1004",
+      "companyName": "苏州绿能环保工程有限公司",
+      "scenario": "修正补交",
+      "receipt": {
+        "type": "order",
+        "signed": true,
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D02",
+        "value": "80",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "order",
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D02",
+        "value": "80",
+        "signed": true
+      },
+      "docName": "采购订单",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-LG-001 状态": true,
+        "PROD-LG-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-LG-001",
+          "title": "非融资性保函",
+          "before": [
+            "contract",
+            "schedule"
+          ],
+          "after": [
+            "contract",
+            "schedule"
+          ],
+          "expectedBefore": [
+            "contract",
+            "schedule"
+          ],
+          "expectedAfter": [
+            "contract",
+            "schedule"
+          ],
+          "source": "交易银行产品手册",
+          "clause": "适用于投标、履约、预付款、质量保证等非融资性担保场景。应核验基础合同、项目进度、保证责任边界、保证金比例、反担保措施和被保证人履约能力。",
+          "expectedQuote": "基础合同、项目进度、保证责任边界、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "order",
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract",
+            "order"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "D03",
+      "step": 1,
+      "company": "CUST-1004",
+      "companyName": "苏州绿能环保工程有限公司",
+      "scenario": "首次有效提交",
+      "receipt": {
+        "type": "deposit",
+        "signed": true,
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D03",
+        "value": "30",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "deposit",
+        "owner": "苏州绿能环保工程有限公司",
+        "number": "TEST-D03",
+        "value": "30",
+        "signed": true
+      },
+      "docName": "保证金来源说明",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-LG-001 状态": true,
+        "PROD-LG-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-LG-001",
+          "title": "非融资性保函",
+          "before": [
+            "contract",
+            "schedule"
+          ],
+          "after": [
+            "contract",
+            "schedule",
+            "deposit"
+          ],
+          "expectedBefore": [
+            "contract",
+            "schedule"
+          ],
+          "expectedAfter": [
+            "contract",
+            "deposit",
+            "schedule"
+          ],
+          "source": "交易银行产品手册",
+          "clause": "适用于投标、履约、预付款、质量保证等非融资性担保场景。应核验基础合同、项目进度、保证责任边界、保证金比例、反担保措施和被保证人履约能力。",
+          "expectedQuote": "基础合同、项目进度、保证责任边界、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    },
+    {
+      "case": "B03",
+      "step": 1,
+      "company": "CUST-1002",
+      "companyName": "宁波海联供应链有限公司",
+      "scenario": "首次有效提交",
+      "receipt": {
+        "type": "order",
+        "signed": true,
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B03",
+        "value": "80",
+        "source": "现场补交",
+        "issues": []
+      },
+      "document": {
+        "type": "order",
+        "owner": "宁波海联供应链有限公司",
+        "number": "TEST-B03",
+        "value": "80",
+        "signed": true
+      },
+      "docName": "采购订单",
+      "valid": true,
+      "accepted": true,
+      "expectedReasons": [],
+      "issues": [],
+      "checks": {
+        "材料判定": true,
+        "双产品身份": true,
+        "退回原因": true,
+        "PROD-BILL-001 状态": true,
+        "PROD-BILL-001 条款": true,
+        "PROD-WC-001 状态": true,
+        "PROD-WC-001 条款": true
+      },
+      "passed": true,
+      "products": [
+        {
+          "id": "PROD-BILL-001",
+          "title": "银行承兑汇票",
+          "before": [
+            "contract",
+            "invoice"
+          ],
+          "after": [
+            "contract",
+            "invoice"
+          ],
+          "expectedBefore": [
+            "contract",
+            "invoice"
+          ],
+          "expectedAfter": [
+            "contract",
+            "invoice"
+          ],
+          "source": "票据业务产品手册",
+          "clause": "面向具有真实贸易背景、希望提升结算效率并降低融资成本的企业。办理前需核验合同、发票、物流单据、贸易对手、保证金比例、票据用途和到期兑付来源。对上下游集中度较高客户，应设置额度控制和保证金安排。",
+          "expectedQuote": "合同、发票、物流单据、贸易对手、保证金比例"
+        },
+        {
+          "id": "PROD-WC-001",
+          "title": "流动资金贷款",
+          "before": [
+            "contract"
+          ],
+          "after": [
+            "order",
+            "contract"
+          ],
+          "expectedBefore": [
+            "contract"
+          ],
+          "expectedAfter": [
+            "contract",
+            "order"
+          ],
+          "source": "公司金融产品手册-对公信贷",
+          "clause": "用于满足企业日常生产经营周转资金需求。重点核验真实交易背景、采购订单、销售合同、回款周期、应收账款账龄、上下游集中度和现金流覆盖能力。适合订单稳定、回款路径清晰、短期资金缺口明确的客户。",
+          "expectedQuote": "真实交易背景、采购订单、销售合同、回款周期"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>面试测试总览</title><link rel="stylesheet" href="smoke.css">
 <main><header><a href="/">← 项目面试首页</a><h1>面试测试总览</h1><div class="toolbar"><p id="batch" role="status">正在读取最近批次…</p><button id="start">运行三项冒烟</button></div></header>
-<section class="strip" aria-label="整体进度"><strong id="total">等待结果</strong><span id="coverage"></span></section>
-<div id="projects"></div><p id="error" role="alert"></p></main><script src="common.js"></script><script src="smoke.js"></script></html>
+<section class="strip" aria-label="整体进度"><strong id="total">等待结果</strong><span id="coverage"></span><a href="#verse">9005 修复对照 ↓</a></section>
+<div id="projects"></div><p id="error" role="alert"></p>
+<section id="verse" aria-labelledby="verse-title" data-before="9953bd983f2d43cead82d6f6eec8f084" data-verified="cd9d9109a55c4b5dad1776ff3ab09144">
+<h2 id="verse-title">9005 · 书架别名修复对照</h2>
+<p>任务要求用 verse 找到书架并读取首本书名。页面菜单使用 Poetry；直接策略按菜单和体裁词匹配，检索辅助先查书架手册，再核对菜单。</p>
+<div id="verse-pair" aria-live="polite"></div>
+</section></main><script src="common.js"></script><script src="web-compare.js"></script><script src="smoke.js"></script></html>

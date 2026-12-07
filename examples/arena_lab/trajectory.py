@@ -170,6 +170,8 @@ def convert(folder, episode=None, score=None, expected=None):
               source=["episode.json"]+(["trace.zip"] if version else [])+(["eval_result.json"] if scored.is_file() else []),
               converted_at=datetime.now(timezone.utc).isoformat(),steps=steps)
     dest=folder/"trajectory.json"
+    if ep["family"] == "bookstore" and "hits" in ep:
+        data["retrieval_hits"] = ep["hits"]
     tmp=folder/f".{uuid4().hex}.tmp"
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
     for attempt in range(20):

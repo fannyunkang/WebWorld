@@ -50,6 +50,20 @@ def verify(page, base, run):
                 assert item.locator(".clause").count() == 2
         detail.close()
         print(key, len(project["rows"]), "evidence links OK", flush=True)
+    comparison = page.locator("#verse-pair article")
+    expect(comparison).to_have_count(2)
+    for column in comparison.all():
+        link = column.get_by_role("link", name="逐步对照两种策略 →")
+        replay = page.context.new_page()
+        replay.goto(base + link.get_attribute("href"))
+        verdict = column.locator(".verdict").inner_text()
+        expect(replay.locator("#delta")).to_contain_text(
+            "未发现分歧" if "分歧 · 无" in verdict else verdict.split(" · ")[1].split("，")[0])
+        replay.close()
+    page.wait_for_function("""() => {
+        const shots = Array.from(document.querySelectorAll('#verse-pair img'));
+        return shots.length === 4 && shots.every(i => i.complete && i.naturalWidth > 0);
+    }""")
     page.reload()
     expect(page.locator("#batch")).to_contain_text(run)
     page.set_viewport_size({"width": 390, "height": 844})
